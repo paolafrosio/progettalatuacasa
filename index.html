@@ -6316,23 +6316,28 @@ if (this.layers.structure) this.drawOpeningArcs(ctx);
         if (this.layers.structure) this.drawLabels(ctx);
         this.drawToolPreviews(ctx);
 
-    if (this._highlightAnim) {
+   if (this._highlightAnim) {
             const elapsed = performance.now() - this._highlightAnim.start;
-            const duration = 700; // 0.7 secondi, rapido e netto
+            const duration = 1100; // Durata leggermente aumentata (1.1 secondi)
             if (elapsed < duration) {
                 const hf = this.plan.furniture.find(x => x.id === this._highlightAnim.id);
                 if (hf) {
-                    const alpha = 1 - (elapsed / duration);
+                    const progress = elapsed / duration;
+                    // Dissolvenza più lenta all'inizio, così l'alone rimane ben visibile più a lungo
+                    const alpha = Math.pow(1 - progress, 1.5);
+                    // Leggero effetto di espansione verso l'esterno
+                    const pad = 6 + progress * 14;
+
                     ctx.save();
                     ctx.translate(hf.x, hf.y);
                     ctx.rotate(((hf.rotation || 0) * Math.PI) / 180);
                     ctx.shadowColor = `rgba(37, 99, 235, ${alpha})`;
-                    ctx.shadowBlur = 28;
-                    ctx.fillStyle = `rgba(59, 130, 246, ${alpha * 0.35})`;
+                    ctx.shadowBlur = 45;
+                    ctx.fillStyle = `rgba(59, 130, 246, ${alpha * 0.45})`;
                     ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
-                    ctx.lineWidth = 3;
+                    ctx.lineWidth = 4.5;
                     ctx.beginPath();
-                    ctx.roundRect(-hf.w / 2 - 4, -hf.d / 2 - 4, hf.w + 8, hf.d + 8, 8);
+                    ctx.roundRect(-hf.w / 2 - pad, -hf.d / 2 - pad, hf.w + pad * 2, hf.d + pad * 2, 10);
                     ctx.fill();
                     ctx.stroke();
                     ctx.restore();
