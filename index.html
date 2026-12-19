@@ -4691,6 +4691,51 @@ if (prop === 'rotation' && !isNaN(val)) {
         for (const f of this.plan.furniture) { if (along(f) > L * 0.5) shift(f, 'x', 'y'); }
         for (const l of this.plan.labels) { if (along(l) > L * 0.5) shift(l, 'x', 'y'); }
     }
+
+alignSelectedWall(align) {
+    if (!this.selected || this.selected.type !== 'wall') return;
+    const w = this.plan.walls.find(x => x.id === this.selected.id);
+    if (!w) return;
+    if (this.isLocked(w)) return this.showToast('Elemento bloccato 🔒');
+
+    const len = Math.hypot(w.x2 - w.x1, w.y2 - w.y1) || 1;
+    // Normale perpendicolare al muro
+    const nx = -(w.y2 - w.y1) / len;
+    const ny = (w.x2 - w.x1) / len;
+
+    // Cerca il muro di riferimento più spesso (o il primo muro collegato agli estremi)
+    let refThick = 30;
+    const connected = this.plan.walls.filter(o =>
+        o.id !== w.id && (
+            Math.hypot(o.x1 - w.x1, o.y1 - w.y1) < 10 ||
+            Math.hypot(o.x2 - w.x1, o.y2 - w.y1) < 10 ||
+            Math.hypot(o.x1 - w.x2, o.y1 - w.y2) < 10 ||
+            Math.hypot(o.x2 - w.x2, o.y2 - w.y2) < 10
+        )
+    );
+    if (connected.length) {
+        refThick = Math.max(...connected.map(o => o.thickness));
+    }
+
+    const maxShift = Math.max(0, (refThick - w.thickness) / 2);
+    const shift = align === 'left' ? -maxShift : (align === 'right' ? maxShift : 0);
+
+    // Salva eventuale offset precedente per evitare spostamenti cumulativi
+    const prev = w._alignOffset || 0;
+    const delta = shift - prev;
+    if (Math.abs(delta) < 0.1) return;
+
+    w.x1 += nx * delta;
+    w.y1 += ny * delta;
+    w.x2 += nx * delta;
+    w.y2 += ny * delta;
+    w._alignOffset = shift;
+
+    this.saveState();
+    this.render();
+    this.showToast(`Muro allineato: ${align === 'left' ? 'Sinistra' : align === 'right' ? 'Destra' : 'Centro'}`);
+}
+    
 groupSelectedFurniture() {
     if (!this.multiSelected || this.multiSelected.length < 2) {
         return this.showToast('Seleziona almeno 2 arredi (Shift+Click)');
