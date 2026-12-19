@@ -590,6 +590,10 @@
         <button onclick="app.fitToScreen(); app.hideContextMenu()" class="w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between transition">
             <span>Adatta alla schermata</span>
         </button>
+    <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+<button onclick="app.fitAllToScreen()" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-xs font-medium text-slate-700" title="Mostra tutto il progetto (muri, esterni e arredi)">
+    Tutto
+</button>
     </div>
 <script>
 /**
@@ -6207,6 +6211,65 @@ smoothPanBy(deltaX, deltaY = 0, duration = 260) {
         const cw = this.canvas.clientWidth || 800;
         const ch = this.canvas.clientHeight || 600;
         this.zoom = Math.max(0.25, Math.min(1.6, Math.min(cw / planW, ch / planH) * 0.86));
+        const centerX = (minX + maxX) / 2;
+        const centerY = (minY + maxY) / 2;
+        this.panX = cw / 2 - centerX * this.zoom;
+        this.panY = ch / 2 - centerY * this.zoom;
+        document.getElementById('zoomLevelText').textContent = `${Math.round(this.zoom * 100)}%`;
+        this.render();
+    }
+    fitAllToScreen() {
+        const hasWalls = this.plan.walls.length > 0;
+        const hasFurniture = this.plan.furniture.length > 0;
+        const hasLabels = this.plan.labels.length > 0;
+
+        if (!hasWalls && !hasFurniture && !hasLabels) {
+            this.zoom = 0.75;
+            this.panX = this.canvas.clientWidth / 2;
+            this.panY = this.canvas.clientHeight / 2;
+            document.getElementById('zoomLevelText').textContent = '75%';
+            this.render();
+            return;
+        }
+
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+        // Include tutti i muri (con spessore)
+        this.plan.walls.forEach(w => {
+            const ht = (w.thickness || 0) / 2;
+            minX = Math.min(minX, w.x1 - ht, w.x2 - ht);
+            minY = Math.min(minY, w.y1 - ht, w.y2 - ht);
+            maxX = Math.max(maxX, w.x1 + ht, w.x2 + ht);
+            maxY = Math.max(maxY, w.y1 + ht, w.y2 + ht);
+        });
+
+        // Include tutti gli arredi, esterni, alberi e balconi (tenendo conto della rotazione)
+        this.plan.furniture.forEach(f => {
+            const rad = ((f.rotation || 0) * Math.PI) / 180;
+            const cos = Math.abs(Math.cos(rad));
+            const sin = Math.abs(Math.sin(rad));
+            const halfW = (f.w * cos + f.d * sin) / 2;
+            const halfH = (f.w * sin + f.d * cos) / 2;
+
+            minX = Math.min(minX, f.x - halfW);
+            maxX = Math.max(maxX, f.x + halfW);
+            minY = Math.min(minY, f.y - halfH);
+            maxY = Math.max(maxY, f.y + halfH);
+        });
+
+        // Include eventuali etichette stanza
+        this.plan.labels.forEach(l => {
+            minX = Math.min(minX, l.x - 60);
+            maxX = Math.max(maxX, l.x + 60);
+            minY = Math.min(minY, l.y - 25);
+            maxY = Math.max(maxY, l.y + 25);
+        });
+
+        const planW = Math.max(200, maxX - minX + 140);
+        const planH = Math.max(200, maxY - minY + 140);
+        const cw = this.canvas.clientWidth || 800;
+        const ch = this.canvas.clientHeight || 600;
+        this.zoom = Math.max(0.2, Math.min(1.6, Math.min(cw / planW, ch / planH) * 0.86));
         const centerX = (minX + maxX) / 2;
         const centerY = (minY + maxY) / 2;
         this.panX = cw / 2 - centerX * this.zoom;
