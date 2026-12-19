@@ -6318,7 +6318,7 @@ if (this.layers.structure) this.drawOpeningArcs(ctx);
 
    if (this._highlightAnim) {
             const elapsed = performance.now() - this._highlightAnim.start;
-            const duration = 1100; // Durata leggermente aumentata (1.1 secondi)
+            const duration = 700; 
             if (elapsed < duration) {
                 const hf = this.plan.furniture.find(x => x.id === this._highlightAnim.id);
                 if (hf) {
