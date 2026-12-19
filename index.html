@@ -706,6 +706,8 @@ const FURNITURE_CATALOG = [
     { id: 'pool', name: 'Piscina Interrata', cat: 'outdoor', w: 600, d: 300 },
     { id: 'umbrella', name: 'Ombrellone', cat: 'outdoor', w: 260, d: 260 },
     { id: 'bicycle', name: 'Bicicletta', cat: 'outdoor', w: 175, d: 60 },
+    { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
+{ id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
@@ -2989,7 +2991,80 @@ case 'outdoor_shrub': {
     ctx.restore();
     break;
 }
+case 'fence': {
+            ctx.shadowColor = 'transparent';
 
+            // Linea centrale / base della recinzione
+            ctx.fillStyle = isSelected ? '#dbeafe' : '#e2e8f0';
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#475569';
+            ctx.lineWidth = 1.2;
+            ctx.fillRect(-hw, -2, w, 4);
+            ctx.strokeRect(-hw, -2, w, 4);
+
+            // Rete o doghe orizzontali
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#64748b';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-hw, -hd / 2);
+            ctx.lineTo(hw, -hd / 2);
+            ctx.moveTo(-hw, hd / 2);
+            ctx.lineTo(hw, hd / 2);
+            ctx.stroke();
+
+            // Paletti verticali lungo tutta la lunghezza
+            const postStep = Math.max(40, Math.min(100, w / 4));
+            const postW = 7;
+            const postH = Math.max(8, Math.min(d, 14));
+            ctx.fillStyle = isSelected ? '#1d4ed8' : '#334155';
+            for (let px = -hw; px < hw - 2; px += postStep) {
+                ctx.fillRect(px - postW / 2, -postH / 2, postW, postH);
+            }
+            // Paletto finale destro
+            ctx.fillRect(hw - postW / 2, -postH / 2, postW, postH);
+            break;
+        }
+
+        case 'hedge': {
+            ctx.shadowColor = 'transparent';
+            const radius = Math.max(12, Math.min(d * 0.58, 28));
+            const step = radius * 1.15;
+
+            // Ombra leggera sotto la siepe
+            ctx.fillStyle = 'rgba(20, 40, 20, 0.14)';
+            ctx.beginPath();
+            ctx.roundRect(-hw + 3, -hd + 4, w, d, Math.min(hw, hd));
+            ctx.fill();
+
+            // Base verde scuro
+            ctx.fillStyle = '#2d5a27';
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#1e3f1a';
+            ctx.lineWidth = isSelected ? 2 : 1.2;
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, Math.min(hw, hd));
+            ctx.fill();
+            ctx.stroke();
+
+            // Ciuffi di fogliame sovrapposti lungo la lunghezza
+            const count = Math.max(2, Math.floor(w / step));
+            const actualStep = w / count;
+            for (let i = 0; i < count; i++) {
+                const cx = -hw + actualStep * (i + 0.5);
+                const cy = ((i % 2 === 0 ? -1 : 1) * d) * 0.08;
+                const r = Math.min(radius, d * 0.52);
+
+                ctx.fillStyle = i % 2 === 0 ? '#3f7d34' : '#4a8e3d';
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Tocco di luce superiore sulle foglie
+                ctx.fillStyle = 'rgba(187, 247, 208, 0.22)';
+                ctx.beginPath();
+                ctx.arc(cx - r * 0.22, cy - r * 0.22, r * 0.45, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            break;
+        }
 case 'balcony_front':
         case 'balcony': {
             ctx.shadowColor = 'transparent';
@@ -4296,8 +4371,8 @@ toggleSnap() {
 }
 
 isStructuralItem(type) {
-        return ['outdoor_grass', 'outdoor_tiles', 'balcony', 'pillar', 'round_pillar', 'stairs'].includes(type);
-    }
+return ['outdoor_grass', 'outdoor_tiles', 'balcony', 'balcony_front', 'pillar', 'round_pillar', 'stairs', 'fence', 'hedge'].includes(type);
+}
 
     toggleLayer(name) {
         this.layers[name] = !this.layers[name];
@@ -5397,6 +5472,7 @@ getFurnitureOrder(item) {
     if (item.type === 'outdoor_tiles') return 1;
     if (item.type === 'balcony') return 2;
     if (item.type === 'rug' || item.type === 'round_rug') return 3;
+    if (item.type === 'fence' || item.type === 'hedge') return 3;
     if (item.type === 'outdoor_shrub') return 9;
     if (item.type === 'outdoor_tree' || item.type === 'tree') return 15;
     return 10;
