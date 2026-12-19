@@ -357,6 +357,22 @@
                     </div>
                 </div>
 
+<!-- Allineamento Muro (Sinistra / Centro / Destra) -->
+<div id="propWallAlignGroup" class="hidden space-y-1.5 pt-2 border-t border-slate-100">
+    <label class="block font-semibold text-slate-600">Allineamento a filo</label>
+    <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="app.alignSelectedWall('left')" class="py-1.5 px-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 hover:border-blue-300 rounded-lg font-medium text-slate-700 transition" title="Allinea a filo sul lato sinistro">
+            ← Sinistra
+        </button>
+        <button onclick="app.alignSelectedWall('center')" class="py-1.5 px-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 hover:border-blue-300 rounded-lg font-medium text-slate-700 transition" title="Riporta al centro del muro più spesso">
+            • Centro
+        </button>
+        <button onclick="app.alignSelectedWall('right')" class="py-1.5 px-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 hover:border-blue-300 rounded-lg font-medium text-slate-700 transition" title="Allinea a filo sul lato destro">
+            Destra →
+        </button>
+    </div>
+</div>
+                
                 <!-- Sezione Rotazione (Arredi) -->
      <div id="propRotationGroup" class="space-y-1.5 pt-2 border-t border-slate-100">
     <label class="block font-semibold text-slate-600">Rotazione (°)</label>
@@ -4423,9 +4439,9 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
         }
         this.ensureSelectedVisible();
 
-        const hideAll = () => {
+    const hideAll = () => {
             ['propDimensionsGroup', 'propLengthRow', 'propWidthRow', 'propDepthRow', 'propThicknessRow',
-             'propRotationGroup', 'propFurnitureMaterialGroup', 'propAlignGroup', 'propOpeningGroup', 'propTextGroup', 'propRoomFloorGroup', 'propGroupActions', 'propZOrderActions', 'inspectorFooterActions']
+             'propWallAlignGroup', 'propRotationGroup', 'propFurnitureMaterialGroup', 'propAlignGroup', 'propOpeningGroup', 'propTextGroup', 'propRoomFloorGroup', 'propGroupActions', 'propZOrderActions', 'inspectorFooterActions']
                 .forEach(id => document.getElementById(id)?.classList.add('hidden'));
         };
         hideAll();
@@ -4442,6 +4458,7 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propDimensionsGroup').classList.remove('hidden');
             document.getElementById('propLengthRow').classList.remove('hidden');
             document.getElementById('propThicknessRow').classList.remove('hidden');
+            document.getElementById('propWallAlignGroup').classList.remove('hidden');
             document.getElementById('inspectorFooterActions').classList.remove('hidden');
 
             const len = Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
