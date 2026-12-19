@@ -5576,7 +5576,7 @@ if ((e.key === 'Delete' || e.key === 'Backspace') && this.selected && this.tool 
             if (e.key.toLowerCase() === 'r' && this.selected?.type === 'furniture') this.rotateSelected(90);
 if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
     e.preventDefault();
-        if (this.isLocked(this.getSelectedItem())) {
+    if (this.isLocked(this.getSelectedItem())) {
         this.showToast('Elemento bloccato 🔒');
         return;
     }
@@ -5593,6 +5593,17 @@ if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].include
     } else if (this.selected.type === 'wall') {
         const w = this.plan.walls.find(x => x.id === this.selected.id);
         if (w) { w.x1 += dx; w.x2 += dx; w.y1 += dy; w.y2 += dy; }
+    } else if (this.selected.type === 'opening') {
+        const op = this.plan.openings.find(x => x.id === this.selected.id);
+        const w = op && this.plan.walls.find(x => x.id === op.wallId);
+        if (op && w) {
+            const lenSq = Math.pow(w.x2 - w.x1, 2) + Math.pow(w.y2 - w.y1, 2);
+            if (lenSq > 0) {
+                // Converte lo spostamento (dx, dy) nella variazione lungo il muro (dt)
+                const dt = (dx * (w.x2 - w.x1) + dy * (w.y2 - w.y1)) / lenSq;
+                op.t = Math.max(0.08, Math.min(0.92, op.t + dt));
+            }
+        }
     }
 
     this._key = 'nudge_' + this.selected.id; // raggruppa gli spostamenti in un solo Undo
@@ -5600,7 +5611,7 @@ if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].include
     this._key = null;
     this.render();
     return;
-} 
+}
             if (e.key.toLowerCase() === 'v') this.setTool('select');
             if (e.key.toLowerCase() === 'w') this.setTool('wall');
             if (e.key.toLowerCase() === 'd') this.setTool('door');
