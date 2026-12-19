@@ -3024,43 +3024,74 @@ case 'fence': {
             break;
         }
 
-        case 'hedge': {
+       case 'hedge': {
             ctx.shadowColor = 'transparent';
-            const radius = Math.max(12, Math.min(d * 0.58, 28));
-            const step = radius * 1.15;
+            const rBase = Math.max(12, Math.min(d * 0.5, 28));
+            const count = Math.max(2, Math.round(w / (rBase * 1.15)));
+            const stepX = w / count;
 
-            // Ombra leggera sotto la siepe
-            ctx.fillStyle = 'rgba(20, 40, 20, 0.14)';
-            ctx.beginPath();
-            ctx.roundRect(-hw + 3, -hd + 4, w, d, Math.min(hw, hd));
-            ctx.fill();
-
-            // Base verde scuro
-            ctx.fillStyle = '#2d5a27';
-            ctx.strokeStyle = isSelected ? '#2563eb' : '#1e3f1a';
-            ctx.lineWidth = isSelected ? 2 : 1.2;
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, Math.min(hw, hd));
-            ctx.fill();
-            ctx.stroke();
-
-            // Ciuffi di fogliame sovrapposti lungo la lunghezza
-            const count = Math.max(2, Math.floor(w / step));
-            const actualStep = w / count;
+            // Genera i centri dei "cespugli" lungo la lunghezza della siepe
+            const clusters = [];
             for (let i = 0; i < count; i++) {
-                const cx = -hw + actualStep * (i + 0.5);
-                const cy = ((i % 2 === 0 ? -1 : 1) * d) * 0.08;
-                const r = Math.min(radius, d * 0.52);
+                const cx = -hw + stepX * (i + 0.5);
+                const cy = ((i % 2 === 0 ? -1 : 1) * d) * 0.06;
+                const r = rBase * (0.9 + ((i * 37) % 10) * 0.02);
+                clusters.push({ cx, cy, r });
+            }
 
-                ctx.fillStyle = i % 2 === 0 ? '#3f7d34' : '#4a8e3d';
+            // 1. Ombra morbida sotto tutta la siepe
+            ctx.fillStyle = 'rgba(20, 40, 20, 0.14)';
+            for (const c of clusters) {
                 ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.arc(c.cx + 3, c.cy + 4, c.r, 0, Math.PI * 2);
                 ctx.fill();
+            }
 
-                // Tocco di luce superiore sulle foglie
-                ctx.fillStyle = 'rgba(187, 247, 208, 0.22)';
+            // 2. Chioma principale con contorno organico a lobi (stile albero/arbusto)
+            ctx.fillStyle = '#3a6b35';
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#1e3f1a';
+            ctx.lineWidth = isSelected ? 2 : 1.1;
+            for (const c of clusters) {
                 ctx.beginPath();
-                ctx.arc(cx - r * 0.22, cy - r * 0.22, r * 0.45, 0, Math.PI * 2);
+                const lobes = 10;
+                for (let k = 0; k <= lobes; k++) {
+                    const ang = (k / lobes) * Math.PI * 2;
+                    const wave = 1 + Math.sin(ang * 3 + c.cx * 0.1) * 0.12 + Math.cos(ang * 5) * 0.06;
+                    const px = c.cx + Math.cos(ang) * c.r * wave;
+                    const py = c.cy + Math.sin(ang) * c.r * wave;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // 3. Strato intermedio di fogliame (verde più chiaro)
+            for (let i = 0; i < clusters.length; i++) {
+                const c = clusters[i];
+                ctx.fillStyle = i % 2 === 0 ? '#4d8b46' : '#589c4f';
+                ctx.beginPath();
+                const lobes = 8;
+                const rMid = c.r * 0.72;
+                for (let k = 0; k <= lobes; k++) {
+                    const ang = (k / lobes) * Math.PI * 2;
+                    const wave = 1 + Math.sin(ang * 3 - i) * 0.14;
+                    const px = c.cx - c.r * 0.08 + Math.cos(ang) * rMid * wave;
+                    const py = c.cy - c.r * 0.08 + Math.sin(ang) * rMid * wave;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // 4. Tocchi di luce sulle foglie superiori
+            ctx.fillStyle = 'rgba(190, 242, 175, 0.35)';
+            for (let i = 0; i < clusters.length; i++) {
+                const c = clusters[i];
+                ctx.beginPath();
+                ctx.arc(c.cx - c.r * 0.22, c.cy - c.r * 0.24, c.r * 0.32, 0, Math.PI * 2);
                 ctx.fill();
             }
             break;
