@@ -5244,18 +5244,22 @@ getFurnitureOrder(item) {
     return 10;
 }
 
-    sortFurnitureForDraw(items) {
-        return [...items].sort((a, b) => {
-            const oa = this.getFurnitureOrder(a);
-            const ob = this.getFurnitureOrder(b);
-            if (oa !== ob) return oa - ob;
-            const za = a.zIndex ?? 0;
-            const zb = b.zIndex ?? 0;
-            if (za !== zb) return za - zb;
-            // Fallback intelligente: a parità di livello e zIndex, gli oggetti grandi stanno sotto
-            return (b.w * b.d) - (a.w * a.d);
-        });
-    }
+sortFurnitureForDraw(items) {
+    return [...items].sort((a, b) => {
+        const oa = this.getFurnitureOrder(a);
+        const ob = this.getFurnitureOrder(b);
+        if (oa !== ob) return oa - ob;
+        const za = a.zIndex ?? 0;
+        const zb = b.zIndex ?? 0;
+        if (za !== zb) return za - zb;
+        // Per alberi e arbusti: il più piccolo va sotto, il più grande va sopra
+        if (['outdoor_tree', 'tree', 'outdoor_shrub'].includes(a.type) && a.type === b.type) {
+            return (a.w * a.d) - (b.w * b.d);
+        }
+        // Fallback per gli altri arredi: gli oggetti grandi stanno sotto
+        return (b.w * b.d) - (a.w * a.d);
+    });
+}
 
 
 hitTestAllFurniture(pt) {
