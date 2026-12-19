@@ -710,8 +710,7 @@ const FURNITURE_CATALOG = [
     { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
     { id: 'porphyry_grass', name: 'Porfido ed Erba', cat: 'outdoor', w: 300, d: 240 },
-    { type: 'outdoor_shower', name: 'Doccia Esterna', w: 100, d: 100, category: 'Esterni' },
-    // ACCESSORI, LUCI & DECOR
+    { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },    // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
     { id: 'wall_tv', name: 'TV da Parete', cat: 'decor', w: 130, d: 14 },
@@ -2657,7 +2656,7 @@ case 'outdoor_grass': {
     ctx.lineWidth = isSelected ? 2 : 1.4;
     ctx.strokeRect(-hw, -hd, w, d);
     break;
-
+}
     case 'outdoor_shower': {
     // 1. Pedana in legno da esterni (doghe in teak/legno)
     const slats = 7;
@@ -2666,17 +2665,17 @@ case 'outdoor_grass': {
 
     // Fondo scuro tra le doghe (drenaggio)
     ctx.fillStyle = '#3b2618';
-    ctx.fillRect(-hw, -hh, w, d);
+    ctx.fillRect(-hw, -hd, w, d);
 
     // Doghe in legno
     for (let i = 0; i < slats; i++) {
         const sx = -hw + i * (slatW + gap);
         ctx.fillStyle = i % 2 === 0 ? '#a9744f' : '#9c6844';
-        ctx.fillRect(sx, -hh + 1, slatW, d - 2);
+        ctx.fillRect(sx, -hd + 1, slatW, d - 2);
         // Sottile bordatura/venatura
         ctx.strokeStyle = 'rgba(59, 38, 24, 0.35)';
         ctx.lineWidth = 0.8;
-        ctx.strokeRect(sx, -hh + 1, slatW, d - 2);
+        ctx.strokeRect(sx, -hd + 1, slatW, d - 2);
     }
 
     // Bordo perimetrale pedana
