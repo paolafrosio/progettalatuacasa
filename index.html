@@ -5032,7 +5032,7 @@ deleteSelected() {
 
         const hasSel = !!this.selected && this.selected.type !== 'room';
         const isLocked = this.isLocked(this.getSelectedItem());
-        const canCopy = hasSel && ['furniture', 'label', 'wall','openings'].includes(this.selected.type);
+        const canCopy = hasSel && ['furniture', 'label', 'wall','opening'].includes(this.selected.type);
 
         document.getElementById('ctxCopy').disabled = !canCopy;
         document.getElementById('ctxCut').disabled = !canCopy || isLocked;
@@ -5056,7 +5056,7 @@ deleteSelected() {
     copySelected() {
         if (!this.selected) return;
         const item = this.getSelectedItem();
-        if (!item || !['furniture', 'label', 'wall','openings'].includes(this.selected.type)) return;
+        if (!item || !['furniture', 'label', 'wall','opening'].includes(this.selected.type)) return;
         this.clipboard = { type: this.selected.type, data: JSON.parse(JSON.stringify(item)) };
         this.showToast('Copiato negli appunti');
     }
