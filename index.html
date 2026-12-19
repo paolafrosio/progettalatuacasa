@@ -6820,8 +6820,11 @@ let balconyStyle = null;
             ctx.save();
             ctx.translate(f.x, f.y);
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
+ctx.save();
+ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
 const fillArg = ['balcony', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
 drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
+ctx.restore();
             if (isSelected) {
                 ctx.strokeStyle = '#2563eb';
                 ctx.lineWidth = 1.6;
