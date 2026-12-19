@@ -367,6 +367,15 @@
         <input type="number" id="propRotation" min="0" max="360" onchange="app.updateSelectedProp('rotation', parseFloat(this.value))"
             class="w-14 border border-slate-200 rounded-lg px-1.5 py-1 font-mono-num text-center">
     </div>
+         <!-- NUOVI PULSANTI MIRROR -->
+    <div class="grid grid-cols-2 gap-1.5 pt-1.5">
+        <button onclick="app.mirrorSelected('x')" class="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 rounded-lg font-medium text-slate-700 flex items-center justify-center gap-1 transition" title="Specchia in orizzontale (H)">
+            <span>⇄</span> Specchia Oriz.
+        </button>
+        <button onclick="app.mirrorSelected('y')" class="py-1.5 px-2 bg-slate-100 hover:bg-slate-200 rounded-lg font-medium text-slate-700 flex items-center justify-center gap-1 transition" title="Specchia in verticale">
+            <span>⇅</span> Specchia Vert.
+        </button>
+    </div>
 </div>
 
                 <!-- Sezione Rivestimento / Materiale Universale Arredi -->
@@ -4735,6 +4744,27 @@ rotateSelected(delta) {
     this.updateInspector();
     this.saveState();
     this.render();
+}
+    mirrorSelected(axis) {
+    if (!this.selected || this.selected.type !== 'furniture') return;
+    if (this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒');
+
+    const sel = this.plan.furniture.find(x => x.id === this.selected.id);
+    if (!sel) return;
+
+    const members = (this.multiSelected?.includes(sel.id)
+        ? this.plan.furniture.filter(x => this.multiSelected.includes(x.id))
+        : this.getFurnitureGroup(sel)
+    ).filter(m => !this.isLocked(m));
+
+    members.forEach(m => {
+        if (axis === 'x') m.flipX = !m.flipX;
+        if (axis === 'y') m.flipY = !m.flipY;
+    });
+
+    this.saveState();
+    this.render();
+    this.showToast(axis === 'x' ? 'Specchiato orizzontalmente' : 'Specchiato verticalmente');
 }
 
     flipOpening(mode) {
