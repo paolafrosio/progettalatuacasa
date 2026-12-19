@@ -707,8 +707,9 @@ const FURNITURE_CATALOG = [
     { id: 'umbrella', name: 'Ombrellone', cat: 'outdoor', w: 260, d: 260 },
     { id: 'bicycle', name: 'Bicicletta', cat: 'outdoor', w: 175, d: 60 },
     { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
-{ id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
+    { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
+    { id: 'porphyry_grass', name: 'Porfido ed Erba', cat: 'outdoor', w: 300, d: 240 },
     // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
@@ -2624,6 +2625,108 @@ case 'outdoor_tiles': {
             ctx.strokeRect(-hw, -hd, w, d);
             break;
         }
+      case 'porphyry_grass': {
+            ctx.shadowColor = 'transparent';
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(-hw, -hd, w, d);
+            ctx.clip();
+
+            // 1. Fondo erba: sostituisci questo blocco con le stesse righe
+            // che disegnano il verde nel tuo case 'outdoor_grass'
+            if (typeof this.drawGrassPattern === 'function') {
+                this.drawGrassPattern(ctx, -hw, -hd, w, d);
+            } else {
+                const gGrad = ctx.createLinearGradient(-hw, -hd, hw, hd);
+                gGrad.addColorStop(0, '#5a8f3d');
+                gGrad.addColorStop(1, '#4c7c32');
+                ctx.fillStyle = gGrad;
+                ctx.fillRect(-hw, -hd, w, d);
+
+                // Fili d'erba leggeri
+                ctx.strokeStyle = 'rgba(134, 200, 90, 0.35)';
+                ctx.lineWidth = 1;
+                for (let gx = -hw + 8; gx < hw; gx += 18) {
+                    for (let gy = -hd + 8; gy < hd; gy += 18) {
+                        const ox = ((gx * 7 + gy * 3) % 7) - 3;
+                        const oy = ((gx * 3 + gy * 11) % 7) - 3;
+                        ctx.beginPath();
+                        ctx.moveTo(gx + ox, gy + oy);
+                        ctx.lineTo(gx + ox - 2, gy + oy - 4);
+                        ctx.moveTo(gx + ox + 3, gy + oy + 2);
+                        ctx.lineTo(gx + ox + 5, gy + oy - 2);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // 2. Piastrelle di porfido intervallate da erba (fughe larghe)
+            const tileW = 46;
+            const tileH = 38;
+            const gapX = 14; // larghezza fascia d'erba tra le lastre
+            const gapY = 14;
+            const stepX = tileW + gapX;
+            const stepY = tileH + gapY;
+
+            const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
+            let rowIdx = 0;
+
+            for (let y = -hd + gapY / 2; y < hd; y += stepY) {
+                const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
+                let colIdx = 0;
+
+                for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
+                    // Piccola variazione per un aspetto naturale di posa a opus/spacco
+                    const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
+                    const jitX = ((seed % 5) - 2) * 1.2;
+                    const jitY = (((seed * 3) % 5) - 2) * 1.0;
+                    const rw = tileW + ((seed % 7) - 3) * 1.5;
+                    const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
+                    const rx = x + jitX;
+                    const ry = y + jitY;
+
+                    if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
+                        // Ombra incassata nell'erba
+                        ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
+                        ctx.beginPath();
+                        ctx.roundRect(rx + 2, ry + 2.5, rw, rh, 4);
+                        ctx.fill();
+
+                        // Corpo lastra in porfido
+                        const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
+                        ctx.fillStyle = col;
+                        ctx.beginPath();
+                        ctx.roundRect(rx, ry, rw, rh, 4);
+                        ctx.fill();
+
+                        // Sfumatura superficiale effetto pietra
+                        const sGrad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+                        sGrad.addColorStop(0, 'rgba(255, 245, 238, 0.16)');
+                        sGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+                        sGrad.addColorStop(1, 'rgba(28, 22, 20, 0.18)');
+                        ctx.fillStyle = sGrad;
+                        ctx.fill();
+
+                        // Bordo leggermente più scuro
+                        ctx.strokeStyle = 'rgba(45, 38, 35, 0.45)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    colIdx++;
+                }
+                rowIdx++;
+            }
+
+            ctx.restore();
+
+            // Bordo di selezione quando attivo
+            if (isSelected) {
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-hw, -hd, w, d);
+            }
+            break;
+        }      
 case 'outdoor_grass': {
     ctx.save();
     ctx.shadowColor = 'transparent';
@@ -2655,6 +2758,86 @@ case 'outdoor_grass': {
     ctx.strokeRect(-hw, -hd, w, d);
     break;
 }
+            case 'porphyry_grass': {
+            ctx.save();
+            ctx.shadowColor = 'transparent';
+
+            ctx.beginPath();
+            ctx.rect(-hw, -hd, w, d);
+            ctx.clip();
+
+            // 1. Stessa identica erba di outdoor_grass
+            if (window.app?.floorPatterns?.grass) {
+                ctx.fillStyle = window.app.floorPatterns.grass;
+                ctx.fillRect(-hw, -hd, w, d);
+            } else {
+                ctx.fillStyle = '#18521b';
+                ctx.fillRect(-hw, -hd, w, d);
+            }
+
+            // 2. Piastrelle di porfido intervallate da erba
+            const tileW = 46;
+            const tileH = 38;
+            const gapX = 14; // larghezza fascia d'erba tra le lastre
+            const gapY = 14;
+            const stepX = tileW + gapX;
+            const stepY = tileH + gapY;
+
+            const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
+            let rowIdx = 0;
+
+            for (let y = -hd + gapY / 2; y < hd; y += stepY) {
+                const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
+                let colIdx = 0;
+
+                for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
+                    const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
+                    const jitX = ((seed % 5) - 2) * 1.2;
+                    const jitY = (((seed * 3) % 5) - 2) * 1.0;
+                    const rw = tileW + ((seed % 7) - 3) * 1.5;
+                    const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
+                    const rx = x + jitX;
+                    const ry = y + jitY;
+
+                    if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
+                        // Ombra incassata nell'erba
+                        ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
+                        ctx.beginPath();
+                        ctx.roundRect(rx + 2, ry + 2.5, rw, rh, 4);
+                        ctx.fill();
+
+                        // Corpo lastra in porfido
+                        const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
+                        ctx.fillStyle = col;
+                        ctx.beginPath();
+                        ctx.roundRect(rx, ry, rw, rh, 4);
+                        ctx.fill();
+
+                        // Sfumatura superficiale effetto pietra
+                        const sGrad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+                        sGrad.addColorStop(0, 'rgba(255, 245, 238, 0.16)');
+                        sGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+                        sGrad.addColorStop(1, 'rgba(28, 22, 20, 0.18)');
+                        ctx.fillStyle = sGrad;
+                        ctx.fill();
+
+                        // Bordo leggermente più scuro
+                        ctx.strokeStyle = 'rgba(45, 38, 35, 0.45)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    colIdx++;
+                }
+                rowIdx++;
+            }
+
+            ctx.restore();
+
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#14532d';
+            ctx.lineWidth = isSelected ? 2 : 1.4;
+            ctx.strokeRect(-hw, -hd, w, d);
+            break;
+        }
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
@@ -4453,7 +4636,7 @@ toggleSnap() {
 }
 
 isStructuralItem(type) {
-return ['outdoor_grass', 'outdoor_tiles', 'balcony', 'low_wall', 'balcony_front', 'pillar', 'round_pillar', 'stairs', 'fence', 'hedge'].includes(type);
+return ['outdoor_grass', 'outdoor_tiles', 'porphyry_grass', 'balcony', 'low_wall', 'balcony_front', 'pillar', 'round_pillar', 'stairs', 'fence', 'hedge'].includes(type);
 }
 
     toggleLayer(name) {
@@ -5551,6 +5734,7 @@ pasteClipboard() {
     }
 getFurnitureOrder(item) {
     if (item.type === 'outdoor_grass') return 0;
+    if (item.type === 'outdoor_grass' || item.type === 'outdoor_tiles' || item.type === 'porphyry_grass') return 0;
     if (item.type === 'outdoor_tiles') return 1;
     if (item.type === 'balcony') return 2;
     if (item.type === 'rug' || item.type === 'round_rug') return 3;
