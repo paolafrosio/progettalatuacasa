@@ -5235,12 +5235,14 @@ deleteSelected() {
         return inside;
     }
 getFurnitureOrder(item) {
-        if (item.type === 'outdoor_grass') return 0;
-        if (item.type === 'outdoor_tiles') return 1;
-        if (item.type === 'balcony') return 2;
-        if (item.type === 'rug' || item.type === 'round_rug') return 3;
-        return 10;
-    }
+    if (item.type === 'outdoor_grass') return 0;
+    if (item.type === 'outdoor_tiles') return 1;
+    if (item.type === 'balcony') return 2;
+    if (item.type === 'rug' || item.type === 'round_rug') return 3;
+    if (item.type === 'outdoor_shrub') return 9;
+    if (item.type === 'outdoor_tree' || item.type === 'tree') return 15;
+    return 10;
+}
 
     sortFurnitureForDraw(items) {
         return [...items].sort((a, b) => {
