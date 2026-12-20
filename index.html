@@ -346,8 +346,7 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
                             class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
                     </div>
                     <div id="propDepthRow">
-                        <label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Profondità (m)</label>
-                        <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
+<label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Lunghezza (m)</label>                        <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
                             class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
                     </div>
                     <div id="propThicknessRow">
@@ -5393,8 +5392,10 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_t
             wInp.step = step;
             wInp.value = this.cmToUnitInput(f.w);
 
-            document.getElementById('propDepthLabel').textContent = `Profondità (${this.unit})`;
-            const dInp = document.getElementById('propDepth');
+document.getElementById('propDepthLabel').textContent = `Lunghezza (${this.unit})`;
+```[cite: 4]
+
+In questo modo l'interfaccia mostrerà **Lunghezza** (con l'unità di misura attiva `m`, `cm` o `mm`) mantenendo invariato il funzionamento degli ID (`propDepth`, `propDepthLabel`) e della proprietà `depth`[cite: 4].            const dInp = document.getElementById('propDepth');
             dInp.step = step;
             dInp.value = this.cmToUnitInput(f.d);
 
