@@ -333,22 +333,24 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
 </div>
 
             <div id="inspectorBody" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-xs">
-                <!-- Sezione Dimensioni -->
+<!-- Sezione Dimensioni -->
                 <div id="propDimensionsGroup" class="space-y-2.5">
                     <div id="propLengthRow">
                         <label class="block font-semibold text-slate-600 mb-1" id="propLengthLabel">Lunghezza (m)</label>
                         <input type="number" id="propLength" step="0.05" min="0.1" onchange="app.updateSelectedProp('length', parseFloat(this.value))"
                             class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
                     </div>
-                    <div id="propWidthRow">
-                        <label class="block font-semibold text-slate-600 mb-1" id="propWidthLabel">Larghezza (m)</label>
-                        <input type="number" id="propWidth" step="0.05" min="0.1" onchange="app.updateSelectedProp('width', parseFloat(this.value))"
-                            class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
-                    </div>
-                    <div id="propDepthRow">
-            <label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Lunghezza (m)</label>
-                        <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
-                            class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                    <div class="flex gap-2">
+                        <div id="propWidthRow" class="flex-1 min-w-0">
+                            <label class="block font-semibold text-slate-600 mb-1" id="propWidthLabel">Larghezza (m)</label>
+                            <input type="number" id="propWidth" step="0.05" min="0.1" onchange="app.updateSelectedProp('width', parseFloat(this.value))"
+                                class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                        </div>
+                        <div id="propDepthRow" class="flex-1 min-w-0">
+                            <label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Lunghezza (m)</label>
+                            <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
+                                class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                        </div>
                     </div>
                     <div id="propThicknessRow">
                         <label class="block font-semibold text-slate-600 mb-1" id="propThicknessLabel">Spessore (cm)</label>
