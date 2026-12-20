@@ -6920,6 +6920,11 @@ const groupMembers = (this.multiSelected?.includes(f.id)
             this.render();
             return;
         }
+        if (this.tool === 'trim' || this.tool === 'extend') {
+            this.updateTrimExtendPreview(worldPt);
+            this.render();
+            return;
+        }
 
         if (this.dragState) {
             const ds = this.dragState;
