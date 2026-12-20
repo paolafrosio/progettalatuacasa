@@ -6516,6 +6516,7 @@ updateTrimExtendPreview(worldPt) {
             if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
         }
         if (!bestWall) return;
+        if (this.isLocked(bestWall)) return;
 
         if (this.tool === 'trim') {
             const hits = [];
@@ -6920,6 +6921,12 @@ const groupMembers = (this.multiSelected?.includes(f.id)
             this.render();
             return;
         }
+        if (this.tool === 'trim' || this.tool === 'extend') {
+            this.updateTrimExtendPreview(worldPt);
+            this.render();
+            return;
+        }
+        
         if (this.tool === 'trim' || this.tool === 'extend') {
             this.updateTrimExtendPreview(worldPt);
             this.render();
@@ -8308,7 +8315,30 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
     }
 
    drawToolPreviews(ctx) {
-        if (this.tool === 'wall' && this.snapPreview) {
+                if (this.trimExtendPreview && (this.tool === 'trim' || this.tool === 'extend')) {
+            const p = this.trimExtendPreview;
+            const isTrim = p.mode === 'trim';
+            ctx.save();
+            ctx.lineCap = 'butt';
+            ctx.globalAlpha = 0.55;
+            ctx.strokeStyle = isTrim ? '#ef4444' : '#2563eb';   // rosso = taglia, blu = estendi
+            ctx.lineWidth = p.thickness;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+       
+       if (this.tool === 'wall' && this.snapPreview) {
             ctx.save();
 
 // --- DISEGNO DELLE GUIDE DI ALLINEAMENTO CON MISURA ---
