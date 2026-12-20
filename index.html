@@ -39,38 +39,58 @@
             width: 100%;
             height: 100%;
         }
-        /* Linguette verticali a rubrica */
+/* Linguette quadrate con icona e tooltip */
 .rubrica-tab {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
     position: relative;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 6px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    border-radius: 0 10px 10px 0; /* dopo la rotazione diventa il lato sinistro */
+    border-radius: 8px 0 0 8px;
     background: rgba(255, 255, 255, 0.12);
     color: rgba(226, 232, 240, 0.85);
     border: 1px solid transparent;
-    border-left: none;
+    border-right: none;
     transition: all 0.15s ease;
     cursor: pointer;
-    white-space: nowrap;
+    flex-shrink: 0;
 }
 .rubrica-tab:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.24);
     color: #ffffff;
 }
 .rubrica-tab.active {
     background: #ffffff;
     color: #063666;
-    font-weight: 700;
-    margin-right: -1px; /* elimina qualsiasi stacco con il foglietto a destra */
-    z-index: 10;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.12);
+    margin-right: -1px; /* salda la linguetta al foglietto bianco */
+    z-index: 20;
+    box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Tooltip che compare subito al passaggio del mouse */
+.rubrica-tab::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    z-index: 50;
+}
+.rubrica-tab:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
 }
     </style>
 </head>
@@ -241,7 +261,7 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
         <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
             <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
                 <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
-                <span>Muri e esterni -</span>
+                <span>Muri e esterni </span>
             </button>
             <div class="flex items-center gap-0.5">
                 <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
@@ -260,24 +280,54 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
     <!-- MAIN WORKSPACE -->
     <div class="flex-1 flex overflow-hidden relative">
 
-       <!-- LEFT SIDEBAR: Rubrica a linguette verticali + Foglietto chiaro -->
-<aside id="catalogSidebar" class="w-72 sm:w-80 bg-[#063666] border-r border-slate-300 flex flex-row z-20 shrink-0 transition-all duration-200 overflow-hidden">
+       <!-- LEFT SIDEBAR: Linguette quadrate con icona + Foglietto chiaro -->
+<aside id="catalogSidebar" class="w-72 sm:w-80 bg-[#063666] border-r border-slate-300 flex flex-row z-20 shrink-0 transition-all duration-200 overflow-visible">
     
-    <!-- COLONNA LINGUETTE VERTICALI (a rubrica) -->
-    <nav id="categoryTabs" class="w-9 shrink-0 pt-3 pb-2 pl-1 flex flex-col gap-1 overflow-y-auto items-end">
-        <button data-cat="all" onclick="app.setCategory('all')" class="cat-pill rubrica-tab active">Tutti</button>
-        <button data-cat="arch" onclick="app.setCategory('arch')" class="cat-pill rubrica-tab">Architettura</button>
-        <button data-cat="living" onclick="app.setCategory('living')" class="cat-pill rubrica-tab">Soggiorno</button>
-        <button data-cat="bedroom" onclick="app.setCategory('bedroom')" class="cat-pill rubrica-tab">Camera</button>
-        <button data-cat="kitchen" onclick="app.setCategory('kitchen')" class="cat-pill rubrica-tab">Cucina</button>
-        <button data-cat="bath" onclick="app.setCategory('bath')" class="cat-pill rubrica-tab">Bagno</button>
-        <button data-cat="outdoor" onclick="app.setCategory('outdoor')" class="cat-pill rubrica-tab">Esterni</button>
-        <button data-cat="decor" onclick="app.setCategory('decor')" class="cat-pill rubrica-tab">Accessori</button>
+    <!-- COLONNA LINGUETTE QUADRATE -->
+    <nav id="categoryTabs" class="w-11 shrink-0 pt-3 pb-2 pl-1 flex flex-col gap-1.5 items-end overflow-visible relative z-30">
+        <!-- Tutti -->
+        <button data-cat="all" data-label="Tutti" aria-label="Tutti" onclick="app.setCategory('all')" class="cat-pill rubrica-tab active">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+
+        <!-- Architettura -->
+        <button data-cat="arch" data-label="Architettura" aria-label="Architettura" onclick="app.setCategory('arch')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        </button>
+
+        <!-- Soggiorno -->
+        <button data-cat="living" data-label="Soggiorno" aria-label="Soggiorno" onclick="app.setCategory('living')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v2h10v-2a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4z"/><path d="M5 18v2M19 18v2"/></svg>
+        </button>
+
+        <!-- Camera -->
+        <button data-cat="bedroom" data-label="Camera" aria-label="Camera" onclick="app.setCategory('bedroom')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 18v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 14h20M6 10V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M13 10V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M2 18v2M22 18v2"/></svg>
+        </button>
+
+        <!-- Cucina -->
+        <button data-cat="kitchen" data-label="Cucina" aria-label="Cucina" onclick="app.setCategory('kitchen')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 12v9M15 3v18M15 3c3 0 4 2.5 4 6s-1 5-4 5"/></svg>
+        </button>
+
+        <!-- Bagno -->
+        <button data-cat="bath" data-label="Bagno" aria-label="Bagno" onclick="app.setCategory('bath')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M6 12V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1M7 20v2M17 20v2"/></svg>
+        </button>
+
+        <!-- Esterni -->
+        <button data-cat="outdoor" data-label="Esterni" aria-label="Esterni" onclick="app.setCategory('outdoor')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 3l-6 7h3l-4 5h14l-4-5h3l-6-7z"/></svg>
+        </button>
+
+        <!-- Accessori -->
+        <button data-cat="decor" data-label="Accessori" aria-label="Accessori" onclick="app.setCategory('decor')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.3V15h6v-.2c0-.9.3-1.7 1-2.3A6 6 0 0 0 12 2z"/></svg>
+        </button>
     </nav>
 
-    <!-- FOGLIETTO CHIARO A DESTRA (ricerca + griglia 2 colonne) -->
+    <!-- FOGLIETTO CHIARO A DESTRA -->
     <div class="flex-1 min-w-0 bg-white flex flex-col relative z-[5] rounded-tl-xl mt-1.5 shadow-[-4px_0_12px_rgba(0,0,0,0.15)] overflow-hidden">
-        <!-- Testata + Ricerca integrata -->
         <div class="p-3 border-b border-slate-100 shrink-0">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#063666]">Catalogo Arredi</span>
@@ -290,12 +340,10 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
             </div>
         </div>
 
-        <!-- Griglia a 2 colonne -->
         <div id="catalogGrid" class="flex-1 overflow-y-auto p-2.5 grid grid-cols-2 gap-2 content-start">
             <!-- Popolato dinamicamente via JS -->
         </div>
 
-        <!-- Nota in basso -->
         <div class="p-2.5 bg-slate-50 border-t border-slate-200/80 text-[10px] text-slate-500 flex items-center gap-1.5 shrink-0">
             <span class="text-blue-600 font-bold">💡</span>
             <span>Clicca sul pavimento di una stanza per impostare parquet, resina o piastrelle.</span>
