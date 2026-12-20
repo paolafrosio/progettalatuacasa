@@ -1226,44 +1226,175 @@ function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill =
             }
             break;
         }
-        case 'double_bed':
-        case 'single_bed': {
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 6);
-            ctx.fill(); ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.fillStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -22) : (materialFill || '#cbd5e1');
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, 13, [6, 6, 0, 0]);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#f8fafc';
-            if (type === 'double_bed') {
-                const pw = w * 0.38;
-                ctx.beginPath();
-                ctx.roundRect(-hw + w * 0.07, -hd + 19, pw, 28, 7);
-                ctx.fill(); ctx.stroke();
-                ctx.beginPath();
-                ctx.roundRect(hw - w * 0.07 - pw, -hd + 19, pw, 28, 7);
-                ctx.fill(); ctx.stroke();
-            } else {
-                ctx.beginPath();
-                ctx.roundRect(-w * 0.34, -hd + 19, w * 0.68, 28, 7);
-                ctx.fill(); ctx.stroke();
-            }
-            ctx.fillStyle = materialFill || '#eff6ff';
-            ctx.beginPath();
-            ctx.roundRect(-hw + 2, -hd + 55, w - 4, d - 57, [0, 0, 5, 5]);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -16) : (materialFill || '#dbeafe');
-            ctx.fillRect(-hw + 2, hd - 38, w - 4, 24);
-            ctx.strokeStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -32) : '#93c5fd';
-            ctx.beginPath();
-            ctx.moveTo(-hw + 2, hd - 38); ctx.lineTo(hw - 2, hd - 38);
-            ctx.moveTo(-hw + 2, hd - 14); ctx.lineTo(hw - 2, hd - 14);
-            ctx.stroke();
-            break;
-        }
+       case 'double_bed':
+case 'single_bed': {
+    const isDouble = type === 'double_bed';
+    const baseFill = typeof materialFill === 'string' ? materialFill : '#e2e8f0';
+    const darkFill = typeof materialFill === 'string' ? shadeColor(materialFill, -24) : '#94a3b8';
+    const deepFill = typeof materialFill === 'string' ? shadeColor(materialFill, -38) : '#64748b';
+    const softFill = typeof materialFill === 'string' ? shadeColor(materialFill, 12) : '#f1f5f9';
+    const lineCol = ctx.strokeStyle;
+
+    // 1. Struttura / Giroletto (leggermente smussato)
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, d, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Disattiva eventuale ombra esterna per i dettagli interni
+    ctx.shadowColor = 'transparent';
+
+    // 2. Testiera imbottita con bordino e cuciture verticali
+    const hbH = Math.min(18, d * 0.12);
+    ctx.fillStyle = darkFill;
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, hbH, [7, 7, 2, 2]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cuciture / pannelli della testiera
+    const panels = isDouble ? 5 : 3;
+    ctx.save();
+    ctx.strokeStyle = deepFill;
+    ctx.lineWidth = 0.75;
+    for (let i = 1; i < panels; i++) {
+        const px = -hw + (w / panels) * i;
+        ctx.beginPath();
+        ctx.moveTo(px, -hd + 2);
+        ctx.lineTo(px, -hd + hbH - 2);
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Materasso interno (sottile margine bianco visibile ai lati)
+    const matY = -hd + hbH + 2;
+    const matH = d - hbH - 4;
+    ctx.fillStyle = '#fcfdff';
+    ctx.beginPath();
+    ctx.roundRect(-hw + 3, matY, w - 6, matH, [2, 2, 6, 6]);
+    ctx.fill();
+    ctx.save();
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Cuscini con leggera ombra e piega centrale
+    const pillowTop = matY + 5;
+    const pillowH = Math.min(28, matH * 0.19);
+    const drawPillow = (x, y, pw, ph) => {
+        // Ombra morbida sotto il cuscino
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
+        ctx.beginPath();
+        ctx.roundRect(x + 1, y + 2.5, pw, ph, 7);
+        ctx.fill();
+
+        // Corpo del cuscino
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = lineCol;
+        ctx.beginPath();
+        ctx.roundRect(x, y, pw, ph, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Bordo interno trapuntato (effetto federa)
+        ctx.save();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(x + 3.5, y + 3.5, pw - 7, ph - 7, 4);
+        ctx.stroke();
+
+        // Leggera increspatura centrale
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x + pw * 0.28, y + ph * 0.5);
+        ctx.quadraticCurveTo(x + pw * 0.5, y + ph * 0.62, x + pw * 0.72, y + ph * 0.5);
+        ctx.stroke();
+        ctx.restore();
+    };
+
+    if (isDouble) {
+        const gap = Math.max(6, w * 0.06);
+        const pw = (w - 16 - gap) / 2;
+        drawPillow(-hw + 8, pillowTop, pw, pillowH);
+        drawPillow(gap / 2, pillowTop, pw, pillowH);
+    } else {
+        const pw = w * 0.72;
+        drawPillow(-pw / 2, pillowTop, pw, pillowH);
+    }
+
+    // 5. Piumone / Copriletto principale
+    const sheetY = pillowTop + pillowH + 6;
+    const sheetH = hd - sheetY - 3;
+
+    // Ombra del risvolto del lenzuolo sul materasso
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.06)';
+    ctx.fillRect(-hw + 4, sheetY - 2, w - 8, 5);
+
+    ctx.fillStyle = materialFill || baseFill;
+    ctx.strokeStyle = lineCol;
+    ctx.beginPath();
+    ctx.roundRect(-hw + 2.5, sheetY, w - 5, sheetH, [2, 2, 6, 6]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 6. Risvolto del lenzuolo superiore (più chiaro)
+    const cuffH = Math.min(18, sheetH * 0.16);
+    ctx.fillStyle = softFill;
+    ctx.beginPath();
+    ctx.roundRect(-hw + 2.5, sheetY, w - 5, cuffH, [2, 2, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Dettaglio pieghe leggere sul piumone
+    ctx.save();
+    ctx.strokeStyle = deepFill;
+    ctx.globalAlpha = 0.25;
+    ctx.lineWidth = 1;
+    // Piega sinistra
+    ctx.beginPath();
+    ctx.moveTo(-hw + w * 0.22, sheetY + cuffH + 8);
+    ctx.quadraticCurveTo(-hw + w * 0.18, sheetY + sheetH * 0.45, -hw + w * 0.28, sheetY + sheetH * 0.62);
+    ctx.stroke();
+    // Piega destra
+    ctx.beginPath();
+    ctx.moveTo(hw - w * 0.2, sheetY + cuffH + 12);
+    ctx.quadraticCurveTo(hw - w * 0.26, sheetY + sheetH * 0.4, hw - w * 0.16, sheetY + sheetH * 0.56);
+    ctx.stroke();
+    ctx.restore();
+
+    // 7. Plaid / Runner ai piedi del letto
+    const runnerH = Math.min(28, sheetH * 0.24);
+    const runnerY = hd - runnerH - 12;
+    if (runnerY > sheetY + cuffH + 10) {
+        ctx.fillStyle = darkFill;
+        ctx.strokeStyle = lineCol;
+        ctx.beginPath();
+        ctx.roundRect(-hw + 2.5, runnerY, w - 5, runnerH, 1);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cuciture tratteggiate sopra e sotto il plaid
+        ctx.save();
+        ctx.strokeStyle = deepFill;
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(-hw + 5, runnerY + 4);
+        ctx.lineTo(hw - 5, runnerY + 4);
+        ctx.moveTo(-hw + 5, runnerY + runnerH - 4);
+        ctx.lineTo(hw - 5, runnerY + runnerH - 4);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    // Ripristina eventuali colori
+    ctx.strokeStyle = lineCol;
+    break;
+}
         case 'wardrobe': {
             ctx.fillStyle = materialFill || '#f8fafc';
             ctx.fillRect(-hw, -hd, w, d);
