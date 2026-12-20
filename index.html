@@ -120,10 +120,14 @@
 
 <!-- Menu Progetto Dropdown -->
             <div class="relative ml-10">
-                <button id="projectMenuBtn" onclick="app.toggleMenu('projectMenu')" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center gap-1.5 transition">
-                    <span>Progetto</span>
-                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
+  <button onclick="app.toggleMenu('projectMenu')" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-2 text-slate-700 font-medium text-sm transition-colors">
+    <span class="w-5 h-5 rounded-md bg-[#063666] text-white flex items-center justify-center shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+        </svg>
+    </span>
+    <span>Progetto</span>
+</button>
                 <div id="projectMenu" class="hidden absolute left-2 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs"> <button onclick="app.loadDemoApartment(); app.closeMenus()" class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700">
                         <span class="text-blue-600 font-bold">★</span> Ripristina Bilocale d'Esempio
                     </button>
