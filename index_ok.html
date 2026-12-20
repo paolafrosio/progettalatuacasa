@@ -654,7 +654,7 @@ const FURNITURE_CATALOG = [
     { id: 'pillar', name: 'Pilastro / Colonna', cat: 'arch', w: 40, d: 40 },
     { id: 'round_pillar', name: 'Colonna Tonda', cat: 'arch', w: 40, d: 40 },
     { id: 'stairs', name: 'Scala a Rampa', cat: 'arch', w: 100, d: 280 },
-   { id: 'balcony', name: 'Balcone / Terrazzo', cat: 'arch', w: 320, d: 120 },
+    { id: 'balcony', name: 'Balcone / Terrazzo', cat: 'arch', w: 320, d: 120 },
     { id: 'balcony_front', name: 'Balcone (Solo Fronte)', cat: 'arch', w: 320, d: 120 },
     { id: 'camino', name: 'Camino a Parete', cat: 'arch', w: 130, d: 45 },
     { id: 'termoarredo', name: 'Termosifone / Scaldas.', cat: 'arch', w: 90, d: 14 },
@@ -694,33 +694,38 @@ const FURNITURE_CATALOG = [
     { id: 'bidet', name: 'Bidet', cat: 'bath', w: 38, d: 56 },
     { id: 'bath_sink', name: 'Lavabo Bagno', cat: 'bath', w: 80, d: 50 },
     { id: 'washing_machine', name: 'Lavatrice', cat: 'bath', w: 60, d: 60 },
+    { id: 'freestanding_tub', name: 'Vasca Freestanding', cat: 'bath', w: 80, d: 170 },
+    { id: 'vessel_sink_vanity', name: 'Lavabo d\'appoggio', cat: 'bath', w: 90, d: 50 },
     // ESTERNI / TERRAZZO
-    { id: 'outdoor_tiles', name: 'Piastrellato Esterno', cat: 'outdoor', w: 200, d: 200 },
+    { id: 'outdoor_tiles', name: 'Piastrellato esterno', cat: 'outdoor', w: 200, d: 200 },
     { id: 'outdoor_grass', name: 'Prato / Erba', cat: 'outdoor', w: 200, d: 200 },
-    { id: 'outdoor_tree', name: 'Alberello', cat: 'outdoor', w: 130, d: 130 },
+    { id: 'outdoor_tree', name: 'Albero', cat: 'outdoor', w: 130, d: 130 },
     { id: 'outdoor_shrub', name: 'Arbusto / Siepe', cat: 'outdoor', w: 80, d: 80 },
-    { id: 'outdoor_lounger', name: 'Lettino Prendisole', cat: 'outdoor', w: 75, d: 195 },
-    { id: 'outdoor_table', name: 'Tavolo Esterno 8p', cat: 'outdoor', w: 165, d: 165 }, 
+    { id: 'outdoor_lounger', name: 'Lettino prendisole', cat: 'outdoor', w: 75, d: 195 },
+    { id: 'outdoor_table', name: 'Tavolo esterno 8p', cat: 'outdoor', w: 165, d: 165 }, 
     { id: 'bbq', name: 'Barbecue', cat: 'outdoor', w: 110, d: 55 },
     { id: 'car', name: 'Auto', cat: 'outdoor', w: 450, d: 185 },
-    { id: 'pool', name: 'Piscina Interrata', cat: 'outdoor', w: 600, d: 300 },
+    { id: 'pool', name: 'Piscina', cat: 'outdoor', w: 600, d: 300 },
     { id: 'umbrella', name: 'Ombrellone', cat: 'outdoor', w: 260, d: 260 },
     { id: 'bicycle', name: 'Bicicletta', cat: 'outdoor', w: 175, d: 60 },
     { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
     { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
-    { id: 'porphyry_grass', name: 'Porfido ed Erba', cat: 'outdoor', w: 300, d: 240 },
-    { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },    // ACCESSORI, LUCI & DECOR
+    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
+    { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },
+    // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
     { id: 'wall_tv', name: 'TV da Parete', cat: 'decor', w: 130, d: 14 },
     { id: 'wall_mirror', name: 'Specchio a Parete', cat: 'decor', w: 90, d: 10 },
     { id: 'pouf', name: 'Pouf Rotondo', cat: 'decor', w: 55, d: 55 },
-    { id: 'plant', name: 'Pianta Ficus', cat: 'decor', w: 55, d: 55 },
-    { id: 'palm_plant', name: 'Pianta Palma', cat: 'decor', w: 65, d: 65 },
     { id: 'treadmill', name: 'Tapis Roulant', cat: 'decor', w: 85, d: 195 },
     { id: 'exercise_bike', name: 'Cyclette / Spin Bike', cat: 'decor', w: 55, d: 115 },
     { id: 'weight_bench', name: 'Panca + Bilanciere', cat: 'decor', w: 170, d: 145 },
+    { id: 'plant', name: 'Pianta', cat: 'decor', w: 55, d: 55 },
+    { id: 'palm_plant', name: 'Pianta Palma', cat: 'decor', w: 65, d: 65 },
+    { id: 'plant_monstera', name: 'Pianta Monstera', cat: 'decor', w: 65, d: 65 },
+    { id: 'plant_ficus', name: 'Pianta Ficus', cat: 'decor', w: 60, d: 60 },
 ];
 
 function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill = null) {
@@ -2811,6 +2816,338 @@ case 'outdoor_grass': {
             ctx.strokeRect(-hw, -hd, w, d);
             break;
         }
+
+case 'freestanding_tub': {
+    // Ombra morbida a terra
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(4, 6, hw, hd, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Guscio esterno ovale (bordo spesso ceramica)
+    const outerGrad = ctx.createLinearGradient(-hw, -hd, hw, hd);
+    outerGrad.addColorStop(0, '#ffffff');
+    outerGrad.addColorStop(1, '#e2e8f0');
+    ctx.fillStyle = outerGrad;
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#64748b';
+    ctx.lineWidth = isSelected ? 2.2 : 1.5;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, hw, hd, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Interno vasca (sfumatura concava)
+    const innerW = hw * 0.80;
+    const innerH = hd * 0.84;
+    const innerGrad = ctx.createRadialGradient(-innerW * 0.2, -innerH * 0.2, innerW * 0.1, 0, 0, Math.max(innerW, innerH));
+    innerGrad.addColorStop(0, '#ffffff');
+    innerGrad.addColorStop(0.75, '#f1f5f9');
+    innerGrad.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = innerGrad;
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, innerW, innerH, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Scarico centrale cromato
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, d) * 0.055, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, d) * 0.035, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rubinetteria a colonna freestanding sul lato sinistro
+    const tapX = -hw - 6;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(tapX, 0, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bocca di erogazione verso l'interno
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.roundRect(tapX + 2, -2.5, 22, 5, 2.5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Leva miscelatore
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(tapX, 0);
+    ctx.lineTo(tapX, -10);
+    ctx.stroke();
+    break;
+}
+
+case 'vessel_sink_vanity': {
+    // 1. Mensola in legno con venature
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.fillRect(-hw + 3, -hd + 4, w, d);
+    ctx.restore();
+
+    const woodGrad = ctx.createLinearGradient(-hw, -hd, hw, hd);
+    woodGrad.addColorStop(0, '#c8a982');
+    woodGrad.addColorStop(0.5, '#b6926a');
+    woodGrad.addColorStop(1, '#a07d55');
+    ctx.fillStyle = woodGrad;
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#6b4f33';
+    ctx.lineWidth = isSelected ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, d, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    // Sottili venature orizzontali del legno
+    ctx.strokeStyle = 'rgba(92, 64, 38, 0.22)';
+    ctx.lineWidth = 0.8;
+    for (let y = -hd + 7; y < hd - 4; y += 6) {
+        ctx.beginPath();
+        ctx.moveTo(-hw + 2, y);
+        ctx.lineTo(hw - 2, y + ((y % 12 === 0) ? 1.2 : -1));
+        ctx.stroke();
+    }
+
+    // 2. Asciugamano piegato a sinistra
+    const tw = Math.min(w * 0.2, 22);
+    const th = Math.min(d * 0.56, 30);
+    const tx = -hw + 8;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.beginPath();
+    ctx.roundRect(tx + 2, -th / 2 + 2, tw, th, 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8f5f0';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(tx, -th / 2, tw, th, 2);
+    ctx.fill();
+    ctx.stroke();
+    // Riga decorativa asciugamano
+    ctx.strokeStyle = '#d6d3d1';
+    ctx.beginPath();
+    ctx.moveTo(tx + 2, th / 2 - 6);
+    ctx.lineTo(tx + tw - 2, th / 2 - 6);
+    ctx.stroke();
+
+    // 3. Lavabo d'appoggio (ciotola in ceramica)
+    const basinR = Math.min(w * 0.24, d * 0.42);
+    const bx = 4;
+    const by = 2;
+
+    // Ombra ciotola
+    ctx.fillStyle = 'rgba(30, 20, 10, 0.22)';
+    ctx.beginPath();
+    ctx.arc(bx + 2, by + 3, basinR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bordo esterno ceramica
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(bx, by, basinR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Interno ciotola concavo
+    const sinkGrad = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, basinR * 0.88);
+    sinkGrad.addColorStop(0, '#ffffff');
+    sinkGrad.addColorStop(0.8, '#e2e8f0');
+    sinkGrad.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = sinkGrad;
+    ctx.beginPath();
+    ctx.arc(bx, by, basinR * 0.88, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Piletta di scarico
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(bx, by, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.arc(bx, by, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Rubinetto a parete sul bordo superiore
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx - 2.5, -hd - 2, 5, (by - basinR * 0.35) + hd + 2, 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Dispenser sapone a destra
+    const sx = hw - 14;
+    const sy = -hd + 14;
+    ctx.fillStyle = '#e7e5e4';
+    ctx.strokeStyle = '#78716c';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2, 0, Math.PI * 2);
+    ctx.fill();
+    break;
+}
+
+case 'plant_monstera': {
+    const r = Math.min(hw, hd);
+
+    // Ombra a terra
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.beginPath();
+    ctx.arc(5, 6, r * 0.82, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vaso in terracotta
+    ctx.fillStyle = '#9a6b4c';
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#5c3a21';
+    ctx.lineWidth = isSelected ? 2 : 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Terriccio scuro
+    ctx.fillStyle = '#4b3621';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Foglie di Monstera disposte a raggiera
+    const leaves = [
+        { ang: 0.2, dist: 0.62, sc: 1.0, col: '#4a7c44' },
+        { ang: 1.1, dist: 0.56, sc: 0.9, col: '#3d6b38' },
+        { ang: 2.0, dist: 0.64, sc: 1.05, col: '#558b4e' },
+        { ang: 2.9, dist: 0.55, sc: 0.88, col: '#44733e' },
+        { ang: 3.8, dist: 0.60, sc: 0.96, col: '#5e9657' },
+        { ang: 4.8, dist: 0.58, sc: 0.94, col: '#3d6b38' },
+        { ang: 5.6, dist: 0.52, sc: 0.82, col: '#69a362' }
+    ];
+
+    leaves.forEach(lf => {
+        ctx.save();
+        ctx.rotate(lf.ang);
+
+        // Stelo
+        ctx.strokeStyle = '#365c32';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(r * lf.dist * 0.7, 0);
+        ctx.stroke();
+
+        // Foglia a cuore allungato
+        ctx.translate(r * lf.dist * 0.75, 0);
+        ctx.fillStyle = lf.col;
+        ctx.strokeStyle = '#254222';
+        ctx.lineWidth = 1;
+        const lw = r * 0.38 * lf.sc;
+        const lh = r * 0.28 * lf.sc;
+
+        ctx.beginPath();
+        ctx.moveTo(-lw * 0.3, 0);
+        ctx.bezierCurveTo(-lw * 0.2, -lh, lw * 0.6, -lh * 0.9, lw, 0);
+        ctx.bezierCurveTo(lw * 0.6, lh * 0.9, -lw * 0.2, lh, -lw * 0.3, 0);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nervatura centrale e tagli laterali tipici della Monstera
+        ctx.strokeStyle = 'rgba(37, 66, 34, 0.55)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-lw * 0.2, 0);
+        ctx.lineTo(lw * 0.85, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#2d4f29';
+        ctx.lineWidth = 1.2;
+        [-0.25, 0.15, 0.5].forEach(t => {
+            const x = lw * t;
+            ctx.beginPath();
+            ctx.moveTo(x, -lh * 0.75);
+            ctx.lineTo(x + lw * 0.08, -lh * 0.25);
+            ctx.moveTo(x, lh * 0.75);
+            ctx.lineTo(x + lw * 0.08, lh * 0.25);
+            ctx.stroke();
+        });
+
+        ctx.restore();
+    });
+    break;
+}
+
+case 'plant_ficus': {
+    const r = Math.min(hw, hd);
+
+    // Ombra a terra
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.beginPath();
+    ctx.arc(4, 5, r * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vaso in ceramica chiara/pietra
+    ctx.fillStyle = '#d6d3d1';
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#78716c';
+    ctx.lineWidth = isSelected ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Terriccio
+    ctx.fillStyle = '#4b3621';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Foglie larghe arrotondate (stile Ficus Lyrata)
+    const leafCount = 9;
+    const greens = ['#4c7a45', '#5d8f54', '#3f6939', '#6ba161', '#487541'];
+    for (let i = 0; i < leafCount; i++) {
+        const ang = (i / leafCount) * Math.PI * 2 + (i % 2) * 0.18;
+        const dist = (i % 2 === 0 ? 0.56 : 0.38) * r;
+        ctx.save();
+        ctx.rotate(ang);
+        ctx.translate(dist, 0);
+
+        ctx.fillStyle = greens[i % greens.length];
+        ctx.strokeStyle = '#2c4c27';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.32, r * 0.21, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nervatura centrale chiara
+        ctx.strokeStyle = 'rgba(220, 252, 231, 0.35)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.26, 0);
+        ctx.lineTo(r * 0.26, 0);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+    break;
+}
+            
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
@@ -3517,6 +3854,7 @@ this.hovered = null;
         this.measureStart = null;
         this.mouseWorld = { x: 0, y: 0 };
         this.snapPreview = null;
+        this.trimExtendPreview = null; 
         this.isPanning = false;
         this.lastPanScreen = { x: 0, y: 0 };
         this.spacePressed = false;
@@ -4569,6 +4907,7 @@ setTool(tool) {
     this.wallChainStart = null;
     this.wallLengthInput = '';
     this.measureStart = null;
+    this.trimExtendPreview = null;
         document.querySelectorAll('.tool-btn').forEach(btn => {
             const active = btn.dataset.tool === tool;
             btn.className = active
@@ -6166,6 +6505,83 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         return { t, u, x: ax + t * rX, y: ay + t * rY };
     }
 
+updateTrimExtendPreview(worldPt) {
+        this.trimExtendPreview = null;
+        if (this.tool !== 'trim' && this.tool !== 'extend') return;
+
+        let bestWall = null, bestProj = null, minD = 30;
+        for (const w of this.plan.walls) {
+            const proj = this.projectPointOnSegment(worldPt, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+            const d = Math.hypot(worldPt.x - proj.x, worldPt.y - proj.y);
+            if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
+        }
+        if (!bestWall) return;
+        if (this.isLocked(bestWall)) return;
+
+        if (this.tool === 'trim') {
+            const hits = [];
+            for (const o of this.plan.walls) {
+                if (o.id === bestWall.id) continue;
+                const inter = this.lineIntersectParam(bestWall.x1, bestWall.y1, bestWall.x2, bestWall.y2, o.x1, o.y1, o.x2, o.y2);
+                if (inter && inter.t > 0.01 && inter.t < 0.99 && inter.u >= -0.02 && inter.u <= 1.02) {
+                    hits.push(inter);
+                }
+            }
+            if (!hits.length) return;
+
+            const tClick = bestProj.t;
+            const left = hits.filter(h => h.t < tClick).sort((a, b) => b.t - a.t)[0];
+            const right = hits.filter(h => h.t > tClick).sort((a, b) => a.t - b.t)[0];
+
+            let x1, y1, x2, y2;
+            if (left && right) {
+                x1 = left.x; y1 = left.y;
+                x2 = right.x; y2 = right.y;
+            } else if (left) {
+                x1 = left.x; y1 = left.y;
+                x2 = bestWall.x2; y2 = bestWall.y2;
+            } else if (right) {
+                x1 = bestWall.x1; y1 = bestWall.y1;
+                x2 = right.x; y2 = right.y;
+            } else {
+                return;
+            }
+
+            this.trimExtendPreview = {
+                mode: 'trim',
+                x1, y1, x2, y2,
+                thickness: bestWall.thickness
+            };
+        } else if (this.tool === 'extend') {
+            const extendEnd = bestProj.t >= 0.5;
+            let bestT = Infinity, targetPt = null;
+
+            for (const o of this.plan.walls) {
+                if (o.id === bestWall.id) continue;
+                const inter = this.lineIntersectParam(bestWall.x1, bestWall.y1, bestWall.x2, bestWall.y2, o.x1, o.y1, o.x2, o.y2);
+                if (!inter || inter.u < -0.02 || inter.u > 1.02) continue;
+
+                if (extendEnd && inter.t > 1.001 && inter.t < bestT) {
+                    bestT = inter.t;
+                    targetPt = inter;
+                } else if (!extendEnd && inter.t < -0.001 && Math.abs(inter.t) < bestT) {
+                    bestT = Math.abs(inter.t);
+                    targetPt = inter;
+                }
+            }
+            if (!targetPt) return;
+
+            this.trimExtendPreview = {
+                mode: 'extend',
+                x1: extendEnd ? bestWall.x2 : bestWall.x1,
+                y1: extendEnd ? bestWall.y2 : bestWall.y1,
+                x2: targetPt.x,
+                y2: targetPt.y,
+                thickness: bestWall.thickness
+            };
+        }
+    }
+    
     trimWallAt(worldPt) {
         let bestWall = null, bestProj = null, minD = 30;
         for (const w of this.plan.walls) {
@@ -6208,6 +6624,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         }
 
         this.saveState();
+        this.trimExtendPreview = null;
         this.render();
         this.showToast('Muro tagliato');
     }
@@ -6249,6 +6666,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         }
 
         this.saveState();
+        this.trimExtendPreview = null;
         this.render();
         this.showToast('Muro esteso');
     }
@@ -6500,6 +6918,17 @@ const groupMembers = (this.multiSelected?.includes(f.id)
 
         if (this.tool === 'wall' || this.tool === 'measure') {
             this.snapPreview = this.applySnap(worldPt, this.wallChainStart || this.measureStart);
+            this.render();
+            return;
+        }
+        if (this.tool === 'trim' || this.tool === 'extend') {
+            this.updateTrimExtendPreview(worldPt);
+            this.render();
+            return;
+        }
+        
+        if (this.tool === 'trim' || this.tool === 'extend') {
+            this.updateTrimExtendPreview(worldPt);
             this.render();
             return;
         }
@@ -7886,7 +8315,30 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
     }
 
    drawToolPreviews(ctx) {
-        if (this.tool === 'wall' && this.snapPreview) {
+                if (this.trimExtendPreview && (this.tool === 'trim' || this.tool === 'extend')) {
+            const p = this.trimExtendPreview;
+            const isTrim = p.mode === 'trim';
+            ctx.save();
+            ctx.lineCap = 'butt';
+            ctx.globalAlpha = 0.55;
+            ctx.strokeStyle = isTrim ? '#ef4444' : '#2563eb';   // rosso = taglia, blu = estendi
+            ctx.lineWidth = p.thickness;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+       
+       if (this.tool === 'wall' && this.snapPreview) {
             ctx.save();
 
 // --- DISEGNO DELLE GUIDE DI ALLINEAMENTO CON MISURA ---
