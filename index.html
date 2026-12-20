@@ -3845,6 +3845,7 @@ class FloorPlanApp {
 
 this.selected = null;
 this.multiSelected = [];
+this.marqueeRect = null;
 this.clipboard = null;
 this.contextWorld = null;      
 this.hovered = null;
@@ -5789,11 +5790,12 @@ deleteSelected() {
             this.plan.openings = this.plan.openings.filter(op => op.wallId !== id);
         } else if (type === 'opening') {
             this.plan.openings = this.plan.openings.filter(op => op.id !== id);
-        } else if (type === 'furniture') {
-            this.plan.furniture = this.plan.furniture.filter(f => f.id !== id);
-        } else if (type === 'label') {
-            this.plan.labels = this.plan.labels.filter(l => l.id !== id);
-        }
+} else if (type === 'furniture') {
+    const idsToDelete = (this.multiSelected && this.multiSelected.length > 1)
+        ? this.multiSelected
+        : [id];
+    this.plan.furniture = this.plan.furniture.filter(f => !idsToDelete.includes(f.id) || this.isLocked(f));
+}
         this.clearSelection();
         this.saveState();
         this.render();
@@ -6795,8 +6797,8 @@ if (hit?.type === 'furniture' && !this.shiftPressed) {
         }
     }
 }
-this._lastClickWorld = { x: worldPt.x, y: worldPt.y };if (hit) {
-    if (hit.type === 'furniture') {
+this._lastClickWorld = { x: worldPt.x, y: worldPt.y };
+if (hit && hit.type !== 'room') {    if (hit.type === 'furniture') {
         const clickedFurn = this.plan.furniture.find(x => x.id === hit.id);
         const groupMembers = this.getFurnitureGroup(clickedFurn);
         const targetIds = groupMembers.map(m => m.id);
@@ -6863,11 +6865,16 @@ const groupMembers = (this.multiSelected?.includes(f.id)
                     this.dragState = this.buildWallSlide(w, worldPt);
                 }
             }
-        } else {
-            this.clearSelection();
-            this.isPanning = true;
-            this.lastPanScreen = { x: sx, y: sy };
-        }
+        } else {                            // <--- MODIFICA 2: sostituisci tutto il contenuto dell'else con questo
+    if (!this.shiftPressed) this.clearSelection();
+    this.marqueeRect = {
+        x1: worldPt.x,
+        y1: worldPt.y,
+        x2: worldPt.x,
+        y2: worldPt.y,
+        pendingRoom: hit?.type === 'room' ? hit : null
+    };
+}
         this.render();
     }
 
@@ -6915,7 +6922,12 @@ const groupMembers = (this.multiSelected?.includes(f.id)
             this.render();
             return;
         }
-
+if (this.marqueeRect) {
+    this.marqueeRect.x2 = worldPt.x;
+    this.marqueeRect.y2 = worldPt.y;
+    this.render();
+    return;
+}
         if (this.tool === 'wall' || this.tool === 'measure') {
             this.snapPreview = this.applySnap(worldPt, this.wallChainStart || this.measureStart);
             this.render();
@@ -7006,6 +7018,52 @@ if (ds.type === 'furniture') {
     }
 
     onPointerUp() {
+        if (this.marqueeRect) {
+    const r = this.marqueeRect;
+    this.marqueeRect = null;
+
+    const minX = Math.min(r.x1, r.x2);
+    const maxX = Math.max(r.x1, r.x2);
+    const minY = Math.min(r.y1, r.y2);
+    const maxY = Math.max(r.y1, r.y2);
+
+    // Se hai trascinato per almeno 5 cm, seleziona gli arredi nel rettangolo
+    if (maxX - minX > 5 || maxY - minY > 5) {
+        const foundIds = this.plan.furniture
+            .filter(f => {
+                // Rispetta la visibilità dei livelli
+                const visible = this.isStructuralItem(f.type) ? this.layers.structure : this.layers.furniture;
+                if (!visible) return false;
+                // Controlla se il centro dell'arredo è dentro il rettangolo
+                return f.x >= minX && f.x <= maxX && f.y >= minY && f.y <= maxY;
+            })
+            .map(f => f.id);
+
+        if (this.shiftPressed) {
+            // Con Shift aggiunge alla selezione esistente
+            foundIds.forEach(id => {
+                if (!this.multiSelected.includes(id)) this.multiSelected.push(id);
+            });
+        } else {
+            this.multiSelected = foundIds;
+        }
+
+        if (this.multiSelected.length > 0) {
+            this.selected = { type: 'furniture', id: this.multiSelected[0] };
+            this.updateInspector();
+            this.showToast(`Selezionati ${this.multiSelected.length} elementi`);
+        } else {
+            this.clearSelection();
+        }
+    } else if (r.pendingRoom) {
+        // Era un semplice clic sul pavimento: seleziona la stanza
+        this.selected = r.pendingRoom;
+        this.updateInspector();
+    }
+
+    this.render();
+    return;
+}
         if (this.isPanning) {
             this.isPanning = false;
             this.canvas.style.cursor = this.tool === 'select' ? 'default' : 'crosshair';
@@ -7216,7 +7274,22 @@ if (this.layers.structure) this.drawOpeningArcs(ctx);
 
         if (this.layers.structure) this.drawLabels(ctx);
         this.drawToolPreviews(ctx);
+if (this.marqueeRect) {
+    const r = this.marqueeRect;
+    const x = Math.min(r.x1, r.x2);
+    const y = Math.min(r.y1, r.y2);
+    const w = Math.abs(r.x2 - r.x1);
+    const h = Math.abs(r.y2 - r.y1);
 
+    ctx.save();
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 1.5 / this.zoom;
+    ctx.setLineDash([6 / this.zoom, 4 / this.zoom]);
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x, y, w, h);
+    ctx.restore();
+}
 if (this._highlightAnim) {
             const elapsed = performance.now() - this._highlightAnim.start;
             const duration = 700; // Rapido e reattivo
