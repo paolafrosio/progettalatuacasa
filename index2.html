@@ -654,7 +654,8 @@ const FURNITURE_CATALOG = [
     { id: 'pillar', name: 'Pilastro / Colonna', cat: 'arch', w: 40, d: 40 },
     { id: 'round_pillar', name: 'Colonna Tonda', cat: 'arch', w: 40, d: 40 },
     { id: 'stairs', name: 'Scala a Rampa', cat: 'arch', w: 100, d: 280 },
-   { id: 'balcony', name: 'Balcone / Terrazzo', cat: 'arch', w: 320, d: 120 }, 
+    { id: 'balcony', name: 'Balcone / Terrazzo', cat: 'arch', w: 320, d: 120 },
+    { id: 'balcony_front', name: 'Balcone (Solo Fronte)', cat: 'arch', w: 320, d: 120 },
     { id: 'camino', name: 'Camino a Parete', cat: 'arch', w: 130, d: 45 },
     { id: 'termoarredo', name: 'Termosifone / Scaldas.', cat: 'arch', w: 90, d: 14 },
     // SOGGIORNO
@@ -693,29 +694,38 @@ const FURNITURE_CATALOG = [
     { id: 'bidet', name: 'Bidet', cat: 'bath', w: 38, d: 56 },
     { id: 'bath_sink', name: 'Lavabo Bagno', cat: 'bath', w: 80, d: 50 },
     { id: 'washing_machine', name: 'Lavatrice', cat: 'bath', w: 60, d: 60 },
+    { id: 'freestanding_tub', name: 'Vasca Freestanding', cat: 'bath', w: 80, d: 170 },
+    { id: 'vessel_sink_vanity', name: 'Lavabo d\'appoggio', cat: 'bath', w: 90, d: 50 },
     // ESTERNI / TERRAZZO
-    { id: 'outdoor_tiles', name: 'Piastrellato Esterno', cat: 'outdoor', w: 200, d: 200 },
+    { id: 'outdoor_tiles', name: 'Piastrellato esterno', cat: 'outdoor', w: 200, d: 200 },
     { id: 'outdoor_grass', name: 'Prato / Erba', cat: 'outdoor', w: 200, d: 200 },
-    { id: 'outdoor_tree', name: 'Alberello', cat: 'outdoor', w: 130, d: 130 },
+    { id: 'outdoor_tree', name: 'Albero', cat: 'outdoor', w: 130, d: 130 },
     { id: 'outdoor_shrub', name: 'Arbusto / Siepe', cat: 'outdoor', w: 80, d: 80 },
-    { id: 'outdoor_lounger', name: 'Lettino Prendisole', cat: 'outdoor', w: 75, d: 195 },
-    { id: 'outdoor_table', name: 'Tavolo Esterno 8p', cat: 'outdoor', w: 165, d: 165 }, 
+    { id: 'outdoor_lounger', name: 'Lettino prendisole', cat: 'outdoor', w: 75, d: 195 },
+    { id: 'outdoor_table', name: 'Tavolo esterno 8p', cat: 'outdoor', w: 165, d: 165 }, 
     { id: 'bbq', name: 'Barbecue', cat: 'outdoor', w: 110, d: 55 },
     { id: 'car', name: 'Auto', cat: 'outdoor', w: 450, d: 185 },
-    { id: 'pool', name: 'Piscina Interrata', cat: 'outdoor', w: 600, d: 300 },
+    { id: 'pool', name: 'Piscina', cat: 'outdoor', w: 600, d: 300 },
     { id: 'umbrella', name: 'Ombrellone', cat: 'outdoor', w: 260, d: 260 },
     { id: 'bicycle', name: 'Bicicletta', cat: 'outdoor', w: 175, d: 60 },
+    { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
+    { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
+    { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
+    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
+    { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },
     // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
     { id: 'wall_tv', name: 'TV da Parete', cat: 'decor', w: 130, d: 14 },
     { id: 'wall_mirror', name: 'Specchio a Parete', cat: 'decor', w: 90, d: 10 },
     { id: 'pouf', name: 'Pouf Rotondo', cat: 'decor', w: 55, d: 55 },
-    { id: 'plant', name: 'Pianta Ficus', cat: 'decor', w: 55, d: 55 },
-    { id: 'palm_plant', name: 'Pianta Palma', cat: 'decor', w: 65, d: 65 },
     { id: 'treadmill', name: 'Tapis Roulant', cat: 'decor', w: 85, d: 195 },
     { id: 'exercise_bike', name: 'Cyclette / Spin Bike', cat: 'decor', w: 55, d: 115 },
     { id: 'weight_bench', name: 'Panca + Bilanciere', cat: 'decor', w: 170, d: 145 },
+    { id: 'plant', name: 'Pianta', cat: 'decor', w: 55, d: 55 },
+    { id: 'palm_plant', name: 'Pianta Palma', cat: 'decor', w: 65, d: 65 },
+    { id: 'plant_monstera', name: 'Pianta Monstera', cat: 'decor', w: 65, d: 65 },
+    { id: 'plant_ficus', name: 'Pianta Ficus', cat: 'decor', w: 60, d: 60 },
 ];
 
 function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill = null) {
@@ -2564,6 +2574,8 @@ case 'weight_bench': {
             ctx.restore();
             break;
         }        
+       
+        
         case 'bbq': {
             ctx.fillStyle = materialFill || '#334155';
             ctx.beginPath();
@@ -2583,7 +2595,10 @@ case 'weight_bench': {
             }
             break;
         }
-case 'outdoor_tiles': {
+
+        
+        
+        case 'outdoor_tiles': {
             ctx.shadowColor = 'transparent';
             if (materialFill && typeof materialFill === 'object' && materialFill.pattern) {
                 ctx.save();
@@ -2620,6 +2635,7 @@ case 'outdoor_tiles': {
             ctx.strokeRect(-hw, -hd, w, d);
             break;
         }
+          
 case 'outdoor_grass': {
     ctx.save();
     ctx.shadowColor = 'transparent';
@@ -2651,6 +2667,487 @@ case 'outdoor_grass': {
     ctx.strokeRect(-hw, -hd, w, d);
     break;
 }
+   case 'outdoor_shower': {
+    // 1. Pedana in legno da esterni (doghe in teak/legno)
+    const slats = 7;
+    const gap = 3;
+    const slatW = (w - (slats - 1) * gap) / slats;
+
+    // Fondo scuro tra le doghe (drenaggio)
+    ctx.fillStyle = '#3b2618';
+    ctx.fillRect(-hw, -hd, w, d);
+
+    // Doghe in legno
+    for (let i = 0; i < slats; i++) {
+        const sx = -hw + i * (slatW + gap);
+        ctx.fillStyle = i % 2 === 0 ? '#a9744f' : '#9c6844';
+        ctx.fillRect(sx, -hd + 1, slatW, d - 2);
+        // Sottile bordatura/venatura
+        ctx.strokeStyle = 'rgba(59, 38, 24, 0.35)';
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(sx, -hd + 1, slatW, d - 2);
+    }
+
+    // Bordo perimetrale pedana
+    ctx.strokeStyle = '#5c3a21';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-hw, -hd, w, d);
+
+    // 2. Scarico centrale sulla pedana
+    ctx.fillStyle = '#475569';
+    ctx.beginPath();
+    ctx.arc(0, hd * 0.25, Math.min(w, d) * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 3. Colonna doccia e miscelatore (sul lato superiore)
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(-8, -hd, 16, 12);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(-8, -hd, 16, 12);
+
+    // Braccio e soffione doccia
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, -hd + 12);
+    ctx.lineTo(0, -hd + d * 0.35);
+    ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, -hd + d * 0.35, Math.min(w, d) * 0.14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Fori del soffione
+    ctx.fillStyle = '#64748b';
+    for (let a = 0; a < 8; a++) {
+        const ang = (a / 8) * Math.PI * 2;
+        const r = Math.min(w, d) * 0.07;
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * r, -hd + d * 0.35 + Math.sin(ang) * r, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    break;
+}
+            case 'porphyry_grass': {
+            ctx.save();
+            ctx.shadowColor = 'transparent';
+
+            ctx.beginPath();
+            ctx.rect(-hw, -hd, w, d);
+            ctx.clip();
+
+            // 1. Stessa identica erba di outdoor_grass
+            if (window.app?.floorPatterns?.grass) {
+                ctx.fillStyle = window.app.floorPatterns.grass;
+                ctx.fillRect(-hw, -hd, w, d);
+            } else {
+                ctx.fillStyle = '#18521b';
+                ctx.fillRect(-hw, -hd, w, d);
+            }
+
+            // 2. Piastrelle di porfido intervallate da erba
+            const tileW = 46;
+            const tileH = 38;
+            const gapX = 14; // larghezza fascia d'erba tra le lastre
+            const gapY = 14;
+            const stepX = tileW + gapX;
+            const stepY = tileH + gapY;
+
+            const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
+            let rowIdx = 0;
+
+            for (let y = -hd + gapY / 2; y < hd; y += stepY) {
+                const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
+                let colIdx = 0;
+
+                for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
+                    const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
+                    const jitX = ((seed % 5) - 2) * 1.2;
+                    const jitY = (((seed * 3) % 5) - 2) * 1.0;
+                    const rw = tileW + ((seed % 7) - 3) * 1.5;
+                    const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
+                    const rx = x + jitX;
+                    const ry = y + jitY;
+
+                    if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
+                        // Ombra incassata nell'erba
+                        ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
+                        ctx.beginPath();
+                        ctx.roundRect(rx + 2, ry + 2.5, rw, rh, 4);
+                        ctx.fill();
+
+                        // Corpo lastra in porfido
+                        const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
+                        ctx.fillStyle = col;
+                        ctx.beginPath();
+                        ctx.roundRect(rx, ry, rw, rh, 4);
+                        ctx.fill();
+
+                        // Sfumatura superficiale effetto pietra
+                        const sGrad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+                        sGrad.addColorStop(0, 'rgba(255, 245, 238, 0.16)');
+                        sGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+                        sGrad.addColorStop(1, 'rgba(28, 22, 20, 0.18)');
+                        ctx.fillStyle = sGrad;
+                        ctx.fill();
+
+                        // Bordo leggermente più scuro
+                        ctx.strokeStyle = 'rgba(45, 38, 35, 0.45)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    colIdx++;
+                }
+                rowIdx++;
+            }
+
+            ctx.restore();
+
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#14532d';
+            ctx.lineWidth = isSelected ? 2 : 1.4;
+            ctx.strokeRect(-hw, -hd, w, d);
+            break;
+        }
+
+case 'freestanding_tub': {
+    // Ombra morbida a terra
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(4, 6, hw, hd, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Guscio esterno ovale (bordo spesso ceramica)
+    const outerGrad = ctx.createLinearGradient(-hw, -hd, hw, hd);
+    outerGrad.addColorStop(0, '#ffffff');
+    outerGrad.addColorStop(1, '#e2e8f0');
+    ctx.fillStyle = outerGrad;
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#64748b';
+    ctx.lineWidth = isSelected ? 2.2 : 1.5;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, hw, hd, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Interno vasca (sfumatura concava)
+    const innerW = hw * 0.80;
+    const innerH = hd * 0.84;
+    const innerGrad = ctx.createRadialGradient(-innerW * 0.2, -innerH * 0.2, innerW * 0.1, 0, 0, Math.max(innerW, innerH));
+    innerGrad.addColorStop(0, '#ffffff');
+    innerGrad.addColorStop(0.75, '#f1f5f9');
+    innerGrad.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = innerGrad;
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, innerW, innerH, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Scarico centrale cromato
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, d) * 0.055, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.min(w, d) * 0.035, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rubinetteria a colonna freestanding sul lato sinistro
+    const tapX = -hw - 6;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(tapX, 0, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bocca di erogazione verso l'interno
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.roundRect(tapX + 2, -2.5, 22, 5, 2.5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Leva miscelatore
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(tapX, 0);
+    ctx.lineTo(tapX, -10);
+    ctx.stroke();
+    break;
+}
+
+case 'vessel_sink_vanity': {
+    // 1. Mensola in legno con venature
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.fillRect(-hw + 3, -hd + 4, w, d);
+    ctx.restore();
+
+    const woodGrad = ctx.createLinearGradient(-hw, -hd, hw, hd);
+    woodGrad.addColorStop(0, '#c8a982');
+    woodGrad.addColorStop(0.5, '#b6926a');
+    woodGrad.addColorStop(1, '#a07d55');
+    ctx.fillStyle = woodGrad;
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#6b4f33';
+    ctx.lineWidth = isSelected ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, d, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    // Sottili venature orizzontali del legno
+    ctx.strokeStyle = 'rgba(92, 64, 38, 0.22)';
+    ctx.lineWidth = 0.8;
+    for (let y = -hd + 7; y < hd - 4; y += 6) {
+        ctx.beginPath();
+        ctx.moveTo(-hw + 2, y);
+        ctx.lineTo(hw - 2, y + ((y % 12 === 0) ? 1.2 : -1));
+        ctx.stroke();
+    }
+
+    // 2. Asciugamano piegato a sinistra
+    const tw = Math.min(w * 0.2, 22);
+    const th = Math.min(d * 0.56, 30);
+    const tx = -hw + 8;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.beginPath();
+    ctx.roundRect(tx + 2, -th / 2 + 2, tw, th, 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8f5f0';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(tx, -th / 2, tw, th, 2);
+    ctx.fill();
+    ctx.stroke();
+    // Riga decorativa asciugamano
+    ctx.strokeStyle = '#d6d3d1';
+    ctx.beginPath();
+    ctx.moveTo(tx + 2, th / 2 - 6);
+    ctx.lineTo(tx + tw - 2, th / 2 - 6);
+    ctx.stroke();
+
+    // 3. Lavabo d'appoggio (ciotola in ceramica)
+    const basinR = Math.min(w * 0.24, d * 0.42);
+    const bx = 4;
+    const by = 2;
+
+    // Ombra ciotola
+    ctx.fillStyle = 'rgba(30, 20, 10, 0.22)';
+    ctx.beginPath();
+    ctx.arc(bx + 2, by + 3, basinR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bordo esterno ceramica
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(bx, by, basinR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Interno ciotola concavo
+    const sinkGrad = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, basinR * 0.88);
+    sinkGrad.addColorStop(0, '#ffffff');
+    sinkGrad.addColorStop(0.8, '#e2e8f0');
+    sinkGrad.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = sinkGrad;
+    ctx.beginPath();
+    ctx.arc(bx, by, basinR * 0.88, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Piletta di scarico
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(bx, by, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.arc(bx, by, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Rubinetto a parete sul bordo superiore
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx - 2.5, -hd - 2, 5, (by - basinR * 0.35) + hd + 2, 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Dispenser sapone a destra
+    const sx = hw - 14;
+    const sy = -hd + 14;
+    ctx.fillStyle = '#e7e5e4';
+    ctx.strokeStyle = '#78716c';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2, 0, Math.PI * 2);
+    ctx.fill();
+    break;
+}
+
+case 'plant_monstera': {
+    const r = Math.min(hw, hd);
+
+    // Ombra a terra
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.beginPath();
+    ctx.arc(5, 6, r * 0.82, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vaso in terracotta
+    ctx.fillStyle = '#9a6b4c';
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#5c3a21';
+    ctx.lineWidth = isSelected ? 2 : 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Terriccio scuro
+    ctx.fillStyle = '#4b3621';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Foglie di Monstera disposte a raggiera
+    const leaves = [
+        { ang: 0.2, dist: 0.62, sc: 1.0, col: '#4a7c44' },
+        { ang: 1.1, dist: 0.56, sc: 0.9, col: '#3d6b38' },
+        { ang: 2.0, dist: 0.64, sc: 1.05, col: '#558b4e' },
+        { ang: 2.9, dist: 0.55, sc: 0.88, col: '#44733e' },
+        { ang: 3.8, dist: 0.60, sc: 0.96, col: '#5e9657' },
+        { ang: 4.8, dist: 0.58, sc: 0.94, col: '#3d6b38' },
+        { ang: 5.6, dist: 0.52, sc: 0.82, col: '#69a362' }
+    ];
+
+    leaves.forEach(lf => {
+        ctx.save();
+        ctx.rotate(lf.ang);
+
+        // Stelo
+        ctx.strokeStyle = '#365c32';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(r * lf.dist * 0.7, 0);
+        ctx.stroke();
+
+        // Foglia a cuore allungato
+        ctx.translate(r * lf.dist * 0.75, 0);
+        ctx.fillStyle = lf.col;
+        ctx.strokeStyle = '#254222';
+        ctx.lineWidth = 1;
+        const lw = r * 0.38 * lf.sc;
+        const lh = r * 0.28 * lf.sc;
+
+        ctx.beginPath();
+        ctx.moveTo(-lw * 0.3, 0);
+        ctx.bezierCurveTo(-lw * 0.2, -lh, lw * 0.6, -lh * 0.9, lw, 0);
+        ctx.bezierCurveTo(lw * 0.6, lh * 0.9, -lw * 0.2, lh, -lw * 0.3, 0);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nervatura centrale e tagli laterali tipici della Monstera
+        ctx.strokeStyle = 'rgba(37, 66, 34, 0.55)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-lw * 0.2, 0);
+        ctx.lineTo(lw * 0.85, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#2d4f29';
+        ctx.lineWidth = 1.2;
+        [-0.25, 0.15, 0.5].forEach(t => {
+            const x = lw * t;
+            ctx.beginPath();
+            ctx.moveTo(x, -lh * 0.75);
+            ctx.lineTo(x + lw * 0.08, -lh * 0.25);
+            ctx.moveTo(x, lh * 0.75);
+            ctx.lineTo(x + lw * 0.08, lh * 0.25);
+            ctx.stroke();
+        });
+
+        ctx.restore();
+    });
+    break;
+}
+
+case 'plant_ficus': {
+    const r = Math.min(hw, hd);
+
+    // Ombra a terra
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.beginPath();
+    ctx.arc(4, 5, r * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Vaso in ceramica chiara/pietra
+    ctx.fillStyle = '#d6d3d1';
+    ctx.strokeStyle = isSelected ? '#2563eb' : '#78716c';
+    ctx.lineWidth = isSelected ? 2 : 1.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Terriccio
+    ctx.fillStyle = '#4b3621';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Foglie larghe arrotondate (stile Ficus Lyrata)
+    const leafCount = 9;
+    const greens = ['#4c7a45', '#5d8f54', '#3f6939', '#6ba161', '#487541'];
+    for (let i = 0; i < leafCount; i++) {
+        const ang = (i / leafCount) * Math.PI * 2 + (i % 2) * 0.18;
+        const dist = (i % 2 === 0 ? 0.56 : 0.38) * r;
+        ctx.save();
+        ctx.rotate(ang);
+        ctx.translate(dist, 0);
+
+        ctx.fillStyle = greens[i % greens.length];
+        ctx.strokeStyle = '#2c4c27';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.32, r * 0.21, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nervatura centrale chiara
+        ctx.strokeStyle = 'rgba(220, 252, 231, 0.35)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.26, 0);
+        ctx.lineTo(r * 0.26, 0);
+        ctx.stroke();
+
+        ctx.restore();
+    }
+    break;
+}
+            
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
@@ -2988,7 +3485,163 @@ case 'outdoor_shrub': {
     ctx.restore();
     break;
 }
-case 'balcony': {
+case 'fence': {
+            ctx.shadowColor = 'transparent';
+
+            // Linea centrale / base della recinzione
+            ctx.fillStyle = isSelected ? '#dbeafe' : '#e2e8f0';
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#475569';
+            ctx.lineWidth = 1.2;
+            ctx.fillRect(-hw, -2, w, 4);
+            ctx.strokeRect(-hw, -2, w, 4);
+
+            // Rete o doghe orizzontali
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#64748b';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-hw, -hd / 2);
+            ctx.lineTo(hw, -hd / 2);
+            ctx.moveTo(-hw, hd / 2);
+            ctx.lineTo(hw, hd / 2);
+            ctx.stroke();
+
+            // Paletti verticali lungo tutta la lunghezza
+            const postStep = Math.max(40, Math.min(100, w / 4));
+            const postW = 7;
+            const postH = Math.max(8, Math.min(d, 14));
+            ctx.fillStyle = isSelected ? '#1d4ed8' : '#334155';
+            for (let px = -hw; px < hw - 2; px += postStep) {
+                ctx.fillRect(px - postW / 2, -postH / 2, postW, postH);
+            }
+            // Paletto finale destro
+            ctx.fillRect(hw - postW / 2, -postH / 2, postW, postH);
+            break;
+        }
+case 'low_wall': {
+            ctx.shadowColor = 'transparent';
+
+            // Ombra a terra per dare spessore al muretto
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+            ctx.fillRect(-hw + 3, -hd + 4, w, d);
+
+            // Base in cemento grigio con leggera sfumatura longitudinale
+            const grad = ctx.createLinearGradient(0, -hd, 0, hd);
+            grad.addColorStop(0, '#cbd5e1');   // grigio chiaro (luce superiore)
+            grad.addColorStop(0.5, '#94a3b8'); // grigio cemento medio
+            grad.addColorStop(1, '#64748b');   // grigio scuro (bordo inferiore)
+            ctx.fillStyle = grad;
+            ctx.fillRect(-hw, -hd, w, d);
+
+            // Sottile texture puntinata effetto cemento grezzo
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.08)';
+            for (let x = -hw + 6; x < hw - 4; x += 14) {
+                for (let y = -hd + 4; y < hd - 3; y += 8) {
+                    const ox = ((x * 7 + y * 3) % 5) - 2;
+                    const oy = ((x * 3 + y * 11) % 3) - 1;
+                    ctx.fillRect(x + ox, y + oy, 1.5, 1.5);
+                }
+            }
+
+            // Giunti / fughe tra le lastre della copertina del muretto
+            const slabStep = 60;
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let sx = -hw + slabStep; sx < hw - 5; sx += slabStep) {
+                ctx.moveTo(sx, -hd);
+                ctx.lineTo(sx, hd);
+            }
+            ctx.stroke();
+
+            // Riflesso chiaro interno (simula il bordino smussato della copertina)
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(-hw + 1, -hd + 2);
+            ctx.lineTo(hw - 1, -hd + 2);
+            ctx.stroke();
+
+            // Bordo esterno
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#334155';
+            ctx.lineWidth = isSelected ? 2 : 1.4;
+            ctx.strokeRect(-hw, -hd, w, d);
+            break;
+        }
+            
+       case 'hedge': {
+            ctx.shadowColor = 'transparent';
+            const rBase = Math.max(12, Math.min(d * 0.5, 28));
+            const count = Math.max(2, Math.round(w / (rBase * 1.15)));
+            const stepX = w / count;
+
+            // Genera i centri dei "cespugli" lungo la lunghezza della siepe
+            const clusters = [];
+            for (let i = 0; i < count; i++) {
+                const cx = -hw + stepX * (i + 0.5);
+                const cy = ((i % 2 === 0 ? -1 : 1) * d) * 0.06;
+                const r = rBase * (0.9 + ((i * 37) % 10) * 0.02);
+                clusters.push({ cx, cy, r });
+            }
+
+            // 1. Ombra morbida sotto tutta la siepe
+            ctx.fillStyle = 'rgba(20, 40, 20, 0.14)';
+            for (const c of clusters) {
+                ctx.beginPath();
+                ctx.arc(c.cx + 3, c.cy + 4, c.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 2. Chioma principale con contorno organico a lobi (stile albero/arbusto)
+            ctx.fillStyle = '#3a6b35';
+            ctx.strokeStyle = isSelected ? '#2563eb' : '#1e3f1a';
+            ctx.lineWidth = isSelected ? 2 : 1.1;
+            for (const c of clusters) {
+                ctx.beginPath();
+                const lobes = 10;
+                for (let k = 0; k <= lobes; k++) {
+                    const ang = (k / lobes) * Math.PI * 2;
+                    const wave = 1 + Math.sin(ang * 3 + c.cx * 0.1) * 0.12 + Math.cos(ang * 5) * 0.06;
+                    const px = c.cx + Math.cos(ang) * c.r * wave;
+                    const py = c.cy + Math.sin(ang) * c.r * wave;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // 3. Strato intermedio di fogliame (verde più chiaro)
+            for (let i = 0; i < clusters.length; i++) {
+                const c = clusters[i];
+                ctx.fillStyle = i % 2 === 0 ? '#4d8b46' : '#589c4f';
+                ctx.beginPath();
+                const lobes = 8;
+                const rMid = c.r * 0.72;
+                for (let k = 0; k <= lobes; k++) {
+                    const ang = (k / lobes) * Math.PI * 2;
+                    const wave = 1 + Math.sin(ang * 3 - i) * 0.14;
+                    const px = c.cx - c.r * 0.08 + Math.cos(ang) * rMid * wave;
+                    const py = c.cy - c.r * 0.08 + Math.sin(ang) * rMid * wave;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // 4. Tocchi di luce sulle foglie superiori
+            ctx.fillStyle = 'rgba(190, 242, 175, 0.35)';
+            for (let i = 0; i < clusters.length; i++) {
+                const c = clusters[i];
+                ctx.beginPath();
+                ctx.arc(c.cx - c.r * 0.22, c.cy - c.r * 0.24, c.r * 0.32, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            break;
+        }
+case 'balcony_front':
+        case 'balcony': {
             ctx.shadowColor = 'transparent';
             if (materialFill && typeof materialFill === 'object' && materialFill.pattern) {
                 ctx.save();
@@ -3025,7 +3678,7 @@ case 'balcony': {
                     [0,   60,  30, 60, '#a9a69f'],
                     [30,  60,  60, 60, '#bdb9b0'],
                     [90,  60,  30, 30, '#a3a099'],
-                    [150, 60,  30, 30, '#b6b3ac'],
+                    [150, 60,  30, 60, '#b6b3ac'],
                     [90,  90,  60, 60, '#b2afa8'],
                     [150, 90,  30, 60, '#c2beb5'],
 
@@ -3078,40 +3731,66 @@ case 'balcony': {
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Parapetto / Ringhiera sui 3 lati esterni (sinistra, basso, destra)
+            // Parapetto / Ringhiera
             const railT = 7;
             ctx.fillStyle = isSelected ? '#dbeafe' : '#ffffff';
             ctx.strokeStyle = isSelected ? '#2563eb' : '#1e293b';
             ctx.lineWidth = 1.8;
 
-            ctx.beginPath();
-            ctx.moveTo(-hw, -hd);
-            ctx.lineTo(-hw, hd);
-            ctx.lineTo(hw, hd);
-            ctx.lineTo(hw, -hd);
-            ctx.stroke();
+            const frontOnly = type === 'balcony_front';
 
-            // Doppio profilo corrimano
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(-hw + railT, -hd);
-            ctx.lineTo(-hw + railT, hd - railT);
-            ctx.lineTo(hw - railT, hd - railT);
-            ctx.lineTo(hw - railT, -hd);
-            ctx.stroke();
+            if (frontOnly) {
+                // Solo lato frontale (basso)
+                ctx.beginPath();
+                ctx.moveTo(-hw, hd);
+                ctx.lineTo(hw, hd);
+                ctx.stroke();
 
-            // Montanti / pilastrini della ringhiera
-            ctx.fillStyle = isSelected ? '#2563eb' : '#334155';
-            const postStep = 45;
-            // Montanti lato frontale (basso)
-            for (let px = -hw; px <= hw; px += postStep) {
-                ctx.fillRect(px - 2.5, hd - railT, 5, railT);
-            }
-            ctx.fillRect(hw - 5, hd - railT, 5, railT);
-            // Montanti lati laterali
-            for (let py = -hd; py <= hd; py += postStep) {
-                ctx.fillRect(-hw, py - 2.5, railT, 5);
-                ctx.fillRect(hw - railT, py - 2.5, railT, 5);
+                // Doppio profilo corrimano
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-hw, hd - railT);
+                ctx.lineTo(hw, hd - railT);
+                ctx.stroke();
+
+                // Montanti solo frontali
+                ctx.fillStyle = isSelected ? '#2563eb' : '#334155';
+                const postStep = 45;
+                for (let px = -hw; px <= hw; px += postStep) {
+                    ctx.fillRect(px - 2.5, hd - railT, 5, railT);
+                }
+                ctx.fillRect(hw - 5, hd - railT, 5, railT);
+            } else {
+                // 3 lati esterni (sinistra, basso, destra)
+                ctx.beginPath();
+                ctx.moveTo(-hw, -hd);
+                ctx.lineTo(-hw, hd);
+                ctx.lineTo(hw, hd);
+                ctx.lineTo(hw, -hd);
+                ctx.stroke();
+
+                // Doppio profilo corrimano
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-hw + railT, -hd);
+                ctx.lineTo(-hw + railT, hd - railT);
+                ctx.lineTo(hw - railT, hd - railT);
+                ctx.lineTo(hw - railT, -hd);
+                ctx.stroke();
+
+                // Montanti / pilastrini della ringhiera
+                ctx.fillStyle = isSelected ? '#2563eb' : '#334155';
+                const postStep = 45;
+                // Montanti lato frontale (basso)
+                for (let px = -hw; px <= hw; px += postStep) {
+                    ctx.fillRect(px - 2.5, hd - railT, 5, railT);
+                }
+                ctx.fillRect(hw - 5, hd - railT, 5, railT);
+                // Montanti lati laterali
+                for (let py = -hd; py <= hd; py += postStep) {
+                    ctx.fillRect(-hw, py - 2.5, railT, 5);
+                    ctx.fillRect(hw - railT, py - 2.5, railT, 5);
+                }
             }
             break;
         }
@@ -3166,6 +3845,7 @@ class FloorPlanApp {
 
 this.selected = null;
 this.multiSelected = [];
+this.marqueeRect = null;
 this.clipboard = null;
 this.contextWorld = null;      
 this.hovered = null;
@@ -3175,6 +3855,7 @@ this.hovered = null;
         this.measureStart = null;
         this.mouseWorld = { x: 0, y: 0 };
         this.snapPreview = null;
+        this.trimExtendPreview = null; 
         this.isPanning = false;
         this.lastPanScreen = { x: 0, y: 0 };
         this.spacePressed = false;
@@ -4227,6 +4908,7 @@ setTool(tool) {
     this.wallChainStart = null;
     this.wallLengthInput = '';
     this.measureStart = null;
+    this.trimExtendPreview = null;
         document.querySelectorAll('.tool-btn').forEach(btn => {
             const active = btn.dataset.tool === tool;
             btn.className = active
@@ -4267,8 +4949,8 @@ toggleSnap() {
 }
 
 isStructuralItem(type) {
-        return ['outdoor_grass', 'outdoor_tiles', 'balcony', 'pillar', 'round_pillar', 'stairs'].includes(type);
-    }
+return ['outdoor_grass', 'outdoor_tiles', 'porphyry_grass', 'balcony', 'low_wall', 'balcony_front', 'pillar', 'round_pillar', 'stairs', 'fence', 'hedge'].includes(type);
+}
 
     toggleLayer(name) {
         this.layers[name] = !this.layers[name];
@@ -5074,34 +5756,10 @@ rotateSelected(delta) {
         return null;
     }
 
-duplicateSelected() {
-        if (!this.selected) return;
-        if (this.selected.type === 'furniture') {
-            const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f) return;
-            const copy = { ...f, id: 'furn_' + Date.now(), x: f.x + 25, y: f.y + 25 };
-            this.plan.furniture.push(copy);
-            this.selected = { type: 'furniture', id: copy.id };
-            this.saveState();
-            this.updateInspector();
-            this.render();
-        } else if (this.selected.type === 'opening') {
-            const op = this.plan.openings.find(x => x.id === this.selected.id);
-            if (!op) return;
-            const newT = op.t + 0.15 <= 0.9 ? op.t + 0.15 : Math.max(0.1, op.t - 0.15);
-            const copy = { ...op, id: 'op_' + Date.now(), t: newT };
-            this.plan.openings.push(copy);
-            this.selected = { type: 'opening', id: copy.id };
-            this.saveState();
-            this.updateInspector();
-            this.render();
-            this.showToast('Infisso duplicato');
-        }
-    }
 
 deleteSelected() {
         if (!this.selected) return;
-        if (this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒'); // <-- QUI
+        if (this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒');
         const { type, id } = this.selected;
         if (type === 'wall') {
             this.plan.walls = this.plan.walls.filter(w => w.id !== id);
@@ -5109,111 +5767,222 @@ deleteSelected() {
         } else if (type === 'opening') {
             this.plan.openings = this.plan.openings.filter(op => op.id !== id);
         } else if (type === 'furniture') {
-            this.plan.furniture = this.plan.furniture.filter(f => f.id !== id);
-        } else if (type === 'label') {
-            this.plan.labels = this.plan.labels.filter(l => l.id !== id);
-        }
+            const idsToDelete = (this.multiSelected && this.multiSelected.length > 1)
+                ? this.multiSelected
+                : [id];
+            this.plan.furniture = this.plan.furniture.filter(f => !idsToDelete.includes(f.id) || this.isLocked(f));
+        } else if (type === 'label') {                                      // <-- AGGIUNTO
+            this.plan.labels = this.plan.labels.filter(l => l.id !== id);   // <-- AGGIUNTO
+        }                                                                   // <-- AGGIUNTO
         this.clearSelection();
         this.saveState();
         this.render();
         this.showToast('Elemento eliminato');
     }
-    showContextMenu(clientX, clientY) {
-        const menu = document.getElementById('contextMenu');
-        if (!menu) return;
 
-        const hasSel = !!this.selected && this.selected.type !== 'room';
-        const isLocked = this.isLocked(this.getSelectedItem());
-        const canCopy = hasSel && ['furniture', 'label', 'wall','opening'].includes(this.selected.type);
+copySelected() {
+    if (!this.selected && (!this.multiSelected || this.multiSelected.length === 0)) return;
 
-        document.getElementById('ctxCopy').disabled = !canCopy;
-        document.getElementById('ctxCut').disabled = !canCopy || isLocked;
-        document.getElementById('ctxPaste').disabled = !this.clipboard;
-        document.getElementById('ctxDuplicate').disabled = !canCopy;
-        document.getElementById('ctxDelete').disabled = !hasSel || isLocked;
-        document.getElementById('ctxUndo').disabled = this.historyIndex <= 0;
-        document.getElementById('ctxRedo').disabled = this.historyIndex >= this.history.length - 1;
-
-        menu.classList.remove('hidden');
-        const mw = menu.offsetWidth || 208;
-        const mh = menu.offsetHeight || 220;
-        menu.style.left = Math.min(clientX, window.innerWidth - mw - 8) + 'px';
-        menu.style.top = Math.min(clientY, window.innerHeight - mh - 8) + 'px';
+    // 1. Priorità assoluta alla selezione multipla di arredi
+    if (this.multiSelected && this.multiSelected.length > 1) {
+        const members = this.plan.furniture.filter(x => this.multiSelected.includes(x.id));
+        if (members.length > 1) {
+            this.clipboard = {
+                type: 'furniture_multi',
+                items: JSON.parse(JSON.stringify(members))
+            };
+            this.showToast(`Copiati ${members.length} elementi`);
+            return;
+        }
     }
 
-    hideContextMenu() {
-        document.getElementById('contextMenu')?.classList.add('hidden');
+    // 2. Se l'arredo singolo fa parte di un gruppo, copia l'intero gruppo
+    if (this.selected?.type === 'furniture') {
+        const sel = this.plan.furniture.find(x => x.id === this.selected.id);
+        const members = sel ? this.getFurnitureGroup(sel) : [];
+        if (members.length > 1) {
+            this.clipboard = {
+                type: 'furniture_multi',
+                items: JSON.parse(JSON.stringify(members))
+            };
+            this.showToast(`Copiati ${members.length} elementi`);
+            return;
+        }
     }
 
-    copySelected() {
-        if (!this.selected) return;
-        const item = this.getSelectedItem();
-        if (!item || !['furniture', 'label', 'wall','opening'].includes(this.selected.type)) return;
-        this.clipboard = { type: this.selected.type, data: JSON.parse(JSON.stringify(item)) };
-        this.showToast('Copiato negli appunti');
-    }
+    // 3. Fallback: copia singolo elemento
+    const item = this.getSelectedItem();
+    if (!item || !['furniture', 'label', 'wall', 'opening'].includes(this.selected?.type)) return;
+    this.clipboard = { type: this.selected.type, data: JSON.parse(JSON.stringify(item)) };
+    this.showToast('Copiato negli appunti');
+}
 
     cutSelected() {
         if (!this.selected || this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒');
         this.copySelected();
         if (this.clipboard) this.deleteSelected();
     }
+
+    
+    
 pasteClipboard() {
-        if (!this.clipboard) return;
-        const { type, data } = this.clipboard;
-        const copy = JSON.parse(JSON.stringify(data));
-        delete copy.locked;
+    if (!this.clipboard) return;
+    const { type } = this.clipboard;
+    const target = this.contextWorld || this.mouseWorld || { x: 0, y: 0 };
+    const round5 = (v) => (this.snapEnabled ? Math.round(v / 5) * 5 : Math.round(v));
 
-        const target = this.contextWorld || this.mouseWorld || { x: 0, y: 0 };
-        const round5 = (v) => (this.snapEnabled ? Math.round(v / 5) * 5 : Math.round(v));
+    // Incolla multiplo mantenendo le distanze relative
+    if (type === 'furniture_multi') {
+        const items = JSON.parse(JSON.stringify(this.clipboard.items || []));
+        if (!items.length) return;
 
-        if (type === 'furniture') {
-            copy.id = 'furn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.x = round5(target.x);
-            copy.y = round5(target.y);
-            this.plan.furniture.push(copy);
-        } else if (type === 'label') {
-            copy.id = 'lbl_' + Date.now();
-            copy.x = Math.round(target.x);
-            copy.y = Math.round(target.y);
-            this.plan.labels.push(copy);
-        } else if (type === 'wall') {
-            const cx = (copy.x1 + copy.x2) / 2;
-            const cy = (copy.y1 + copy.y2) / 2;
-            const dx = round5(target.x - cx);
-            const dy = round5(target.y - cy);
-            copy.id = 'wall_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.x1 += dx; copy.x2 += dx;
-            copy.y1 += dy; copy.y2 += dy;
-            this.plan.walls.push(copy);
-        } else if (type === 'opening') {
-            let bestWall = null, bestProj = null, minDist = 80;
-            for (const w of this.plan.walls) {
-                const proj = this.projectPointOnSegment(target, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
-                const d = Math.hypot(target.x - proj.x, target.y - proj.y);
-                if (d < minDist) {
-                    minDist = d;
-                    bestWall = w;
-                    bestProj = proj;
-                }
-            }
-            if (!bestWall) {
-                this.showToast('Fai clic vicino a un muro per incollare l\'infisso');
-                return;
-            }
-            copy.id = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.wallId = bestWall.id;
-            copy.t = Math.max(0.08, Math.min(0.92, bestProj.t));
-            this.plan.openings.push(copy);
+        const minX = Math.min(...items.map(i => i.x));
+        const maxX = Math.max(...items.map(i => i.x));
+        const minY = Math.min(...items.map(i => i.y));
+        const maxY = Math.max(...items.map(i => i.y));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        let dx = round5(target.x - cx);
+        let dy = round5(target.y - cy);
+        if (!this.contextWorld && Math.hypot(dx, dy) < 10) {
+            dx = 25;
+            dy = 25;
         }
 
-        this.selected = { type, id: copy.id };
+        const groupMap = {};
+        const newIds = [];
+        const baseTs = Date.now();
+
+        items.forEach((copy, idx) => {
+            delete copy.locked;
+            copy.id = `furn_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`;
+            copy.x = Math.round(copy.x + dx);
+            copy.y = Math.round(copy.y + dy);
+            if (copy.groupId) {
+                if (!groupMap[copy.groupId]) groupMap[copy.groupId] = `grp_${baseTs}_${idx}`;
+                copy.groupId = groupMap[copy.groupId];
+            }
+            this.plan.furniture.push(copy);
+            newIds.push(copy.id);
+        });
+
+        this.multiSelected = newIds;
+        this.selected = { type: 'furniture', id: newIds[0] };
+        this.contextWorld = null;
         this.saveState();
         this.updateInspector();
         this.render();
-        this.showToast('Elemento incollato');
+        this.showToast(`Incollati ${newIds.length} elementi`);
+        return;
     }
 
+    const copy = JSON.parse(JSON.stringify(this.clipboard.data));
+    delete copy.locked;
+
+    if (type === 'furniture') {
+        copy.id = 'furn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.x = round5(target.x);
+        copy.y = round5(target.y);
+        delete copy.groupId;
+        this.plan.furniture.push(copy);
+    } else if (type === 'label') {
+        copy.id = 'lbl_' + Date.now();
+        copy.x = Math.round(target.x);
+        copy.y = Math.round(target.y);
+        this.plan.labels.push(copy);
+    } else if (type === 'wall') {
+        const cx = (copy.x1 + copy.x2) / 2;
+        const cy = (copy.y1 + copy.y2) / 2;
+        const dx = round5(target.x - cx);
+        const dy = round5(target.y - cy);
+        copy.id = 'wall_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.x1 += dx; copy.x2 += dx;
+        copy.y1 += dy; copy.y2 += dy;
+        this.plan.walls.push(copy);
+    } else if (type === 'opening') {
+        let bestWall = null, bestProj = null, minDist = 80;
+        for (const w of this.plan.walls) {
+            const proj = this.projectPointOnSegment(target, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+            const d = Math.hypot(target.x - proj.x, target.y - proj.y);
+            if (d < minDist) { minDist = d; bestWall = w; bestProj = proj; }
+        }
+        if (!bestWall) {
+            this.showToast('Fai clic vicino a un muro per incollare l\'infisso');
+            return;
+        }
+        copy.id = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.wallId = bestWall.id;
+        copy.t = Math.max(0.08, Math.min(0.92, bestProj.t));
+        this.plan.openings.push(copy);
+    }
+
+    this.multiSelected = [];
+    this.selected = { type, id: copy.id };
+    this.contextWorld = null;
+    this.saveState();
+    this.updateInspector();
+    this.render();
+    this.showToast('Elemento incollato');
+}
+
+
+
+
+    
+duplicateSelected() {
+    if (!this.selected && (!this.multiSelected || this.multiSelected.length === 0)) return;
+
+    const useMulti = this.multiSelected && this.multiSelected.length > 1;
+    if (useMulti || this.selected?.type === 'furniture') {
+        const sel = this.selected?.type === 'furniture'
+            ? this.plan.furniture.find(x => x.id === this.selected.id)
+            : null;
+        const members = useMulti
+            ? this.plan.furniture.filter(x => this.multiSelected.includes(x.id))
+            : (sel ? this.getFurnitureGroup(sel) : []);
+
+        if (!members.length) return;
+
+        const baseTs = Date.now();
+        const groupMap = {};
+        const newIds = [];
+
+        members.forEach((f, idx) => {
+            const copy = JSON.parse(JSON.stringify(f));
+            delete copy.locked;
+            copy.id = `furn_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`;
+            copy.x += 25;
+            copy.y += 25;
+            if (copy.groupId) {
+                if (!groupMap[copy.groupId]) groupMap[copy.groupId] = `grp_${baseTs}_${idx}`;
+                copy.groupId = groupMap[copy.groupId];
+            }
+            this.plan.furniture.push(copy);
+            newIds.push(copy.id);
+        });
+
+        this.multiSelected = newIds.length > 1 ? newIds : [];
+        this.selected = { type: 'furniture', id: newIds[0] };
+        this.saveState();
+        this.updateInspector();
+        this.render();
+        this.showToast(newIds.length > 1 ? `Duplicati ${newIds.length} elementi` : 'Elemento duplicato');
+        return;
+    }
+
+    if (this.selected?.type === 'opening') {
+        const op = this.plan.openings.find(x => x.id === this.selected.id);
+        if (!op) return;
+        const newT = op.t + 0.15 <= 0.9 ? op.t + 0.15 : Math.max(0.1, op.t - 0.15);
+        const copy = { ...op, id: 'op_' + Date.now(), t: newT };
+        this.plan.openings.push(copy);
+        this.selected = { type: 'opening', id: copy.id };
+        this.saveState();
+        this.updateInspector();
+        this.render();
+        this.showToast('Infisso duplicato');
+    }
+}
 
 
     
@@ -5364,13 +6133,14 @@ pasteClipboard() {
         return inside;
     }
 getFurnitureOrder(item) {
-    if (item.type === 'outdoor_grass') return 0;
-    if (item.type === 'outdoor_tiles') return 1;
-    if (item.type === 'balcony') return 2;
-    if (item.type === 'rug' || item.type === 'round_rug') return 3;
-    if (item.type === 'outdoor_shrub') return 9;
-    if (item.type === 'outdoor_tree' || item.type === 'tree') return 15;
-    return 10;
+if (item.type === 'outdoor_grass') return 0;
+if (item.type === 'outdoor_tiles' || item.type === 'porphyry_grass') return 1;
+if (item.type === 'balcony') return 2;
+if (item.type === 'rug' || item.type === 'round_rug') return 3;
+if (item.type === 'fence' || item.type === 'hedge' || item.type === 'low_wall') return 3;
+if (item.type === 'outdoor_shrub') return 9;
+if (item.type === 'outdoor_tree' || item.type === 'tree') return 15;
+return 10;
 }
 
 sortFurnitureForDraw(items) {
@@ -5420,8 +6190,7 @@ hitTestAllFurniture(pt) {
             }
         }
 
-        const isGround = (t) => t === 'outdoor_grass' || t === 'outdoor_tiles';
-
+const isGround = (t) => t === 'outdoor_grass' || t === 'outdoor_tiles' || t === 'porphyry_grass';
         const orderedFurn = this.sortFurnitureForDraw(
             this.plan.furniture.filter(f => this.isStructuralItem(f.type) ? this.layers.structure : this.layers.furniture)
         ).reverse();
@@ -5576,7 +6345,7 @@ if ((e.key === 'Delete' || e.key === 'Backspace') && this.selected && this.tool 
             if (e.key.toLowerCase() === 'r' && this.selected?.type === 'furniture') this.rotateSelected(90);
 if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
     e.preventDefault();
-        if (this.isLocked(this.getSelectedItem())) {
+    if (this.isLocked(this.getSelectedItem())) {
         this.showToast('Elemento bloccato 🔒');
         return;
     }
@@ -5593,6 +6362,17 @@ if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].include
     } else if (this.selected.type === 'wall') {
         const w = this.plan.walls.find(x => x.id === this.selected.id);
         if (w) { w.x1 += dx; w.x2 += dx; w.y1 += dy; w.y2 += dy; }
+    } else if (this.selected.type === 'opening') {
+        const op = this.plan.openings.find(x => x.id === this.selected.id);
+        const w = op && this.plan.walls.find(x => x.id === op.wallId);
+        if (op && w) {
+            const lenSq = Math.pow(w.x2 - w.x1, 2) + Math.pow(w.y2 - w.y1, 2);
+            if (lenSq > 0) {
+                // Converte lo spostamento (dx, dy) nella variazione lungo il muro (dt)
+                const dt = (dx * (w.x2 - w.x1) + dy * (w.y2 - w.y1)) / lenSq;
+                op.t = Math.max(0.08, Math.min(0.92, op.t + dt));
+            }
+        }
     }
 
     this._key = 'nudge_' + this.selected.id; // raggruppa gli spostamenti in un solo Undo
@@ -5600,7 +6380,7 @@ if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].include
     this._key = null;
     this.render();
     return;
-} 
+}
             if (e.key.toLowerCase() === 'v') this.setTool('select');
             if (e.key.toLowerCase() === 'w') this.setTool('wall');
             if (e.key.toLowerCase() === 'd') this.setTool('door');
@@ -5638,7 +6418,11 @@ if (this.selected && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].include
             this.zoomAt(sx, sy, factor);
         }, { passive: false });
 
-        this.canvas.addEventListener('mousedown', (e) => this.onPointerDown(e.clientX, e.clientY, e.button));
+
+        this.canvas.addEventListener('mousedown', (e) => {
+    this.shiftPressed = e.shiftKey;
+    this.onPointerDown(e.clientX, e.clientY, e.button);
+});
         window.addEventListener('mousemove', (e) => this.onPointerMove(e.clientX, e.clientY));
         window.addEventListener('mouseup', () => this.onPointerUp());
 
@@ -5788,11 +6572,26 @@ this.container.addEventListener('contextmenu', (e) => {
     const wp = this.screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
     this.contextWorld = wp;
 
-    const hit = this.hitTest(wp);
-    if (hit && (!this.selected || this.selected.id !== hit.id)) {
-        this.selected = hit;
-        this.updateInspector();
-        this.render();
+const hit = this.hitTest(wp);
+    const hasMulti = this.multiSelected && this.multiSelected.length > 1;
+
+    if (hit && hit.type !== 'room') {
+        const isPartOfMulti =
+            hasMulti &&
+            hit.type === 'furniture' &&
+            this.multiSelected.includes(hit.id);
+
+        if (!isPartOfMulti) {
+            this.multiSelected = hit.type === 'furniture'
+                ? this.getFurnitureGroup(
+                    this.plan.furniture.find(x => x.id === hit.id)
+                  ).map(m => m.id)
+                : [];
+            if (this.multiSelected.length <= 1) this.multiSelected = [];
+            this.selected = hit;
+            this.updateInspector();
+            this.render();
+        }
     }
     this.showContextMenu(e.clientX, e.clientY);
 });
@@ -5813,6 +6612,83 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         return { t, u, x: ax + t * rX, y: ay + t * rY };
     }
 
+updateTrimExtendPreview(worldPt) {
+        this.trimExtendPreview = null;
+        if (this.tool !== 'trim' && this.tool !== 'extend') return;
+
+        let bestWall = null, bestProj = null, minD = 30;
+        for (const w of this.plan.walls) {
+            const proj = this.projectPointOnSegment(worldPt, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+            const d = Math.hypot(worldPt.x - proj.x, worldPt.y - proj.y);
+            if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
+        }
+        if (!bestWall) return;
+        if (this.isLocked(bestWall)) return;
+
+        if (this.tool === 'trim') {
+            const hits = [];
+            for (const o of this.plan.walls) {
+                if (o.id === bestWall.id) continue;
+                const inter = this.lineIntersectParam(bestWall.x1, bestWall.y1, bestWall.x2, bestWall.y2, o.x1, o.y1, o.x2, o.y2);
+                if (inter && inter.t > 0.01 && inter.t < 0.99 && inter.u >= -0.02 && inter.u <= 1.02) {
+                    hits.push(inter);
+                }
+            }
+            if (!hits.length) return;
+
+            const tClick = bestProj.t;
+            const left = hits.filter(h => h.t < tClick).sort((a, b) => b.t - a.t)[0];
+            const right = hits.filter(h => h.t > tClick).sort((a, b) => a.t - b.t)[0];
+
+            let x1, y1, x2, y2;
+            if (left && right) {
+                x1 = left.x; y1 = left.y;
+                x2 = right.x; y2 = right.y;
+            } else if (left) {
+                x1 = left.x; y1 = left.y;
+                x2 = bestWall.x2; y2 = bestWall.y2;
+            } else if (right) {
+                x1 = bestWall.x1; y1 = bestWall.y1;
+                x2 = right.x; y2 = right.y;
+            } else {
+                return;
+            }
+
+            this.trimExtendPreview = {
+                mode: 'trim',
+                x1, y1, x2, y2,
+                thickness: bestWall.thickness
+            };
+        } else if (this.tool === 'extend') {
+            const extendEnd = bestProj.t >= 0.5;
+            let bestT = Infinity, targetPt = null;
+
+            for (const o of this.plan.walls) {
+                if (o.id === bestWall.id) continue;
+                const inter = this.lineIntersectParam(bestWall.x1, bestWall.y1, bestWall.x2, bestWall.y2, o.x1, o.y1, o.x2, o.y2);
+                if (!inter || inter.u < -0.02 || inter.u > 1.02) continue;
+
+                if (extendEnd && inter.t > 1.001 && inter.t < bestT) {
+                    bestT = inter.t;
+                    targetPt = inter;
+                } else if (!extendEnd && inter.t < -0.001 && Math.abs(inter.t) < bestT) {
+                    bestT = Math.abs(inter.t);
+                    targetPt = inter;
+                }
+            }
+            if (!targetPt) return;
+
+            this.trimExtendPreview = {
+                mode: 'extend',
+                x1: extendEnd ? bestWall.x2 : bestWall.x1,
+                y1: extendEnd ? bestWall.y2 : bestWall.y1,
+                x2: targetPt.x,
+                y2: targetPt.y,
+                thickness: bestWall.thickness
+            };
+        }
+    }
+    
     trimWallAt(worldPt) {
         let bestWall = null, bestProj = null, minD = 30;
         for (const w of this.plan.walls) {
@@ -5821,7 +6697,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
             if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
         }
         if (!bestWall) { this.showToast('Clicca sulla parte di muro da tagliare'); return; }
-
+        if (this.isLocked(bestWall)) { this.showToast('Elemento bloccato 🔒'); return; }
         const hits = [];
         for (const o of this.plan.walls) {
             if (o.id === bestWall.id) continue;
@@ -5855,6 +6731,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         }
 
         this.saveState();
+        this.trimExtendPreview = null;
         this.render();
         this.showToast('Muro tagliato');
     }
@@ -5867,7 +6744,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
             if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
         }
         if (!bestWall) { this.showToast('Clicca vicino all\'estremità del muro da estendere'); return; }
-
+        if (this.isLocked(bestWall)) { this.showToast('Elemento bloccato 🔒'); return; }
         const extendEnd = bestProj.t >= 0.5;
         let bestT = Infinity, targetPt = null;
 
@@ -5896,6 +6773,7 @@ lineIntersectParam(ax, ay, bx, by, cx, cy, dx, dy) {
         }
 
         this.saveState();
+        this.trimExtendPreview = null;
         this.render();
         this.showToast('Muro esteso');
     }
@@ -6024,8 +6902,8 @@ if (hit?.type === 'furniture' && !this.shiftPressed) {
         }
     }
 }
-this._lastClickWorld = { x: worldPt.x, y: worldPt.y };if (hit) {
-    if (hit.type === 'furniture') {
+this._lastClickWorld = { x: worldPt.x, y: worldPt.y };
+if (hit && hit.type !== 'room') {    if (hit.type === 'furniture') {
         const clickedFurn = this.plan.furniture.find(x => x.id === hit.id);
         const groupMembers = this.getFurnitureGroup(clickedFurn);
         const targetIds = groupMembers.map(m => m.id);
@@ -6039,9 +6917,15 @@ this._lastClickWorld = { x: worldPt.x, y: worldPt.y };if (hit) {
                 });
             }
             const allIn = targetIds.every(id => this.multiSelected.includes(id));
-            if (allIn) {
-                this.multiSelected = this.multiSelected.filter(id => !targetIds.includes(id));
-            } else {
+        if (allIn) {
+    this.multiSelected = this.multiSelected.filter(id => !targetIds.includes(id));
+    this.selected = this.multiSelected.length > 0
+        ? { type: 'furniture', id: this.multiSelected[0] }
+        : null;
+    this.updateInspector();
+    this.render();
+    return;
+} else {
                 targetIds.forEach(id => {
                     if (!this.multiSelected.includes(id)) this.multiSelected.push(id);
                 });
@@ -6092,11 +6976,16 @@ const groupMembers = (this.multiSelected?.includes(f.id)
                     this.dragState = this.buildWallSlide(w, worldPt);
                 }
             }
-        } else {
-            this.clearSelection();
-            this.isPanning = true;
-            this.lastPanScreen = { x: sx, y: sy };
-        }
+        } else {                            // <--- MODIFICA 2: sostituisci tutto il contenuto dell'else con questo
+    if (!this.shiftPressed) this.clearSelection();
+    this.marqueeRect = {
+        x1: worldPt.x,
+        y1: worldPt.y,
+        x2: worldPt.x,
+        y2: worldPt.y,
+        pendingRoom: hit?.type === 'room' ? hit : null
+    };
+}
         this.render();
     }
 
@@ -6144,9 +7033,20 @@ const groupMembers = (this.multiSelected?.includes(f.id)
             this.render();
             return;
         }
-
+if (this.marqueeRect) {
+    this.marqueeRect.x2 = worldPt.x;
+    this.marqueeRect.y2 = worldPt.y;
+    this.render();
+    return;
+}
         if (this.tool === 'wall' || this.tool === 'measure') {
             this.snapPreview = this.applySnap(worldPt, this.wallChainStart || this.measureStart);
+            this.render();
+            return;
+        }
+        
+        if (this.tool === 'trim' || this.tool === 'extend') {
+            this.updateTrimExtendPreview(worldPt);
             this.render();
             return;
         }
@@ -6229,6 +7129,52 @@ if (ds.type === 'furniture') {
     }
 
     onPointerUp() {
+        if (this.marqueeRect) {
+    const r = this.marqueeRect;
+    this.marqueeRect = null;
+
+    const minX = Math.min(r.x1, r.x2);
+    const maxX = Math.max(r.x1, r.x2);
+    const minY = Math.min(r.y1, r.y2);
+    const maxY = Math.max(r.y1, r.y2);
+
+    // Se hai trascinato per almeno 5 cm, seleziona gli arredi nel rettangolo
+    if (maxX - minX > 5 || maxY - minY > 5) {
+        const foundIds = this.plan.furniture
+            .filter(f => {
+                // Rispetta la visibilità dei livelli
+                const visible = this.isStructuralItem(f.type) ? this.layers.structure : this.layers.furniture;
+                if (!visible) return false;
+                // Controlla se il centro dell'arredo è dentro il rettangolo
+                return f.x >= minX && f.x <= maxX && f.y >= minY && f.y <= maxY;
+            })
+            .map(f => f.id);
+
+        if (this.shiftPressed) {
+            // Con Shift aggiunge alla selezione esistente
+            foundIds.forEach(id => {
+                if (!this.multiSelected.includes(id)) this.multiSelected.push(id);
+            });
+        } else {
+            this.multiSelected = foundIds;
+        }
+
+        if (this.multiSelected.length > 0) {
+            this.selected = { type: 'furniture', id: this.multiSelected[0] };
+            this.updateInspector();
+            this.showToast(`Selezionati ${this.multiSelected.length} elementi`);
+        } else {
+            this.clearSelection();
+        }
+    } else if (r.pendingRoom) {
+        // Era un semplice clic sul pavimento: seleziona la stanza
+        this.selected = r.pendingRoom;
+        this.updateInspector();
+    }
+
+    this.render();
+    return;
+}
         if (this.isPanning) {
             this.isPanning = false;
             this.canvas.style.cursor = this.tool === 'select' ? 'default' : 'crosshair';
@@ -6439,7 +7385,22 @@ if (this.layers.structure) this.drawOpeningArcs(ctx);
 
         if (this.layers.structure) this.drawLabels(ctx);
         this.drawToolPreviews(ctx);
+if (this.marqueeRect) {
+    const r = this.marqueeRect;
+    const x = Math.min(r.x1, r.x2);
+    const y = Math.min(r.y1, r.y2);
+    const w = Math.abs(r.x2 - r.x1);
+    const h = Math.abs(r.y2 - r.y1);
 
+    ctx.save();
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 1.5 / this.zoom;
+    ctx.setLineDash([6 / this.zoom, 4 / this.zoom]);
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x, y, w, h);
+    ctx.restore();
+}
 if (this._highlightAnim) {
             const elapsed = performance.now() - this._highlightAnim.start;
             const duration = 700; // Rapido e reattivo
@@ -6833,9 +7794,8 @@ drawOpeningArcs(ctx) {
 drawFurniture(ctx, layerMode = 'normal') {
 const items = this.plan.furniture.filter(f => {
     if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
-    if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'balcony') && this.layers.structure;
-    if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'balcony') return false;
-    const isStruct = this.isStructuralItem(f.type);
+if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') && this.layers.structure;   
+if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') return false;    const isStruct = this.isStructuralItem(f.type);
     if (isStruct && !this.layers.structure) return false;
     if (!isStruct && !this.layers.furniture) return false;
     return true;
@@ -6905,24 +7865,73 @@ ctx.restore();
         }
 
 // Maniglie di rotazione e ridimensionamento sopra tutto
+// Evidenziazione chiara sopra tutto per selezione singola, multipla e anteprima rettangolo
 if (layerMode === 'normal') {
-    const sel = this.selected?.type === 'furniture' && this.plan.furniture.find(x => x.id === this.selected.id);
-            if (sel) {
+    const lw = Math.max(1.6, 2 / this.zoom);
+    const dash = [6 / this.zoom, 4 / this.zoom];
+
+    // 1. Anteprima live durante il trascinamento del rettangolo
+    if (this.marqueeRect) {
+        const minX = Math.min(this.marqueeRect.x1, this.marqueeRect.x2);
+        const maxX = Math.max(this.marqueeRect.x1, this.marqueeRect.x2);
+        const minY = Math.min(this.marqueeRect.y1, this.marqueeRect.y2);
+        const maxY = Math.max(this.marqueeRect.y1, this.marqueeRect.y2);
+        for (const f of this.plan.furniture) {
+            const visible = this.isStructuralItem(f.type) ? this.layers.structure : this.layers.furniture;
+            if (!visible) continue;
+            if (f.x >= minX && f.x <= maxX && f.y >= minY && f.y <= maxY) {
                 ctx.save();
-                ctx.translate(sel.x, sel.y);
-                ctx.rotate(((sel.rotation || 0) * Math.PI) / 180);
+                ctx.translate(f.x, f.y);
+                ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
+                ctx.fillStyle = 'rgba(37, 99, 235, 0.18)';
                 ctx.strokeStyle = '#2563eb';
-                ctx.lineWidth = 1.6;
-                ctx.setLineDash([4, 3]);
-                ctx.strokeRect(-sel.w / 2 - 4, -sel.d / 2 - 4, sel.w + 8, sel.d + 8);
-                ctx.setLineDash([]);
+                ctx.lineWidth = lw;
+                ctx.fillRect(-f.w / 2 - 3, -f.d / 2 - 3, f.w + 6, f.d + 6);
+                ctx.strokeRect(-f.w / 2 - 3, -f.d / 2 - 3, f.w + 6, f.d + 6);
                 ctx.restore();
-if (!this.isLocked(sel)) {
-    this.drawFurnitureHandles(ctx, sel);
-}            }
+            }
         }
     }
 
+    // 2. Evidenziazione di tutti gli oggetti in selezione multipla
+    const multiIds = (this.multiSelected && this.multiSelected.length > 0) ? this.multiSelected : [];
+    for (const id of multiIds) {
+        const mf = this.plan.furniture.find(x => x.id === id);
+        if (!mf) continue;
+        const isPrimary = this.selected?.type === 'furniture' && this.selected.id === mf.id;
+        ctx.save();
+        ctx.translate(mf.x, mf.y);
+        ctx.rotate(((mf.rotation || 0) * Math.PI) / 180);
+        ctx.fillStyle = isPrimary ? 'rgba(37, 99, 235, 0.14)' : 'rgba(124, 58, 237, 0.14)';
+        ctx.strokeStyle = isPrimary ? '#2563eb' : '#7c3aed';
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.fillRect(-mf.w / 2 - 4, -mf.d / 2 - 4, mf.w + 8, mf.d + 8);
+        ctx.strokeRect(-mf.w / 2 - 4, -mf.d / 2 - 4, mf.w + 8, mf.d + 8);
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
+
+    // 3. Selezione singola + maniglie di rotazione e ridimensionamento
+    const sel = this.selected?.type === 'furniture' && this.plan.furniture.find(x => x.id === this.selected.id);
+    if (sel) {
+        if (!multiIds.includes(sel.id)) {
+            ctx.save();
+            ctx.translate(sel.x, sel.y);
+            ctx.rotate(((sel.rotation || 0) * Math.PI) / 180);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = lw;
+            ctx.setLineDash(dash);
+            ctx.strokeRect(-sel.w / 2 - 4, -sel.d / 2 - 4, sel.w + 8, sel.d + 8);
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+        if (!this.isLocked(sel)) {
+            this.drawFurnitureHandles(ctx, sel);
+        }
+    }
+}
+}
     drawFurnitureHandles(ctx, f) {
         ctx.save();
         ctx.translate(f.x, f.y);
@@ -7534,7 +8543,30 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
     }
 
    drawToolPreviews(ctx) {
-        if (this.tool === 'wall' && this.snapPreview) {
+                if (this.trimExtendPreview && (this.tool === 'trim' || this.tool === 'extend')) {
+            const p = this.trimExtendPreview;
+            const isTrim = p.mode === 'trim';
+            ctx.save();
+            ctx.lineCap = 'butt';
+            ctx.globalAlpha = 0.55;
+            ctx.strokeStyle = isTrim ? '#ef4444' : '#2563eb';   // rosso = taglia, blu = estendi
+            ctx.lineWidth = p.thickness;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(p.x1, p.y1);
+            ctx.lineTo(p.x2, p.y2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+       
+       if (this.tool === 'wall' && this.snapPreview) {
             ctx.save();
 
 // --- DISEGNO DELLE GUIDE DI ALLINEAMENTO CON MISURA ---
