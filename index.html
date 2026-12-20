@@ -5783,58 +5783,52 @@ duplicateSelected() {
 
 deleteSelected() {
         if (!this.selected) return;
-        if (this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒'); // <-- QUI
+        if (this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒');
         const { type, id } = this.selected;
         if (type === 'wall') {
             this.plan.walls = this.plan.walls.filter(w => w.id !== id);
             this.plan.openings = this.plan.openings.filter(op => op.wallId !== id);
         } else if (type === 'opening') {
             this.plan.openings = this.plan.openings.filter(op => op.id !== id);
-} else if (type === 'furniture') {
-    const idsToDelete = (this.multiSelected && this.multiSelected.length > 1)
-        ? this.multiSelected
-        : [id];
-    this.plan.furniture = this.plan.furniture.filter(f => !idsToDelete.includes(f.id) || this.isLocked(f));
-}
+        } else if (type === 'furniture') {
+            const idsToDelete = (this.multiSelected && this.multiSelected.length > 1)
+                ? this.multiSelected
+                : [id];
+            this.plan.furniture = this.plan.furniture.filter(f => !idsToDelete.includes(f.id) || this.isLocked(f));
+        } else if (type === 'label') {                                      // <-- AGGIUNTO
+            this.plan.labels = this.plan.labels.filter(l => l.id !== id);   // <-- AGGIUNTO
+        }                                                                   // <-- AGGIUNTO
         this.clearSelection();
         this.saveState();
         this.render();
         this.showToast('Elemento eliminato');
     }
-    showContextMenu(clientX, clientY) {
-        const menu = document.getElementById('contextMenu');
-        if (!menu) return;
 
-        const hasSel = !!this.selected && this.selected.type !== 'room';
-        const isLocked = this.isLocked(this.getSelectedItem());
-        const canCopy = hasSel && ['furniture', 'label', 'wall','opening'].includes(this.selected.type);
+copySelected() {
+    if (!this.selected) return;
 
-        document.getElementById('ctxCopy').disabled = !canCopy;
-        document.getElementById('ctxCut').disabled = !canCopy || isLocked;
-        document.getElementById('ctxPaste').disabled = !this.clipboard;
-        document.getElementById('ctxDuplicate').disabled = !canCopy;
-        document.getElementById('ctxDelete').disabled = !hasSel || isLocked;
-        document.getElementById('ctxUndo').disabled = this.historyIndex <= 0;
-        document.getElementById('ctxRedo').disabled = this.historyIndex >= this.history.length - 1;
+    // Copia multipla arredi (da rettangolo di selezione, Shift+Click o gruppo)
+    if (this.selected.type === 'furniture') {
+        const sel = this.plan.furniture.find(x => x.id === this.selected.id);
+        const members = (this.multiSelected && this.multiSelected.length > 1)
+            ? this.plan.furniture.filter(x => this.multiSelected.includes(x.id))
+            : this.getFurnitureGroup(sel);
 
-        menu.classList.remove('hidden');
-        const mw = menu.offsetWidth || 208;
-        const mh = menu.offsetHeight || 220;
-        menu.style.left = Math.min(clientX, window.innerWidth - mw - 8) + 'px';
-        menu.style.top = Math.min(clientY, window.innerHeight - mh - 8) + 'px';
+        if (members.length > 1) {
+            this.clipboard = {
+                type: 'furniture_multi',
+                items: JSON.parse(JSON.stringify(members))
+            };
+            this.showToast(`Copiati ${members.length} elementi`);
+            return;
+        }
     }
 
-    hideContextMenu() {
-        document.getElementById('contextMenu')?.classList.add('hidden');
-    }
-
-    copySelected() {
-        if (!this.selected) return;
-        const item = this.getSelectedItem();
-        if (!item || !['furniture', 'label', 'wall','opening'].includes(this.selected.type)) return;
-        this.clipboard = { type: this.selected.type, data: JSON.parse(JSON.stringify(item)) };
-        this.showToast('Copiato negli appunti');
-    }
+    const item = this.getSelectedItem();
+    if (!item || !['furniture', 'label', 'wall', 'opening'].includes(this.selected.type)) return;
+    this.clipboard = { type: this.selected.type, data: JSON.parse(JSON.stringify(item)) };
+    this.showToast('Copiato negli appunti');
+}
 
     cutSelected() {
         if (!this.selected || this.isLocked(this.getSelectedItem())) return this.showToast('Elemento bloccato 🔒');
@@ -5842,61 +5836,139 @@ deleteSelected() {
         if (this.clipboard) this.deleteSelected();
     }
 pasteClipboard() {
-        if (!this.clipboard) return;
-        const { type, data } = this.clipboard;
-        const copy = JSON.parse(JSON.stringify(data));
-        delete copy.locked;
+    if (!this.clipboard) return;
+    const { type } = this.clipboard;
+    const target = this.contextWorld || this.mouseWorld || { x: 0, y: 0 };
+    const round5 = (v) => (this.snapEnabled ? Math.round(v / 5) * 5 : Math.round(v));
 
-        const target = this.contextWorld || this.mouseWorld || { x: 0, y: 0 };
-        const round5 = (v) => (this.snapEnabled ? Math.round(v / 5) * 5 : Math.round(v));
+    // Incolla multiplo mantenendo le distanze relative
+    if (type === 'furniture_multi') {
+        const items = JSON.parse(JSON.stringify(this.clipboard.items || []));
+        if (!items.length) return;
 
-        if (type === 'furniture') {
-            copy.id = 'furn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.x = round5(target.x);
-            copy.y = round5(target.y);
+        const minX = Math.min(...items.map(i => i.x));
+        const maxX = Math.max(...items.map(i => i.x));
+        const minY = Math.min(...items.map(i => i.y));
+        const maxY = Math.max(...items.map(i => i.y));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const dx = round5(target.x - cx);
+        const dy = round5(target.y - cy);
+
+        const groupMap = {};
+        const newIds = [];
+        const baseTs = Date.now();
+
+        items.forEach((copy, idx) => {
+            delete copy.locked;
+            copy.id = `furn_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`;
+            copy.x = Math.round(copy.x + dx);
+            copy.y = Math.round(copy.y + dy);
+            if (copy.groupId) {
+                if (!groupMap[copy.groupId]) groupMap[copy.groupId] = `grp_${baseTs}_${idx}`;
+                copy.groupId = groupMap[copy.groupId];
+            }
             this.plan.furniture.push(copy);
-        } else if (type === 'label') {
-            copy.id = 'lbl_' + Date.now();
-            copy.x = Math.round(target.x);
-            copy.y = Math.round(target.y);
-            this.plan.labels.push(copy);
-        } else if (type === 'wall') {
-            const cx = (copy.x1 + copy.x2) / 2;
-            const cy = (copy.y1 + copy.y2) / 2;
-            const dx = round5(target.x - cx);
-            const dy = round5(target.y - cy);
-            copy.id = 'wall_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.x1 += dx; copy.x2 += dx;
-            copy.y1 += dy; copy.y2 += dy;
-            this.plan.walls.push(copy);
-        } else if (type === 'opening') {
-            let bestWall = null, bestProj = null, minDist = 80;
-            for (const w of this.plan.walls) {
-                const proj = this.projectPointOnSegment(target, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
-                const d = Math.hypot(target.x - proj.x, target.y - proj.y);
-                if (d < minDist) {
-                    minDist = d;
-                    bestWall = w;
-                    bestProj = proj;
-                }
-            }
-            if (!bestWall) {
-                this.showToast('Fai clic vicino a un muro per incollare l\'infisso');
-                return;
-            }
-            copy.id = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-            copy.wallId = bestWall.id;
-            copy.t = Math.max(0.08, Math.min(0.92, bestProj.t));
-            this.plan.openings.push(copy);
-        }
+            newIds.push(copy.id);
+        });
 
-        this.selected = { type, id: copy.id };
+        this.multiSelected = newIds;
+        this.selected = { type: 'furniture', id: newIds[0] };
         this.saveState();
         this.updateInspector();
         this.render();
-        this.showToast('Elemento incollato');
+        this.showToast(`Incollati ${newIds.length} elementi`);
+        return;
     }
 
+    const copy = JSON.parse(JSON.stringify(this.clipboard.data));
+    delete copy.locked;
+
+    if (type === 'furniture') {
+        copy.id = 'furn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.x = round5(target.x);
+        copy.y = round5(target.y);
+        delete copy.groupId;
+        this.plan.furniture.push(copy);
+    } else if (type === 'label') {
+        copy.id = 'lbl_' + Date.now();
+        copy.x = Math.round(target.x);
+        copy.y = Math.round(target.y);
+        this.plan.labels.push(copy);
+    } else if (type === 'wall') {
+        const cx = (copy.x1 + copy.x2) / 2;
+        const cy = (copy.y1 + copy.y2) / 2;
+        const dx = round5(target.x - cx);
+        const dy = round5(target.y - cy);
+        copy.id = 'wall_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.x1 += dx; copy.x2 += dx;
+        copy.y1 += dy; copy.y2 += dy;
+        this.plan.walls.push(copy);
+    } else if (type === 'opening') {
+        let bestWall = null, bestProj = null, minDist = 80;
+        for (const w of this.plan.walls) {
+            const proj = this.projectPointOnSegment(target, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
+            const d = Math.hypot(target.x - proj.x, target.y - proj.y);
+            if (d < minDist) { minDist = d; bestWall = w; bestProj = proj; }
+        }
+        if (!bestWall) {
+            this.showToast('Fai clic vicino a un muro per incollare l\'infisso');
+            return;
+        }
+        copy.id = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        copy.wallId = bestWall.id;
+        copy.t = Math.max(0.08, Math.min(0.92, bestProj.t));
+        this.plan.openings.push(copy);
+    }
+
+    this.multiSelected = [];
+    this.selected = { type, id: copy.id };
+    this.saveState();
+    this.updateInspector();
+    this.render();
+    this.showToast('Elemento incollato');
+}
+duplicateSelected() {
+    if (!this.selected) return;
+    if (this.selected.type === 'furniture') {
+        const sel = this.plan.furniture.find(x => x.id === this.selected.id);
+        if (!sel) return;
+        const members = (this.multiSelected && this.multiSelected.length > 1)
+            ? this.plan.furniture.filter(x => this.multiSelected.includes(x.id))
+            : this.getFurnitureGroup(sel);
+
+        const baseTs = Date.now();
+        const newIds = [];
+        members.forEach((f, idx) => {
+            const copy = JSON.parse(JSON.stringify(f));
+            delete copy.locked;
+            delete copy.groupId;
+            copy.id = `furn_${baseTs}_${idx}`;
+            copy.x += 25;
+            copy.y += 25;
+            this.plan.furniture.push(copy);
+            newIds.push(copy.id);
+        });
+
+        this.multiSelected = newIds.length > 1 ? newIds : [];
+        this.selected = { type: 'furniture', id: newIds[0] };
+        this.saveState();
+        this.updateInspector();
+        this.render();
+        if (newIds.length > 1) this.showToast(`Duplicati ${newIds.length} elementi`);
+    } else if (this.selected.type === 'opening') {
+        const op = this.plan.openings.find(x => x.id === this.selected.id);
+        if (!op) return;
+        const newT = op.t + 0.15 <= 0.9 ? op.t + 0.15 : Math.max(0.1, op.t - 0.15);
+        const copy = { ...op, id: 'op_' + Date.now(), t: newT };
+        this.plan.openings.push(copy);
+        this.selected = { type: 'opening', id: copy.id };
+        this.saveState();
+        this.updateInspector();
+        this.render();
+        this.showToast('Infisso duplicato');
+    }
+}
 
 
     
@@ -7754,23 +7826,72 @@ ctx.restore();
         }
 
 // Maniglie di rotazione e ridimensionamento sopra tutto
+// Evidenziazione chiara sopra tutto per selezione singola, multipla e anteprima rettangolo
 if (layerMode === 'normal') {
-    const sel = this.selected?.type === 'furniture' && this.plan.furniture.find(x => x.id === this.selected.id);
-            if (sel) {
+    const lw = Math.max(1.6, 2 / this.zoom);
+    const dash = [6 / this.zoom, 4 / this.zoom];
+
+    // 1. Anteprima live durante il trascinamento del rettangolo
+    if (this.marqueeRect) {
+        const minX = Math.min(this.marqueeRect.x1, this.marqueeRect.x2);
+        const maxX = Math.max(this.marqueeRect.x1, this.marqueeRect.x2);
+        const minY = Math.min(this.marqueeRect.y1, this.marqueeRect.y2);
+        const maxY = Math.max(this.marqueeRect.y1, this.marqueeRect.y2);
+        for (const f of this.plan.furniture) {
+            const visible = this.isStructuralItem(f.type) ? this.layers.structure : this.layers.furniture;
+            if (!visible) continue;
+            if (f.x >= minX && f.x <= maxX && f.y >= minY && f.y <= maxY) {
                 ctx.save();
-                ctx.translate(sel.x, sel.y);
-                ctx.rotate(((sel.rotation || 0) * Math.PI) / 180);
+                ctx.translate(f.x, f.y);
+                ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
+                ctx.fillStyle = 'rgba(37, 99, 235, 0.18)';
                 ctx.strokeStyle = '#2563eb';
-                ctx.lineWidth = 1.6;
-                ctx.setLineDash([4, 3]);
-                ctx.strokeRect(-sel.w / 2 - 4, -sel.d / 2 - 4, sel.w + 8, sel.d + 8);
-                ctx.setLineDash([]);
+                ctx.lineWidth = lw;
+                ctx.fillRect(-f.w / 2 - 3, -f.d / 2 - 3, f.w + 6, f.d + 6);
+                ctx.strokeRect(-f.w / 2 - 3, -f.d / 2 - 3, f.w + 6, f.d + 6);
                 ctx.restore();
-if (!this.isLocked(sel)) {
-    this.drawFurnitureHandles(ctx, sel);
-}            }
+            }
         }
     }
+
+    // 2. Evidenziazione di tutti gli oggetti in selezione multipla
+    const multiIds = (this.multiSelected && this.multiSelected.length > 0) ? this.multiSelected : [];
+    for (const id of multiIds) {
+        const mf = this.plan.furniture.find(x => x.id === id);
+        if (!mf) continue;
+        const isPrimary = this.selected?.type === 'furniture' && this.selected.id === mf.id;
+        ctx.save();
+        ctx.translate(mf.x, mf.y);
+        ctx.rotate(((mf.rotation || 0) * Math.PI) / 180);
+        ctx.fillStyle = isPrimary ? 'rgba(37, 99, 235, 0.14)' : 'rgba(124, 58, 237, 0.14)';
+        ctx.strokeStyle = isPrimary ? '#2563eb' : '#7c3aed';
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.fillRect(-mf.w / 2 - 4, -mf.d / 2 - 4, mf.w + 8, mf.d + 8);
+        ctx.strokeRect(-mf.w / 2 - 4, -mf.d / 2 - 4, mf.w + 8, mf.d + 8);
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
+
+    // 3. Selezione singola + maniglie di rotazione e ridimensionamento
+    const sel = this.selected?.type === 'furniture' && this.plan.furniture.find(x => x.id === this.selected.id);
+    if (sel) {
+        if (!multiIds.includes(sel.id)) {
+            ctx.save();
+            ctx.translate(sel.x, sel.y);
+            ctx.rotate(((sel.rotation || 0) * Math.PI) / 180);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = lw;
+            ctx.setLineDash(dash);
+            ctx.strokeRect(-sel.w / 2 - 4, -sel.d / 2 - 4, sel.w + 8, sel.d + 8);
+            ctx.setLineDash([]);
+            ctx.restore();
+        }
+        if (!this.isLocked(sel)) {
+            this.drawFurnitureHandles(ctx, sel);
+        }
+    }
+}
 
     drawFurnitureHandles(ctx, f) {
         ctx.save();
