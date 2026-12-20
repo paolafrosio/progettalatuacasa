@@ -177,35 +177,7 @@
             Visibilità & Blocco Livelli
         </div>
 
-        <!-- Struttura & Esterni -->
-        <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
-            <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
-                <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
-                <span>Struttura & Esterni</span>
-            </button>
-            <div class="flex items-center gap-0.5">
-                <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
-                <button onclick="app.toggleLayer('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Struttura">
-                    <span class="layer-eye block text-blue-600"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Arredi -->
-        <div id="layerRow_furniture" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
-            <button id="layerBtn_furniture" onclick="app.toggleLayer('furniture')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
-                <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
-                <span>Arredi</span>
-            </button>
-            <div class="flex items-center gap-0.5">
-                <button id="layerLock_furniture" onclick="app.toggleLayerLock('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Arredi"></button>
-                <button onclick="app.toggleLayer('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Arredi">
-                    <span class="layer-eye block text-blue-600"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Misure / Quote (solo visibilità) -->
+        <!-- Misure-->
         <div id="layerRow_dimensions" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
             <button id="layerBtn_dimensions" onclick="app.toggleLayer('dimensions')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
                 <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 shrink-0"></span>
@@ -218,6 +190,35 @@
                 </button>
             </div>
         </div>
+
+       <!-- Arredi -->
+        <div id="layerRow_furniture" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
+            <button id="layerBtn_furniture" onclick="app.toggleLayer('furniture')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
+                <span>Arredi</span>
+            </button>
+            <div class="flex items-center gap-0.5">
+                <button id="layerLock_furniture" onclick="app.toggleLayerLock('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Arredi"></button>
+                <button onclick="app.toggleLayer('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Arredi">
+                    <span class="layer-eye block text-blue-600"></span>
+                </button>
+            </div>
+        </div>
+    
+        <!-- Muri e esterni -->
+        <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
+            <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
+                <span>Muri e esterni -</span>
+            </button>
+            <div class="flex items-center gap-0.5">
+                <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
+                <button onclick="app.toggleLayer('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Struttura">
+                    <span class="layer-eye block text-blue-600"></span>
+                </button>
+            </div>
+        </div>
+
     </div>
         
 </div>
