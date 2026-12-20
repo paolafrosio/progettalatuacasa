@@ -1862,26 +1862,210 @@ case 'kitchen_L': {
             ctx.stroke();
             break;
         }
-        case 'walkin_shower': {
-            ctx.fillStyle = '#f8fafc';
+    case 'walkin_shower': {
+            ctx.save();
+            ctx.shadowColor = 'transparent';
+
+            const r = Math.min(4, w * 0.04, d * 0.04);
+            const pad = Math.min(5, w * 0.05, d * 0.06);
+            const glassLen = w * 0.68;
+            const glassEnd = -hw + glassLen;
+            const glassT = Math.max(4, Math.min(6, d * 0.06));
+            const glassY = hd - glassT;
+
+            // 1. Piatto doccia con leggero gradiente verso la canalina (effetto resina/pietra)
+            const trayGrad = ctx.createLinearGradient(-hw, 0, hw, 0);
+            trayGrad.addColorStop(0, '#e2e8f0');
+            trayGrad.addColorStop(0.28, '#f1f5f9');
+            trayGrad.addColorStop(1, '#f8fafc');
+            ctx.fillStyle = trayGrad;
             ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 4);
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.fill();
+
+            // Clipping interno per mantenere pendenze e dettagli dentro il perimetro
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.clip();
+
+            // Ribasso / bordino interno filo pavimento
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(-hw + pad * 0.6, -hd + pad * 0.6, w - pad * 1.2, d - pad * 1.2, Math.max(1, r - 1));
+            ctx.stroke();
+
+            // 2. Canalina di scarico lineare sul lato sinistro (zona umida)
+            const drainW = Math.max(6, Math.min(9, w * 0.065));
+            const drainX = -hw + pad + 2;
+            const drainMarginY = Math.max(8, d * 0.12);
+            const drainY = -hd + drainMarginY;
+            const drainH = Math.max(16, d - drainMarginY * 2);
+
+            // 3. Linee di pendenza convergenti verso la canalina
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(hw - pad * 0.6, -hd + pad * 0.6);
+            ctx.lineTo(drainX + drainW, drainY);
+            ctx.moveTo(hw - pad * 0.6, hd - pad * 0.6);
+            ctx.lineTo(drainX + drainW, drainY + drainH);
+            ctx.moveTo(-hw + pad * 0.6, -hd + pad * 0.6);
+            ctx.lineTo(drainX, drainY);
+            ctx.moveTo(-hw + pad * 0.6, hd - pad * 0.6);
+            ctx.lineTo(drainX, drainY + drainH);
+            ctx.stroke();
+
+            // Corpo scuro incassato e griglia acciaio della canalina
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.roundRect(drainX - 1, drainY - 1, drainW + 2, drainH + 2, 2);
+            ctx.fill();
+
+            const drainGrad = ctx.createLinearGradient(drainX, 0, drainX + drainW, 0);
+            drainGrad.addColorStop(0, '#cbd5e1');
+            drainGrad.addColorStop(0.5, '#f1f5f9');
+            drainGrad.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = drainGrad;
+            ctx.beginPath();
+            ctx.roundRect(drainX, drainY, drainW, drainH, 1.5);
+            ctx.fill();
+
+            // Fessure della griglia
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 0.9;
+            for (let y = drainY + 3.5; y <= drainY + drainH - 3.5; y += 4.5) {
+                ctx.beginPath();
+                ctx.moveTo(drainX + 1.4, y);
+                ctx.lineTo(drainX + drainW - 1.4, y);
+                ctx.stroke();
+            }
+
+            // 4. Miscelatore a muro (lato sinistro) e soffione a pioggia
+            const headSize = Math.max(12, Math.min(22, w * 0.16, d * 0.28));
+            const headX = Math.max(drainX + drainW + 4, -hw + w * 0.22 - headSize / 2);
+            const headY = -headSize / 2;
+
+            // Piastra miscelatore sul bordo sinistro (sfalsata rispetto al braccio)
+            const mixH = Math.max(8, Math.min(13, d * 0.16));
+            const mixY = -hd + drainMarginY + 1;
+            if (mixY + mixH < headY - 1) {
+                ctx.fillStyle = '#cbd5e1';
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.roundRect(-hw + 0.5, mixY, 3.5, mixH, 1);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Braccio del soffione dalla parete sinistra
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = Math.max(2, Math.min(3, d * 0.035));
+            ctx.beginPath();
+            ctx.moveTo(-hw, 0);
+            ctx.lineTo(headX + headSize * 0.35, 0);
+            ctx.stroke();
+
+            // Rosetta di fissaggio a parete
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-hw, -2.5, 3, 5);
+
+            // Ombra soffusa sotto il soffione
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.11)';
+            ctx.beginPath();
+            ctx.roundRect(headX + 1.5, headY + 2, headSize, headSize, 2.5);
+            ctx.fill();
+
+            // Testa del soffione cromata
+            const headGrad = ctx.createLinearGradient(headX, headY, headX + headSize, headY + headSize);
+            headGrad.addColorStop(0, '#f8fafc');
+            headGrad.addColorStop(0.5, '#cbd5e1');
+            headGrad.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = headGrad;
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(headX, headY, headSize, headSize, 2.5);
             ctx.fill();
             ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = '#cbd5e1';
+
+            // Ugelli (griglia 4x4 o 3x3 su misure piccole)
+            ctx.fillStyle = 'rgba(51, 65, 85, 0.65)';
+            const gridN = headSize >= 16 ? 4 : 3;
+            const gridPad = headSize * 0.22;
+            const step = (headSize - gridPad * 2) / (gridN - 1);
+            for (let ix = 0; ix < gridN; ix++) {
+                for (let iy = 0; iy < gridN; iy++) {
+                    ctx.beginPath();
+                    ctx.arc(headX + gridPad + ix * step, headY + gridPad + iy * step, 0.75, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 5. Tirante superiore di fissaggio vetro -> parete opposta
+            const barX = glassEnd - Math.min(10, w * 0.08);
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.6)';
+            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(-hw + 12, hd - 10);
-            ctx.lineTo(hw - 12, hd - 10);
+            ctx.moveTo(barX, -hd + 2);
+            ctx.lineTo(barX, glassY);
             ctx.stroke();
-            ctx.fillStyle = '#94a3b8';
-            ctx.fillRect(-hw + 14, hd - 12, w - 28, 4);
+
+            ctx.strokeStyle = 'rgba(241, 245, 249, 0.7)';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(barX - 0.3, -hd + 2);
+            ctx.lineTo(barX - 0.3, glassY);
+            ctx.stroke();
+
+            // Attacchi metallici del tirante
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(barX - 2.5, -hd, 5, 3);
+            ctx.fillRect(barX - 2.5, glassY - 2.5, 5, 2.5);
+
+            // 6. Soglia tratteggiata sull'ingresso libero (basso a destra)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(glassEnd + 4, hd - 2.5);
+            ctx.lineTo(hw - pad, hd - 2.5);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.restore(); // fine clipping
+
+            // Bordo esterno del piatto doccia
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.stroke();
+
+            // 7. Parete fissa in vetro temperato (spessore, riflesso e profili)
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+            ctx.fillRect(-hw, glassY, glassLen, glassT);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-hw + 3, glassY + glassT * 0.42);
+            ctx.lineTo(glassEnd - 2, glassY + glassT * 0.42);
+            ctx.stroke();
+
             ctx.strokeStyle = '#0284c7';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(-hw, hd);
-            ctx.lineTo(-hw + w * 0.68, hd);
-            ctx.stroke();
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(-hw, glassY, glassLen, glassT);
+
+            // Profilo a muro (sinistra) e terminale bordo vetro (destra)
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(-hw - 0.5, glassY - 0.5, 4, glassT + 1);
+            ctx.fillStyle = '#0369a1';
+            ctx.fillRect(glassEnd - 1.5, glassY - 0.5, 2.2, glassT + 1);
+
+            ctx.restore();
             break;
         }
         case 'outdoor_lounger': {
@@ -5185,7 +5369,7 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propWidthRow').classList.remove('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
                 const picker = document.getElementById('propCustomColorPicker');
                 if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
                     picker.value = f.material;
@@ -5195,7 +5379,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
             document.getElementById('propZOrderActions')?.classList.remove('hidden');
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 document.getElementById('propRoomFloorGroup').classList.remove('hidden');
                 document.getElementById('propFloorAngleRange').value = f.floorAngle || 0;
                 document.getElementById('propFloorAngle').value = f.floorAngle || 0;
@@ -5593,7 +5777,7 @@ rotateSelected(delta) {
             if (floorType !== 'custom') delete this.plan.roomStyles[id].customImg;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floor = floorType;
             if (floorType !== 'custom') delete f.customFloorImg;
         } else {
@@ -5613,7 +5797,7 @@ rotateSelected(delta) {
             this._key = 'floorAngle_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorAngle = angle;
             this._key = 'floorAngle_' + f.id;
         } else {
@@ -5635,7 +5819,7 @@ rotateSelected(delta) {
             this._key = 'floorScale_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorScale = scale;
             this._key = 'floorScale_' + f.id;
         } else {
@@ -5668,7 +5852,7 @@ rotateSelected(delta) {
                     this.floorPatterns['custom_' + id] = this.ctx.createPattern(c, 'repeat');
                 } else if (this.selected.type === 'furniture') {
                     const f = this.plan.furniture.find(x => x.id === this.selected.id);
-                    if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+                    if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
                     f.floor = 'custom';
                     f.customFloorImg = dataUrl;
                     this.floorPatterns['custom_' + f.id] = this.ctx.createPattern(c, 'repeat');
@@ -6047,7 +6231,7 @@ pasteClipboard() {
 getFurnitureOrder(item) {
 if (item.type === 'outdoor_grass') return 0;
 if (item.type === 'outdoor_tiles' || item.type === 'porphyry_grass') return 1;
-if (item.type === 'balcony') return 2;
+if (item.type === 'balcony' || item.type === 'balcony_front') return 2;
 if (item.type === 'rug' || item.type === 'round_rug') return 3;
 if (item.type === 'fence' || item.type === 'hedge' || item.type === 'low_wall') return 3;
 if (item.type === 'outdoor_shrub') return 9;
@@ -7608,21 +7792,22 @@ drawOpeningArcs(ctx) {
     
 /* ---- Arredi ---- */
 drawFurniture(ctx, layerMode = 'normal') {
-const items = this.plan.furniture.filter(f => {
-    if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
-if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') && this.layers.structure;   
-if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') return false;    const isStruct = this.isStructuralItem(f.type);
-    if (isStruct && !this.layers.structure) return false;
-    if (!isStruct && !this.layers.furniture) return false;
-    return true;
-});
+    const items = this.plan.furniture.filter(f => {
+        if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
+        if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') && this.layers.structure;
+        if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') return false;
+        const isStruct = this.isStructuralItem(f.type);
+        if (isStruct && !this.layers.structure) return false;
+        if (!isStruct && !this.layers.furniture) return false;
+        return true;
+    });
 const sortedFurniture = this.sortFurnitureForDraw(items);
         for (const f of sortedFurniture) {
             const isSelected = this.selected?.type === 'furniture' && this.selected.id === f.id;
             const matFill = this.getFurnitureMaterialFill(f);
 
 let balconyStyle = null;
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 let pat = null;
                 if (f.floor && f.floor !== 'none') {
                     pat = f.floor === 'custom'
@@ -7660,7 +7845,7 @@ let balconyStyle = null;
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
 ctx.save();
 ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
-const fillArg = ['balcony', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
+const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
 drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
 ctx.restore();
             if (isSelected) {
@@ -7724,8 +7909,8 @@ if (!this.isLocked(sel)) {
 
         // Per il balcone (o elementi esterni) non mostrare i raggi interni
         const isInsideRoom = this.detectedRooms.some(r => this.pointInPolygon({ x: f.x, y: f.y }, r.points));
-        if (f.type === 'balcony' || !isInsideRoom) {
-            return;
+if (f.type === 'balcony' || f.type === 'balcony_front' || !isInsideRoom) {
+    return;
         }
 
         // --- Distanze dai muri ---
@@ -8031,7 +8216,7 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
 
         // 3. QUOTE FISSE PER I BALCONI (Larghezza e Profondità sempre visibili)
         for (const f of this.plan.furniture) {
-            if (f.type !== 'balcony') continue;
+if (f.type !== 'balcony' && f.type !== 'balcony_front') continue;
             const rot = ((f.rotation || 0) * Math.PI) / 180;
             const cos = Math.cos(rot), sin = Math.sin(rot);
 
