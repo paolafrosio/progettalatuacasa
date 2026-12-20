@@ -6590,7 +6590,7 @@ updateTrimExtendPreview(worldPt) {
             if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
         }
         if (!bestWall) { this.showToast('Clicca sulla parte di muro da tagliare'); return; }
-
+        if (this.isLocked(bestWall)) { this.showToast('Elemento bloccato 🔒'); return; }
         const hits = [];
         for (const o of this.plan.walls) {
             if (o.id === bestWall.id) continue;
@@ -6637,7 +6637,7 @@ updateTrimExtendPreview(worldPt) {
             if (d < minD) { minD = d; bestWall = w; bestProj = proj; }
         }
         if (!bestWall) { this.showToast('Clicca vicino all\'estremità del muro da estendere'); return; }
-
+        if (this.isLocked(bestWall)) { this.showToast('Elemento bloccato 🔒'); return; }
         const extendEnd = bestProj.t >= 0.5;
         let bestT = Infinity, targetPt = null;
 
@@ -6918,11 +6918,6 @@ const groupMembers = (this.multiSelected?.includes(f.id)
 
         if (this.tool === 'wall' || this.tool === 'measure') {
             this.snapPreview = this.applySnap(worldPt, this.wallChainStart || this.measureStart);
-            this.render();
-            return;
-        }
-        if (this.tool === 'trim' || this.tool === 'extend') {
-            this.updateTrimExtendPreview(worldPt);
             this.render();
             return;
         }
