@@ -7608,13 +7608,15 @@ drawOpeningArcs(ctx) {
     
 /* ---- Arredi ---- */
 drawFurniture(ctx, layerMode = 'normal') {
-const items = this.plan.furniture.filter(f => {
-    if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
-if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') && this.layers.structure;
-if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') return false;    if (isStruct && !this.layers.structure) return false;
-    if (!isStruct && !this.layers.furniture) return false;
-    return true;
-});
+    const items = this.plan.furniture.filter(f => {
+        if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
+        if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') && this.layers.structure;
+        if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') return false;
+        const isStruct = this.isStructuralItem(f.type);
+        if (isStruct && !this.layers.structure) return false;
+        if (!isStruct && !this.layers.furniture) return false;
+        return true;
+    });
 const sortedFurniture = this.sortFurnitureForDraw(items);
         for (const f of sortedFurniture) {
             const isSelected = this.selected?.type === 'furniture' && this.selected.id === f.id;
