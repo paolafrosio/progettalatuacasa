@@ -50,13 +50,13 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-[#063666] flex items-center justify-center text-white shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                     </svg>
                 </div>
                 <div class="hidden sm:block">
-                    <h1 class="text-sm font-bold text-slate-900 leading-tight">Progetta la tua casa <span class="text-blue-600">2D</span></h1>
+                    <h1 class="text-sm font-bold text-slate-900 leading-tight">Progetta la tua casa <span class="text-[#063666]">2D</span></h1>
                     <p class="text-[11px] text-slate-400 leading-tight">Planimetria & Interior CAD</p>
                 </div>
             </div>
@@ -156,8 +156,7 @@
             </div>
 
 <button id="snapToggleBtn" onclick="app.toggleSnap()"
-  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-700 shadow-xs flex items-center gap-1.5 transition"
-  aria-pressed="true"
+class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs flex items-center gap-1.5 transition"  aria-pressed="true"
   title="Aggancio magnetico alla griglia e ai muri">
   <span id="snapDot" class="w-2 h-2 rounded-full bg-white"></span>
   <span class="hidden sm:inline">Snap</span>
@@ -177,35 +176,7 @@
             Visibilità & Blocco Livelli
         </div>
 
-        <!-- Struttura & Esterni -->
-        <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
-            <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
-                <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
-                <span>Struttura & Esterni</span>
-            </button>
-            <div class="flex items-center gap-0.5">
-                <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
-                <button onclick="app.toggleLayer('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Struttura">
-                    <span class="layer-eye block text-blue-600"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Arredi -->
-        <div id="layerRow_furniture" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
-            <button id="layerBtn_furniture" onclick="app.toggleLayer('furniture')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
-                <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
-                <span>Arredi</span>
-            </button>
-            <div class="flex items-center gap-0.5">
-                <button id="layerLock_furniture" onclick="app.toggleLayerLock('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Arredi"></button>
-                <button onclick="app.toggleLayer('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Arredi">
-                    <span class="layer-eye block text-blue-600"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Misure / Quote (solo visibilità) -->
+        <!-- Misure-->
         <div id="layerRow_dimensions" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
             <button id="layerBtn_dimensions" onclick="app.toggleLayer('dimensions')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
                 <span class="w-2.5 h-2.5 rounded-sm bg-blue-600 shrink-0"></span>
@@ -218,6 +189,35 @@
                 </button>
             </div>
         </div>
+
+       <!-- Arredi -->
+        <div id="layerRow_furniture" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
+            <button id="layerBtn_furniture" onclick="app.toggleLayer('furniture')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
+                <span>Arredi</span>
+            </button>
+            <div class="flex items-center gap-0.5">
+                <button id="layerLock_furniture" onclick="app.toggleLayerLock('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Arredi"></button>
+                <button onclick="app.toggleLayer('furniture')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Arredi">
+                    <span class="layer-eye block text-blue-600"></span>
+                </button>
+            </div>
+        </div>
+    
+        <!-- Muri e esterni -->
+        <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
+            <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
+                <span>Muri e esterni -</span>
+            </button>
+            <div class="flex items-center gap-0.5">
+                <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
+                <button onclick="app.toggleLayer('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Mostra / Nascondi livello Struttura">
+                    <span class="layer-eye block text-blue-600"></span>
+                </button>
+            </div>
+        </div>
+
     </div>
         
 </div>
@@ -228,7 +228,7 @@
     <div class="flex-1 flex overflow-hidden relative">
 
         <!-- LEFT SIDEBAR: Catalogo Arredi & Elementi -->
-        <aside id="catalogSidebar" class="w-64 sm:w-72 bg-white border-r border-slate-200 flex flex-col z-20 shrink-0 transition-all duration-200">
+        <aside id="catalogSidebar" class="w-64 sm:w-72 bg-[#063666] border-r border-slate-200 flex flex-col z-20 shrink-0 transition-all duration-200">
             <div class="p-3 border-b border-slate-100">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Catalogo Arredi</span>
@@ -333,22 +333,24 @@
 </div>
 
             <div id="inspectorBody" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-xs">
-                <!-- Sezione Dimensioni -->
+<!-- Sezione Dimensioni -->
                 <div id="propDimensionsGroup" class="space-y-2.5">
                     <div id="propLengthRow">
                         <label class="block font-semibold text-slate-600 mb-1" id="propLengthLabel">Lunghezza (m)</label>
                         <input type="number" id="propLength" step="0.05" min="0.1" onchange="app.updateSelectedProp('length', parseFloat(this.value))"
                             class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
                     </div>
-                    <div id="propWidthRow">
-                        <label class="block font-semibold text-slate-600 mb-1" id="propWidthLabel">Larghezza (m)</label>
-                        <input type="number" id="propWidth" step="0.05" min="0.1" onchange="app.updateSelectedProp('width', parseFloat(this.value))"
-                            class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
-                    </div>
-                    <div id="propDepthRow">
-                        <label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Profondità (m)</label>
-                        <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
-                            class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                    <div class="flex gap-2">
+                        <div id="propWidthRow" class="flex-1 min-w-0">
+                            <label class="block font-semibold text-slate-600 mb-1" id="propWidthLabel">Larghezza (m)</label>
+                            <input type="number" id="propWidth" step="0.05" min="0.1" onchange="app.updateSelectedProp('width', parseFloat(this.value))"
+                                class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                        </div>
+                        <div id="propDepthRow" class="flex-1 min-w-0">
+                            <label class="block font-semibold text-slate-600 mb-1" id="propDepthLabel">Lunghezza (m)</label>
+                            <input type="number" id="propDepth" step="0.05" min="0.1" onchange="app.updateSelectedProp('depth', parseFloat(this.value))"
+                                class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono-num focus:border-blue-500 outline-none">
+                        </div>
                     </div>
                     <div id="propThicknessRow">
                         <label class="block font-semibold text-slate-600 mb-1" id="propThicknessLabel">Spessore (cm)</label>
@@ -1224,44 +1226,175 @@ function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill =
             }
             break;
         }
-        case 'double_bed':
-        case 'single_bed': {
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 6);
-            ctx.fill(); ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.fillStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -22) : (materialFill || '#cbd5e1');
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, 13, [6, 6, 0, 0]);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#f8fafc';
-            if (type === 'double_bed') {
-                const pw = w * 0.38;
-                ctx.beginPath();
-                ctx.roundRect(-hw + w * 0.07, -hd + 19, pw, 28, 7);
-                ctx.fill(); ctx.stroke();
-                ctx.beginPath();
-                ctx.roundRect(hw - w * 0.07 - pw, -hd + 19, pw, 28, 7);
-                ctx.fill(); ctx.stroke();
-            } else {
-                ctx.beginPath();
-                ctx.roundRect(-w * 0.34, -hd + 19, w * 0.68, 28, 7);
-                ctx.fill(); ctx.stroke();
-            }
-            ctx.fillStyle = materialFill || '#eff6ff';
-            ctx.beginPath();
-            ctx.roundRect(-hw + 2, -hd + 55, w - 4, d - 57, [0, 0, 5, 5]);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -16) : (materialFill || '#dbeafe');
-            ctx.fillRect(-hw + 2, hd - 38, w - 4, 24);
-            ctx.strokeStyle = typeof materialFill === 'string' ? shadeColor(materialFill, -32) : '#93c5fd';
-            ctx.beginPath();
-            ctx.moveTo(-hw + 2, hd - 38); ctx.lineTo(hw - 2, hd - 38);
-            ctx.moveTo(-hw + 2, hd - 14); ctx.lineTo(hw - 2, hd - 14);
-            ctx.stroke();
-            break;
-        }
+       case 'double_bed':
+case 'single_bed': {
+    const isDouble = type === 'double_bed';
+    const baseFill = typeof materialFill === 'string' ? materialFill : '#e2e8f0';
+    const darkFill = typeof materialFill === 'string' ? shadeColor(materialFill, -24) : '#94a3b8';
+    const deepFill = typeof materialFill === 'string' ? shadeColor(materialFill, -38) : '#64748b';
+    const softFill = typeof materialFill === 'string' ? shadeColor(materialFill, 12) : '#f1f5f9';
+    const lineCol = ctx.strokeStyle;
+
+    // 1. Struttura / Giroletto (leggermente smussato)
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, d, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Disattiva eventuale ombra esterna per i dettagli interni
+    ctx.shadowColor = 'transparent';
+
+    // 2. Testiera imbottita con bordino e cuciture verticali
+    const hbH = Math.min(18, d * 0.12);
+    ctx.fillStyle = darkFill;
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, hbH, [7, 7, 2, 2]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cuciture / pannelli della testiera
+    const panels = isDouble ? 5 : 3;
+    ctx.save();
+    ctx.strokeStyle = deepFill;
+    ctx.lineWidth = 0.75;
+    for (let i = 1; i < panels; i++) {
+        const px = -hw + (w / panels) * i;
+        ctx.beginPath();
+        ctx.moveTo(px, -hd + 2);
+        ctx.lineTo(px, -hd + hbH - 2);
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Materasso interno (sottile margine bianco visibile ai lati)
+    const matY = -hd + hbH + 2;
+    const matH = d - hbH - 4;
+    ctx.fillStyle = '#fcfdff';
+    ctx.beginPath();
+    ctx.roundRect(-hw + 3, matY, w - 6, matH, [2, 2, 6, 6]);
+    ctx.fill();
+    ctx.save();
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Cuscini con leggera ombra e piega centrale
+    const pillowTop = matY + 5;
+    const pillowH = Math.min(28, matH * 0.19);
+    const drawPillow = (x, y, pw, ph) => {
+        // Ombra morbida sotto il cuscino
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
+        ctx.beginPath();
+        ctx.roundRect(x + 1, y + 2.5, pw, ph, 7);
+        ctx.fill();
+
+        // Corpo del cuscino
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = lineCol;
+        ctx.beginPath();
+        ctx.roundRect(x, y, pw, ph, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Bordo interno trapuntato (effetto federa)
+        ctx.save();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.roundRect(x + 3.5, y + 3.5, pw - 7, ph - 7, 4);
+        ctx.stroke();
+
+        // Leggera increspatura centrale
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x + pw * 0.28, y + ph * 0.5);
+        ctx.quadraticCurveTo(x + pw * 0.5, y + ph * 0.62, x + pw * 0.72, y + ph * 0.5);
+        ctx.stroke();
+        ctx.restore();
+    };
+
+    if (isDouble) {
+        const gap = Math.max(6, w * 0.06);
+        const pw = (w - 16 - gap) / 2;
+        drawPillow(-hw + 8, pillowTop, pw, pillowH);
+        drawPillow(gap / 2, pillowTop, pw, pillowH);
+    } else {
+        const pw = w * 0.72;
+        drawPillow(-pw / 2, pillowTop, pw, pillowH);
+    }
+
+    // 5. Piumone / Copriletto principale
+    const sheetY = pillowTop + pillowH + 6;
+    const sheetH = hd - sheetY - 3;
+
+    // Ombra del risvolto del lenzuolo sul materasso
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.06)';
+    ctx.fillRect(-hw + 4, sheetY - 2, w - 8, 5);
+
+    ctx.fillStyle = materialFill || baseFill;
+    ctx.strokeStyle = lineCol;
+    ctx.beginPath();
+    ctx.roundRect(-hw + 2.5, sheetY, w - 5, sheetH, [2, 2, 6, 6]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 6. Risvolto del lenzuolo superiore (più chiaro)
+    const cuffH = Math.min(18, sheetH * 0.16);
+    ctx.fillStyle = softFill;
+    ctx.beginPath();
+    ctx.roundRect(-hw + 2.5, sheetY, w - 5, cuffH, [2, 2, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Dettaglio pieghe leggere sul piumone
+    ctx.save();
+    ctx.strokeStyle = deepFill;
+    ctx.globalAlpha = 0.25;
+    ctx.lineWidth = 1;
+    // Piega sinistra
+    ctx.beginPath();
+    ctx.moveTo(-hw + w * 0.22, sheetY + cuffH + 8);
+    ctx.quadraticCurveTo(-hw + w * 0.18, sheetY + sheetH * 0.45, -hw + w * 0.28, sheetY + sheetH * 0.62);
+    ctx.stroke();
+    // Piega destra
+    ctx.beginPath();
+    ctx.moveTo(hw - w * 0.2, sheetY + cuffH + 12);
+    ctx.quadraticCurveTo(hw - w * 0.26, sheetY + sheetH * 0.4, hw - w * 0.16, sheetY + sheetH * 0.56);
+    ctx.stroke();
+    ctx.restore();
+
+    // 7. Plaid / Runner ai piedi del letto
+    const runnerH = Math.min(28, sheetH * 0.24);
+    const runnerY = hd - runnerH - 12;
+    if (runnerY > sheetY + cuffH + 10) {
+        ctx.fillStyle = darkFill;
+        ctx.strokeStyle = lineCol;
+        ctx.beginPath();
+        ctx.roundRect(-hw + 2.5, runnerY, w - 5, runnerH, 1);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cuciture tratteggiate sopra e sotto il plaid
+        ctx.save();
+        ctx.strokeStyle = deepFill;
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(-hw + 5, runnerY + 4);
+        ctx.lineTo(hw - 5, runnerY + 4);
+        ctx.moveTo(-hw + 5, runnerY + runnerH - 4);
+        ctx.lineTo(hw - 5, runnerY + runnerH - 4);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    // Ripristina eventuali colori
+    ctx.strokeStyle = lineCol;
+    break;
+}
         case 'wardrobe': {
             ctx.fillStyle = materialFill || '#f8fafc';
             ctx.fillRect(-hw, -hd, w, d);
@@ -1862,26 +1995,210 @@ case 'kitchen_L': {
             ctx.stroke();
             break;
         }
-        case 'walkin_shower': {
-            ctx.fillStyle = '#f8fafc';
+    case 'walkin_shower': {
+            ctx.save();
+            ctx.shadowColor = 'transparent';
+
+            const r = Math.min(4, w * 0.04, d * 0.04);
+            const pad = Math.min(5, w * 0.05, d * 0.06);
+            const glassLen = w * 0.68;
+            const glassEnd = -hw + glassLen;
+            const glassT = Math.max(4, Math.min(6, d * 0.06));
+            const glassY = hd - glassT;
+
+            // 1. Piatto doccia con leggero gradiente verso la canalina (effetto resina/pietra)
+            const trayGrad = ctx.createLinearGradient(-hw, 0, hw, 0);
+            trayGrad.addColorStop(0, '#e2e8f0');
+            trayGrad.addColorStop(0.28, '#f1f5f9');
+            trayGrad.addColorStop(1, '#f8fafc');
+            ctx.fillStyle = trayGrad;
             ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 4);
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.fill();
+
+            // Clipping interno per mantenere pendenze e dettagli dentro il perimetro
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.clip();
+
+            // Ribasso / bordino interno filo pavimento
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(-hw + pad * 0.6, -hd + pad * 0.6, w - pad * 1.2, d - pad * 1.2, Math.max(1, r - 1));
+            ctx.stroke();
+
+            // 2. Canalina di scarico lineare sul lato sinistro (zona umida)
+            const drainW = Math.max(6, Math.min(9, w * 0.065));
+            const drainX = -hw + pad + 2;
+            const drainMarginY = Math.max(8, d * 0.12);
+            const drainY = -hd + drainMarginY;
+            const drainH = Math.max(16, d - drainMarginY * 2);
+
+            // 3. Linee di pendenza convergenti verso la canalina
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(hw - pad * 0.6, -hd + pad * 0.6);
+            ctx.lineTo(drainX + drainW, drainY);
+            ctx.moveTo(hw - pad * 0.6, hd - pad * 0.6);
+            ctx.lineTo(drainX + drainW, drainY + drainH);
+            ctx.moveTo(-hw + pad * 0.6, -hd + pad * 0.6);
+            ctx.lineTo(drainX, drainY);
+            ctx.moveTo(-hw + pad * 0.6, hd - pad * 0.6);
+            ctx.lineTo(drainX, drainY + drainH);
+            ctx.stroke();
+
+            // Corpo scuro incassato e griglia acciaio della canalina
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.roundRect(drainX - 1, drainY - 1, drainW + 2, drainH + 2, 2);
+            ctx.fill();
+
+            const drainGrad = ctx.createLinearGradient(drainX, 0, drainX + drainW, 0);
+            drainGrad.addColorStop(0, '#cbd5e1');
+            drainGrad.addColorStop(0.5, '#f1f5f9');
+            drainGrad.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = drainGrad;
+            ctx.beginPath();
+            ctx.roundRect(drainX, drainY, drainW, drainH, 1.5);
+            ctx.fill();
+
+            // Fessure della griglia
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 0.9;
+            for (let y = drainY + 3.5; y <= drainY + drainH - 3.5; y += 4.5) {
+                ctx.beginPath();
+                ctx.moveTo(drainX + 1.4, y);
+                ctx.lineTo(drainX + drainW - 1.4, y);
+                ctx.stroke();
+            }
+
+            // 4. Miscelatore a muro (lato sinistro) e soffione a pioggia
+            const headSize = Math.max(12, Math.min(22, w * 0.16, d * 0.28));
+            const headX = Math.max(drainX + drainW + 4, -hw + w * 0.22 - headSize / 2);
+            const headY = -headSize / 2;
+
+            // Piastra miscelatore sul bordo sinistro (sfalsata rispetto al braccio)
+            const mixH = Math.max(8, Math.min(13, d * 0.16));
+            const mixY = -hd + drainMarginY + 1;
+            if (mixY + mixH < headY - 1) {
+                ctx.fillStyle = '#cbd5e1';
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.roundRect(-hw + 0.5, mixY, 3.5, mixH, 1);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Braccio del soffione dalla parete sinistra
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = Math.max(2, Math.min(3, d * 0.035));
+            ctx.beginPath();
+            ctx.moveTo(-hw, 0);
+            ctx.lineTo(headX + headSize * 0.35, 0);
+            ctx.stroke();
+
+            // Rosetta di fissaggio a parete
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-hw, -2.5, 3, 5);
+
+            // Ombra soffusa sotto il soffione
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.11)';
+            ctx.beginPath();
+            ctx.roundRect(headX + 1.5, headY + 2, headSize, headSize, 2.5);
+            ctx.fill();
+
+            // Testa del soffione cromata
+            const headGrad = ctx.createLinearGradient(headX, headY, headX + headSize, headY + headSize);
+            headGrad.addColorStop(0, '#f8fafc');
+            headGrad.addColorStop(0.5, '#cbd5e1');
+            headGrad.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = headGrad;
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(headX, headY, headSize, headSize, 2.5);
             ctx.fill();
             ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = '#cbd5e1';
+
+            // Ugelli (griglia 4x4 o 3x3 su misure piccole)
+            ctx.fillStyle = 'rgba(51, 65, 85, 0.65)';
+            const gridN = headSize >= 16 ? 4 : 3;
+            const gridPad = headSize * 0.22;
+            const step = (headSize - gridPad * 2) / (gridN - 1);
+            for (let ix = 0; ix < gridN; ix++) {
+                for (let iy = 0; iy < gridN; iy++) {
+                    ctx.beginPath();
+                    ctx.arc(headX + gridPad + ix * step, headY + gridPad + iy * step, 0.75, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 5. Tirante superiore di fissaggio vetro -> parete opposta
+            const barX = glassEnd - Math.min(10, w * 0.08);
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.6)';
+            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(-hw + 12, hd - 10);
-            ctx.lineTo(hw - 12, hd - 10);
+            ctx.moveTo(barX, -hd + 2);
+            ctx.lineTo(barX, glassY);
             ctx.stroke();
-            ctx.fillStyle = '#94a3b8';
-            ctx.fillRect(-hw + 14, hd - 12, w - 28, 4);
+
+            ctx.strokeStyle = 'rgba(241, 245, 249, 0.7)';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(barX - 0.3, -hd + 2);
+            ctx.lineTo(barX - 0.3, glassY);
+            ctx.stroke();
+
+            // Attacchi metallici del tirante
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(barX - 2.5, -hd, 5, 3);
+            ctx.fillRect(barX - 2.5, glassY - 2.5, 5, 2.5);
+
+            // 6. Soglia tratteggiata sull'ingresso libero (basso a destra)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(glassEnd + 4, hd - 2.5);
+            ctx.lineTo(hw - pad, hd - 2.5);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.restore(); // fine clipping
+
+            // Bordo esterno del piatto doccia
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, r);
+            ctx.stroke();
+
+            // 7. Parete fissa in vetro temperato (spessore, riflesso e profili)
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+            ctx.fillRect(-hw, glassY, glassLen, glassT);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-hw + 3, glassY + glassT * 0.42);
+            ctx.lineTo(glassEnd - 2, glassY + glassT * 0.42);
+            ctx.stroke();
+
             ctx.strokeStyle = '#0284c7';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(-hw, hd);
-            ctx.lineTo(-hw + w * 0.68, hd);
-            ctx.stroke();
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(-hw, glassY, glassLen, glassT);
+
+            // Profilo a muro (sinistra) e terminale bordo vetro (destra)
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(-hw - 0.5, glassY - 0.5, 4, glassT + 1);
+            ctx.fillStyle = '#0369a1';
+            ctx.fillRect(glassEnd - 1.5, glassY - 0.5, 2.2, glassT + 1);
+
+            ctx.restore();
             break;
         }
         case 'outdoor_lounger': {
@@ -4933,10 +5250,10 @@ toggleSnap() {
     this.snapEnabled = !this.snapEnabled;
     const btn = document.getElementById('snapToggleBtn');
     const dot = document.getElementById('snapDot');
-    if (btn) {
+if (btn) {
         btn.setAttribute('aria-pressed', String(this.snapEnabled));
         btn.className = this.snapEnabled
-            ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-700 shadow-xs flex items-center gap-1.5 transition'
+            ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs flex items-center gap-1.5 transition'
             : 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-500 border border-slate-200 flex items-center gap-1.5 transition';
     }
     if (dot) {
@@ -5185,7 +5502,7 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propWidthRow').classList.remove('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
                 const picker = document.getElementById('propCustomColorPicker');
                 if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
                     picker.value = f.material;
@@ -5195,7 +5512,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
             document.getElementById('propZOrderActions')?.classList.remove('hidden');
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 document.getElementById('propRoomFloorGroup').classList.remove('hidden');
                 document.getElementById('propFloorAngleRange').value = f.floorAngle || 0;
                 document.getElementById('propFloorAngle').value = f.floorAngle || 0;
@@ -5209,7 +5526,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 
             wInp.step = step;
             wInp.value = this.cmToUnitInput(f.w);
 
-            document.getElementById('propDepthLabel').textContent = `Profondità (${this.unit})`;
+            document.getElementById('propDepthLabel').textContent = `Lunghezza (${this.unit})`;
             const dInp = document.getElementById('propDepth');
             dInp.step = step;
             dInp.value = this.cmToUnitInput(f.d);
@@ -5593,7 +5910,7 @@ rotateSelected(delta) {
             if (floorType !== 'custom') delete this.plan.roomStyles[id].customImg;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floor = floorType;
             if (floorType !== 'custom') delete f.customFloorImg;
         } else {
@@ -5613,7 +5930,7 @@ rotateSelected(delta) {
             this._key = 'floorAngle_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorAngle = angle;
             this._key = 'floorAngle_' + f.id;
         } else {
@@ -5635,7 +5952,7 @@ rotateSelected(delta) {
             this._key = 'floorScale_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorScale = scale;
             this._key = 'floorScale_' + f.id;
         } else {
@@ -5668,7 +5985,7 @@ rotateSelected(delta) {
                     this.floorPatterns['custom_' + id] = this.ctx.createPattern(c, 'repeat');
                 } else if (this.selected.type === 'furniture') {
                     const f = this.plan.furniture.find(x => x.id === this.selected.id);
-                    if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+                    if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
                     f.floor = 'custom';
                     f.customFloorImg = dataUrl;
                     this.floorPatterns['custom_' + f.id] = this.ctx.createPattern(c, 'repeat');
@@ -6047,7 +6364,7 @@ pasteClipboard() {
 getFurnitureOrder(item) {
 if (item.type === 'outdoor_grass') return 0;
 if (item.type === 'outdoor_tiles' || item.type === 'porphyry_grass') return 1;
-if (item.type === 'balcony') return 2;
+if (item.type === 'balcony' || item.type === 'balcony_front') return 2;
 if (item.type === 'rug' || item.type === 'round_rug') return 3;
 if (item.type === 'fence' || item.type === 'hedge' || item.type === 'low_wall') return 3;
 if (item.type === 'outdoor_shrub') return 9;
@@ -7608,21 +7925,22 @@ drawOpeningArcs(ctx) {
     
 /* ---- Arredi ---- */
 drawFurniture(ctx, layerMode = 'normal') {
-const items = this.plan.furniture.filter(f => {
-    if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
-if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') && this.layers.structure;   
-if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') return false;    const isStruct = this.isStructuralItem(f.type);
-    if (isStruct && !this.layers.structure) return false;
-    if (!isStruct && !this.layers.furniture) return false;
-    return true;
-});
+    const items = this.plan.furniture.filter(f => {
+        if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
+        if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') && this.layers.structure;
+        if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') return false;
+        const isStruct = this.isStructuralItem(f.type);
+        if (isStruct && !this.layers.structure) return false;
+        if (!isStruct && !this.layers.furniture) return false;
+        return true;
+    });
 const sortedFurniture = this.sortFurnitureForDraw(items);
         for (const f of sortedFurniture) {
             const isSelected = this.selected?.type === 'furniture' && this.selected.id === f.id;
             const matFill = this.getFurnitureMaterialFill(f);
 
 let balconyStyle = null;
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 let pat = null;
                 if (f.floor && f.floor !== 'none') {
                     pat = f.floor === 'custom'
@@ -7660,7 +7978,7 @@ let balconyStyle = null;
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
 ctx.save();
 ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
-const fillArg = ['balcony', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
+const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
 drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
 ctx.restore();
             if (isSelected) {
@@ -7724,8 +8042,8 @@ if (!this.isLocked(sel)) {
 
         // Per il balcone (o elementi esterni) non mostrare i raggi interni
         const isInsideRoom = this.detectedRooms.some(r => this.pointInPolygon({ x: f.x, y: f.y }, r.points));
-        if (f.type === 'balcony' || !isInsideRoom) {
-            return;
+if (f.type === 'balcony' || f.type === 'balcony_front' || !isInsideRoom) {
+    return;
         }
 
         // --- Distanze dai muri ---
@@ -8031,7 +8349,7 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
 
         // 3. QUOTE FISSE PER I BALCONI (Larghezza e Profondità sempre visibili)
         for (const f of this.plan.furniture) {
-            if (f.type !== 'balcony') continue;
+if (f.type !== 'balcony' && f.type !== 'balcony_front') continue;
             const rot = ((f.rotation || 0) * Math.PI) / 180;
             const cos = Math.cos(rot), sin = Math.sin(rot);
 
