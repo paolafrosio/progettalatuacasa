@@ -5185,7 +5185,7 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propWidthRow').classList.remove('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
                 const picker = document.getElementById('propCustomColorPicker');
                 if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
                     picker.value = f.material;
@@ -5195,7 +5195,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'outdoor_tiles', 'shower', 
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
             document.getElementById('propZOrderActions')?.classList.remove('hidden');
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 document.getElementById('propRoomFloorGroup').classList.remove('hidden');
                 document.getElementById('propFloorAngleRange').value = f.floorAngle || 0;
                 document.getElementById('propFloorAngle').value = f.floorAngle || 0;
@@ -5593,7 +5593,7 @@ rotateSelected(delta) {
             if (floorType !== 'custom') delete this.plan.roomStyles[id].customImg;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floor = floorType;
             if (floorType !== 'custom') delete f.customFloorImg;
         } else {
@@ -5613,7 +5613,7 @@ rotateSelected(delta) {
             this._key = 'floorAngle_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorAngle = angle;
             this._key = 'floorAngle_' + f.id;
         } else {
@@ -5635,7 +5635,7 @@ rotateSelected(delta) {
             this._key = 'floorScale_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
             f.floorScale = scale;
             this._key = 'floorScale_' + f.id;
         } else {
@@ -5668,7 +5668,7 @@ rotateSelected(delta) {
                     this.floorPatterns['custom_' + id] = this.ctx.createPattern(c, 'repeat');
                 } else if (this.selected.type === 'furniture') {
                     const f = this.plan.furniture.find(x => x.id === this.selected.id);
-                    if (!f || !['balcony', 'outdoor_tiles'].includes(f.type)) return;
+                    if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
                     f.floor = 'custom';
                     f.customFloorImg = dataUrl;
                     this.floorPatterns['custom_' + f.id] = this.ctx.createPattern(c, 'repeat');
@@ -6047,7 +6047,7 @@ pasteClipboard() {
 getFurnitureOrder(item) {
 if (item.type === 'outdoor_grass') return 0;
 if (item.type === 'outdoor_tiles' || item.type === 'porphyry_grass') return 1;
-if (item.type === 'balcony') return 2;
+if (item.type === 'balcony' || item.type === 'balcony_front') return 2;
 if (item.type === 'rug' || item.type === 'round_rug') return 3;
 if (item.type === 'fence' || item.type === 'hedge' || item.type === 'low_wall') return 3;
 if (item.type === 'outdoor_shrub') return 9;
@@ -7610,9 +7610,8 @@ drawOpeningArcs(ctx) {
 drawFurniture(ctx, layerMode = 'normal') {
 const items = this.plan.furniture.filter(f => {
     if (layerMode === 'grass') return f.type === 'outdoor_grass' && this.layers.structure;
-if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') && this.layers.structure;   
-if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony') return false;    const isStruct = this.isStructuralItem(f.type);
-    if (isStruct && !this.layers.structure) return false;
+if (layerMode === 'tiles') return (f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') && this.layers.structure;
+if (f.type === 'outdoor_grass' || f.type === 'outdoor_tiles' || f.type === 'porphyry_grass' || f.type === 'balcony' || f.type === 'balcony_front') return false;    if (isStruct && !this.layers.structure) return false;
     if (!isStruct && !this.layers.furniture) return false;
     return true;
 });
@@ -7622,7 +7621,7 @@ const sortedFurniture = this.sortFurnitureForDraw(items);
             const matFill = this.getFurnitureMaterialFill(f);
 
 let balconyStyle = null;
-            if (['balcony', 'outdoor_tiles'].includes(f.type)) {
+            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
                 let pat = null;
                 if (f.floor && f.floor !== 'none') {
                     pat = f.floor === 'custom'
@@ -7660,7 +7659,7 @@ let balconyStyle = null;
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
 ctx.save();
 ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
-const fillArg = ['balcony', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
+const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
 drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
 ctx.restore();
             if (isSelected) {
@@ -7724,8 +7723,8 @@ if (!this.isLocked(sel)) {
 
         // Per il balcone (o elementi esterni) non mostrare i raggi interni
         const isInsideRoom = this.detectedRooms.some(r => this.pointInPolygon({ x: f.x, y: f.y }, r.points));
-        if (f.type === 'balcony' || !isInsideRoom) {
-            return;
+if (f.type === 'balcony' || f.type === 'balcony_front' || !isInsideRoom) {
+    return;
         }
 
         // --- Distanze dai muri ---
@@ -8031,7 +8030,7 @@ const netH = hasNetY ? (nMaxY - nMinY) : 0;
 
         // 3. QUOTE FISSE PER I BALCONI (Larghezza e Profondità sempre visibili)
         for (const f of this.plan.furniture) {
-            if (f.type !== 'balcony') continue;
+if (f.type !== 'balcony' && f.type !== 'balcony_front') continue;
             const rot = ((f.rotation || 0) * Math.PI) / 180;
             const cos = Math.cos(rot), sin = Math.sin(rot);
 
