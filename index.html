@@ -5319,11 +5319,11 @@ setTool(tool) {
     this.trimExtendPreview = null;
  document.querySelectorAll('.tool-btn').forEach(btn => {
     const active = btn.dataset.tool === tool;
-    if (btn.dataset.tool === 'select') {
-        btn.className = active
-            ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs ring-2 ring-blue-300/60'
-            : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs';
-    } else {
+if (btn.dataset.tool === 'select') {
+    btn.className = active
+        ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#041f3d] text-white border border-sky-400 shadow-inner ring-2 ring-sky-400/70 ring-offset-1 scale-[0.97]'
+        : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs opacity-75 hover:opacity-100';
+} else {
         btn.className = active
             ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition bg-white text-blue-600 shadow-xs'
             : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900';
