@@ -5278,7 +5278,7 @@ addFurnitureFromCatalog(item) {
         let x = Math.round((centerWorld.x + offset) / 5) * 5;
         let y = Math.round((centerWorld.y + offset) / 5) * 5;
 
-if ((item.id === 'outdoor_grass' || item.id === 'outdoor_tiles') && this.plan.walls.length > 0) {            let maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+if ((item.id === 'outdoor_grass' || item.id === 'outdoor_tiles' || item.id === 'porphyry_grass') && this.plan.walls.length > 0) {            let maxX = -Infinity, minY = Infinity, maxY = -Infinity;
             this.plan.walls.forEach(w => {
                 maxX = Math.max(maxX, w.x1 + w.thickness / 2, w.x2 + w.thickness / 2);
                 minY = Math.min(minY, w.y1 - w.thickness / 2, w.y2 - w.thickness / 2);
