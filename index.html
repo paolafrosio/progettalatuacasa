@@ -3148,7 +3148,7 @@ case 'outdoor_grass': {
     }
     break;
 }
-            case 'porphyry_grass': {
+     case 'porphyry_grass': {
             ctx.save();
             ctx.shadowColor = 'transparent';
 
@@ -3156,69 +3156,85 @@ case 'outdoor_grass': {
             ctx.rect(-hw, -hd, w, d);
             ctx.clip();
 
-            // 1. Stessa identica erba di outdoor_grass
-            if (window.app?.floorPatterns?.grass) {
-                ctx.fillStyle = window.app.floorPatterns.grass;
+            // Se è stato scelto un rivestimento pavimento dal pannello
+            if (materialFill && typeof materialFill === 'object' && materialFill.pattern) {
+                ctx.save();
+                ctx.rotate((materialFill.angle * Math.PI) / 180);
+                const sc = (materialFill.scale || 100) / 100;
+                ctx.scale(sc, sc);
+                ctx.fillStyle = materialFill.pattern;
+                const span = Math.max(w, d, 3000) / sc;
+                ctx.fillRect(-span, -span, span * 2, span * 2);
+                ctx.restore();
+            } else if (typeof materialFill === 'string' && materialFill) {
+                ctx.fillStyle = materialFill;
                 ctx.fillRect(-hw, -hd, w, d);
             } else {
-                ctx.fillStyle = '#18521b';
-                ctx.fillRect(-hw, -hd, w, d);
-            }
-
-            // 2. Piastrelle di porfido intervallate da erba
-            const tileW = 46;
-            const tileH = 38;
-            const gapX = 14; // larghezza fascia d'erba tra le lastre
-            const gapY = 14;
-            const stepX = tileW + gapX;
-            const stepY = tileH + gapY;
-
-            const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
-            let rowIdx = 0;
-
-            for (let y = -hd + gapY / 2; y < hd; y += stepY) {
-                const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
-                let colIdx = 0;
-
-                for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
-                    const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
-                    const jitX = ((seed % 5) - 2) * 1.2;
-                    const jitY = (((seed * 3) % 5) - 2) * 1.0;
-                    const rw = tileW + ((seed % 7) - 3) * 1.5;
-                    const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
-                    const rx = x + jitX;
-                    const ry = y + jitY;
-
-                    if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
-                        // Ombra incassata nell'erba
-                        ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
-                        ctx.beginPath();
-                        ctx.roundRect(rx + 2, ry + 2.5, rw, rh, 4);
-                        ctx.fill();
-
-                        // Corpo lastra in porfido
-                        const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
-                        ctx.fillStyle = col;
-                        ctx.beginPath();
-                        ctx.roundRect(rx, ry, rw, rh, 4);
-                        ctx.fill();
-
-                        // Sfumatura superficiale effetto pietra
-                        const sGrad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
-                        sGrad.addColorStop(0, 'rgba(255, 245, 238, 0.16)');
-                        sGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-                        sGrad.addColorStop(1, 'rgba(28, 22, 20, 0.18)');
-                        ctx.fillStyle = sGrad;
-                        ctx.fill();
-
-                        // Bordo leggermente più scuro
-                        ctx.strokeStyle = 'rgba(45, 38, 35, 0.45)';
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                    colIdx++;
+                // Aspetto predefinito: erba + lastre di porfido
+                // 1. Stessa identica erba di outdoor_grass
+                if (window.app?.floorPatterns?.grass) {
+                    ctx.fillStyle = window.app.floorPatterns.grass;
+                    ctx.fillRect(-hw, -hd, w, d);
+                } else {
+                    ctx.fillStyle = '#18521b';
+                    ctx.fillRect(-hw, -hd, w, d);
                 }
-                rowIdx++;
+
+                // 2. Piastrelle di porfido intervallate da erba
+                const tileW = 46;
+                const tileH = 38;
+                const gapX = 14; // larghezza fascia d'erba tra le lastre
+                const gapY = 14;
+                const stepX = tileW + gapX;
+                const stepY = tileH + gapY;
+
+                const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
+                let rowIdx = 0;
+
+                for (let y = -hd + gapY / 2; y < hd; y += stepY) {
+                    const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
+                    let colIdx = 0;
+
+                    for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
+                        const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
+                        const jitX = ((seed % 5) - 2) * 1.2;
+                        const jitY = (((seed * 3) % 5) - 2) * 1.0;
+                        const rw = tileW + ((seed % 7) - 3) * 1.5;
+                        const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
+                        const rx = x + jitX;
+                        const ry = y + jitY;
+
+                        if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
+                            // Ombra incassata nell'erba
+                            ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
+                            ctx.beginPath();
+                            ctx.roundRect(rx + 2, ry + 2.5, rw, rh, 4);
+                            ctx.fill();
+
+                            // Corpo lastra in porfido
+                            const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
+                            ctx.fillStyle = col;
+                            ctx.beginPath();
+                            ctx.roundRect(rx, ry, rw, rh, 4);
+                            ctx.fill();
+
+                            // Sfumatura superficiale effetto pietra
+                            const sGrad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+                            sGrad.addColorStop(0, 'rgba(255, 245, 238, 0.16)');
+                            sGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+                            sGrad.addColorStop(1, 'rgba(28, 22, 20, 0.18)');
+                            ctx.fillStyle = sGrad;
+                            ctx.fill();
+
+                            // Bordo leggermente più scuro
+                            ctx.strokeStyle = 'rgba(45, 38, 35, 0.45)';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                        colIdx++;
+                    }
+                    rowIdx++;
+                }
             }
 
             ctx.restore();
@@ -5600,7 +5616,8 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propWidthRow').classList.remove('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {
+    document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
                 const picker = document.getElementById('propCustomColorPicker');
                 if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
                     picker.value = f.material;
@@ -5610,8 +5627,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_t
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
             document.getElementById('propZOrderActions')?.classList.remove('hidden');
-            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
-                document.getElementById('propRoomFloorGroup').classList.remove('hidden');
+if (['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) {                document.getElementById('propRoomFloorGroup').classList.remove('hidden');
                 document.getElementById('propFloorAngleRange').value = f.floorAngle || 0;
                 document.getElementById('propFloorAngle').value = f.floorAngle || 0;
                 document.getElementById('propFloorScaleRange').value = f.floorScale || 100;
@@ -6008,8 +6024,7 @@ rotateSelected(delta) {
             if (floorType !== 'custom') delete this.plan.roomStyles[id].customImg;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floor = floorType;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floor = floorType;
             if (floorType !== 'custom') delete f.customFloorImg;
         } else {
             return;
@@ -6028,8 +6043,7 @@ rotateSelected(delta) {
             this._key = 'floorAngle_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floorAngle = angle;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floorAngle = angle;
             this._key = 'floorAngle_' + f.id;
         } else {
             return;
@@ -6050,8 +6064,7 @@ rotateSelected(delta) {
             this._key = 'floorScale_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floorScale = scale;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floorScale = scale;
             this._key = 'floorScale_' + f.id;
         } else {
             return;
@@ -6083,8 +6096,7 @@ rotateSelected(delta) {
                     this.floorPatterns['custom_' + id] = this.ctx.createPattern(c, 'repeat');
                 } else if (this.selected.type === 'furniture') {
                     const f = this.plan.furniture.find(x => x.id === this.selected.id);
-                    if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-                    f.floor = 'custom';
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;                    f.floor = 'custom';
                     f.customFloorImg = dataUrl;
                     this.floorPatterns['custom_' + f.id] = this.ctx.createPattern(c, 'repeat');
                 }
