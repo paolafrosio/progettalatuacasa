@@ -39,34 +39,94 @@
             width: 100%;
             height: 100%;
         }
+/* Linguette quadrate con icona e tooltip */
+.rubrica-tab {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px 0 0 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(226, 232, 240, 0.85);
+    border: 1px solid transparent;
+    border-right: none;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.rubrica-tab:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+.rubrica-tab.active {
+    background: #edf2f7; /* grigio-azzurro morbido al posto del bianco puro */
+    color: #063666;
+    margin-right: -1px;
+    z-index: 20;
+    box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Tooltip che compare subito al passaggio del mouse */
+.rubrica-tab::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    z-index: 50;
+}
+.rubrica-tab:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+        .rubrica-tab svg {
+    width: 24px;
+    height: 24px;
+}
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 h-screen w-screen overflow-hidden flex flex-col">
 
     <!-- TOP BAR: Strumenti CAD, Opzioni Snap & Azioni Progetto -->
 <header class="h-14 bg-white border-b border-slate-200 px-3 flex items-center justify-between gap-2 z-40 shadow-sm shrink-0">        <!-- Brand & File Menu -->
-        <div class="flex items-center gap-2.5">
-            <button id="toggleCatalogBtn" onclick="app.toggleCatalogSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition" title="Mostra / Nascondi Catalogo Arredi">
+<div class="flex items-center gap-2.5">
+            <button id="toggleCatalogBtn" onclick="app.toggleCatalogSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition shrink-0" title="Mostra / Nascondi Catalogo Arredi">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-[#063666] flex items-center justify-center text-white shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-[#063666] flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                     </svg>
                 </div>
                 <div class="hidden sm:block">
-                    <h1 class="text-sm font-bold text-slate-900 leading-tight">Progetta la tua casa <span class="text-[#063666]">2D</span></h1>
-                    <p class="text-[11px] text-slate-400 leading-tight">Planimetria & Interior CAD</p>
+                    <h1 class="text-base font-bold text-slate-900 leading-tight whitespace-nowrap">Progetta la tua casa <span class="text-[#063666]">2D</span></h1>
+                    <p class="text-xs text-slate-400 leading-tight whitespace-nowrap">Planimetria & Interior CAD</p>
                 </div>
             </div>
 
 <!-- Menu Progetto Dropdown -->
-            <div class="relative ml-10">
-                <button id="projectMenuBtn" onclick="app.toggleMenu('projectMenu')" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center gap-1.5 transition">
-                    <span>Progetto</span>
-                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                </button>
+            <div class="relative ml-16">
+<button onclick="app.toggleMenu('projectMenu')" data-label="Salva" aria-label="Salva" class="rubrica-tab p-1.5 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors">
+    <span class="w-8 h-8 rounded-md bg-[#063666] text-white flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+        </svg>
+    </span>
+</button>
                 <div id="projectMenu" class="hidden absolute left-2 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs"> <button onclick="app.loadDemoApartment(); app.closeMenus()" class="w-full px-3.5 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700">
                         <span class="text-blue-600 font-bold">★</span> Ripristina Bilocale d'Esempio
                     </button>
@@ -93,12 +153,12 @@
             </div>
         </div>
 
-        <!-- CENTER: Strumenti di Disegno Architettonico -->
+        <!-- BARRA IN ALTO: Strumenti di Disegno Architettonico -->
         <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 gap-0.5 overflow-x-auto">
-            <button data-tool="select" onclick="app.setTool('select')" class="tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition" title="Seleziona e Sposta (V)">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
-                <span class="hidden md:inline">Seleziona</span>
-            </button>
+<button data-tool="select" onclick="app.setTool('select')" class="tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs" title="Seleziona e Sposta (V)">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+    <span class="hidden md:inline font-bold">Seleziona</span>
+</button>
             <button data-tool="wall" onclick="app.setTool('wall')" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900" title="Disegna Muro (W)">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v4H4zM4 14h16v4H4z"/></svg>
                 <span>Muro</span>
@@ -208,7 +268,7 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
         <div id="layerRow_structure" class="px-2 py-1 hover:bg-slate-50 flex items-center justify-between gap-1 transition">
             <button id="layerBtn_structure" onclick="app.toggleLayer('structure')" class="flex-1 px-1 py-1 text-left flex items-center gap-2 font-medium text-slate-700 rounded-md transition">
                 <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
-                <span>Muri e esterni -</span>
+                <span>Muri e esterni </span>
             </button>
             <div class="flex items-center gap-0.5">
                 <button id="layerLock_structure" onclick="app.toggleLayerLock('structure')" class="p-1.5 rounded-md hover:bg-slate-200/70 transition" title="Blocca / Sblocca livello Struttura"></button>
@@ -227,40 +287,75 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
     <!-- MAIN WORKSPACE -->
     <div class="flex-1 flex overflow-hidden relative">
 
-        <!-- LEFT SIDEBAR: Catalogo Arredi & Elementi -->
-        <aside id="catalogSidebar" class="w-64 sm:w-72 bg-[#063666] border-r border-slate-200 flex flex-col z-20 shrink-0 transition-all duration-200">
-            <div class="p-3 border-b border-slate-100">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Catalogo Arredi</span>
-                    <button id="closeCatalogBtn" onclick="app.toggleCatalogSidebar()" class="text-slate-400 hover:text-slate-600 p-1 rounded-md hover:bg-slate-100" title="Chiudi pannello">✕</button>
-                </div>
-                <div class="relative">
-                    <input type="text" id="catalogSearch" oninput="app.filterCatalog(this.value)" placeholder="Cerca divano, letto, cucina..."
-                        class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-100 border border-transparent focus:bg-white focus:border-blue-500 rounded-lg outline-none transition">
-                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                </div>
-                <!-- Categorie Pills -->
-<div id="categoryTabs" class="flex flex-wrap gap-1 pt-2.5 pb-0.5 text-[11px] font-medium">                    <button data-cat="all" onclick="app.setCategory('all')" class="cat-pill active px-2.5 py-1 rounded-md bg-blue-600 text-white shrink-0">Tutti</button>
-                    <button data-cat="arch" onclick="app.setCategory('arch')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Architettura</button>
-                    <button data-cat="living" onclick="app.setCategory('living')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Soggiorno</button>
-                    <button data-cat="bedroom" onclick="app.setCategory('bedroom')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Camera</button>
-                    <button data-cat="kitchen" onclick="app.setCategory('kitchen')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Cucina</button>
-                    <button data-cat="bath" onclick="app.setCategory('bath')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Bagno</button>
-                    <button data-cat="outdoor" onclick="app.setCategory('outdoor')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Esterni</button>
-                    <button data-cat="decor" onclick="app.setCategory('decor')" class="cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Accessori</button>
-                </div>
-            </div>
+       <!-- LEFT SIDEBAR: Linguette quadrate con icona + Foglietto chiaro -->
+<aside id="catalogSidebar" class="w-72 sm:w-80 bg-[#063666] border-r border-slate-300 flex flex-row z-20 shrink-0 transition-all duration-200 overflow-visible">
+    
+    <!-- COLONNA LINGUETTE QUADRATE -->
+    <nav id="categoryTabs" class="w-11 shrink-0 pt-3 pb-2 pl-1 flex flex-col gap-1.5 items-end overflow-visible relative z-30">
+        <!-- Tutti -->
+        <button data-cat="all" data-label="Tutti" aria-label="Tutti" onclick="app.setCategory('all')" class="cat-pill rubrica-tab active">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
 
-            <!-- Lista Oggetti Catalogo -->
-            <div id="catalogGrid" class="flex-1 overflow-y-auto p-3 grid grid-cols-2 gap-2 content-start">
-                <!-- Popolato dinamicamente via JS -->
-            </div>
+        <!-- Architettura -->
+        <button data-cat="arch" data-label="Architettura" aria-label="Architettura" onclick="app.setCategory('arch')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        </button>
 
-            <div class="p-2.5 bg-slate-50 border-t border-slate-200/80 text-[11px] text-slate-500 flex items-center gap-2">
-                <span class="text-blue-600 font-bold">💡</span>
-                <span>Clicca sul pavimento di una stanza per impostare parquet, resina o piastrelle.</span>
+        <!-- Soggiorno -->
+        <button data-cat="living" data-label="Soggiorno" aria-label="Soggiorno" onclick="app.setCategory('living')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v2h10v-2a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4z"/><path d="M5 18v2M19 18v2"/></svg>
+        </button>
+
+        <!-- Camera -->
+        <button data-cat="bedroom" data-label="Camera" aria-label="Camera" onclick="app.setCategory('bedroom')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 18v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 14h20M6 10V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M13 10V8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M2 18v2M22 18v2"/></svg>
+        </button>
+
+        <!-- Cucina -->
+        <button data-cat="kitchen" data-label="Cucina" aria-label="Cucina" onclick="app.setCategory('kitchen')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 12v9M15 3v18M15 3c3 0 4 2.5 4 6s-1 5-4 5"/></svg>
+        </button>
+
+        <!-- Bagno -->
+        <button data-cat="bath" data-label="Bagno" aria-label="Bagno" onclick="app.setCategory('bath')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M6 12V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1M7 20v2M17 20v2"/></svg>
+        </button>
+
+        <!-- Esterni -->
+        <button data-cat="outdoor" data-label="Esterni" aria-label="Esterni" onclick="app.setCategory('outdoor')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 3l-6 7h3l-4 5h14l-4-5h3l-6-7z"/></svg>
+        </button>
+
+        <!-- Accessori -->
+        <button data-cat="decor" data-label="Accessori" aria-label="Accessori" onclick="app.setCategory('decor')" class="cat-pill rubrica-tab">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.3V15h6v-.2c0-.9.3-1.7 1-2.3A6 6 0 0 0 12 2z"/></svg>
+        </button>
+    </nav>
+
+    <!-- FOGLIETTO CHIARO A DESTRA -->
+<div class="flex-1 min-w-0 bg-[#edf2f7] flex flex-col relative z-[5] rounded-tl-xl mt-1.5 shadow-[-4px_0_12px_rgba(0,0,0,0.15)] overflow-hidden">        <div class="p-3 border-b border-slate-100 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#063666]">Catalogo Arredi</span>
+                <button id="closeCatalogBtn" onclick="app.toggleCatalogSidebar()" class="text-slate-400 hover:text-slate-600 p-1 rounded-md hover:bg-slate-100" title="Chiudi pannello">✕</button>
             </div>
-        </aside>
+            <div class="relative">
+                <input type="text" id="catalogSearch" oninput="app.filterCatalog(this.value)" placeholder="Cerca divano, letto, cucina..."
+                    class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-100 border border-transparent focus:bg-white focus:border-[#063666] rounded-lg outline-none transition">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+        </div>
+
+        <div id="catalogGrid" class="flex-1 overflow-y-auto p-2.5 grid grid-cols-2 gap-2 content-start">
+            <!-- Popolato dinamicamente via JS -->
+        </div>
+
+        <div class="p-2.5 bg-slate-50 border-t border-slate-200/80 text-[10px] text-slate-500 flex items-center gap-1.5 shrink-0">
+            <span class="text-blue-600 font-bold">💡</span>
+            <span>Clicca sul pavimento di una stanza per impostare parquet, resina o piastrelle.</span>
+        </div>
+    </div>
+</aside>
 
         <!-- CENTER: Interactive 2D CAD Canvas -->
         <main id="canvasContainer" class="flex-1 relative bg-[#f8fafc] overflow-hidden">
@@ -665,6 +760,7 @@ const FURNITURE_CATALOG = [
     { id: 'sofa2', name: 'Divano 2 Posti', cat: 'living', w: 165, d: 90 },
     { id: 'sofaL', name: 'Divano Angolare', cat: 'living', w: 260, d: 170 },
     { id: 'armchair', name: 'Poltrona', cat: 'living', w: 85, d: 85 },
+    { id: 'pouf', name: 'Pouf Rotondo', cat: 'living', w: 55, d: 55 },
     { id: 'single_chair', name: 'Sedia Singola', cat: 'living', w: 46, d: 48 },
     { id: 'coffee_table', name: 'Tavolino Basso', cat: 'living', w: 110, d: 60 },
     { id: 'tv_stand', name: 'Mobile TV', cat: 'living', w: 180, d: 45 },
@@ -701,6 +797,7 @@ const FURNITURE_CATALOG = [
     // ESTERNI / TERRAZZO
     { id: 'outdoor_tiles', name: 'Piastrellato esterno', cat: 'outdoor', w: 200, d: 200 },
     { id: 'outdoor_grass', name: 'Prato / Erba', cat: 'outdoor', w: 200, d: 200 },
+    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
     { id: 'outdoor_tree', name: 'Albero', cat: 'outdoor', w: 130, d: 130 },
     { id: 'outdoor_shrub', name: 'Arbusto / Siepe', cat: 'outdoor', w: 80, d: 80 },
     { id: 'outdoor_lounger', name: 'Lettino prendisole', cat: 'outdoor', w: 75, d: 195 },
@@ -713,14 +810,12 @@ const FURNITURE_CATALOG = [
     { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
     { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
-    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
     { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },
     // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
     { id: 'table_lamp', name: 'Abat-jour / Luce', cat: 'decor', w: 32, d: 32 },
     { id: 'wall_tv', name: 'TV da Parete', cat: 'decor', w: 130, d: 14 },
     { id: 'wall_mirror', name: 'Specchio a Parete', cat: 'decor', w: 90, d: 10 },
-    { id: 'pouf', name: 'Pouf Rotondo', cat: 'decor', w: 55, d: 55 },
     { id: 'treadmill', name: 'Tapis Roulant', cat: 'decor', w: 85, d: 195 },
     { id: 'exercise_bike', name: 'Cyclette / Spin Bike', cat: 'decor', w: 55, d: 115 },
     { id: 'weight_bench', name: 'Panca + Bilanciere', cat: 'decor', w: 170, d: 145 },
@@ -3053,7 +3148,7 @@ case 'outdoor_grass': {
     }
     break;
 }
-            case 'porphyry_grass': {
+ case 'porphyry_grass': {
             ctx.save();
             ctx.shadowColor = 'transparent';
 
@@ -3061,40 +3156,67 @@ case 'outdoor_grass': {
             ctx.rect(-hw, -hd, w, d);
             ctx.clip();
 
-            // 1. Stessa identica erba di outdoor_grass
-            if (window.app?.floorPatterns?.grass) {
-                ctx.fillStyle = window.app.floorPatterns.grass;
+            // Se è stato scelto un rivestimento pavimento dal pannello
+            if (materialFill && typeof materialFill === 'object' && materialFill.pattern) {
+                ctx.save();
+                ctx.rotate((materialFill.angle * Math.PI) / 180);
+                const sc = (materialFill.scale || 100) / 100;
+                ctx.scale(sc, sc);
+                ctx.fillStyle = materialFill.pattern;
+                const span = Math.max(w, d, 3000) / sc;
+                ctx.fillRect(-span, -span, span * 2, span * 2);
+                ctx.restore();
+            } else if (typeof materialFill === 'string' && materialFill) {
+                ctx.fillStyle = materialFill;
                 ctx.fillRect(-hw, -hd, w, d);
             } else {
-                ctx.fillStyle = '#18521b';
-                ctx.fillRect(-hw, -hd, w, d);
-            }
+                // Aspetto predefinito: erba + lastre di porfido (con orientamento e scala)
+                const angle = (materialFill && typeof materialFill === 'object' && materialFill.angle) ? materialFill.angle : 0;
+                const sc = (materialFill && typeof materialFill === 'object' && materialFill.scale) ? materialFill.scale / 100 : 1;
 
-            // 2. Piastrelle di porfido intervallate da erba
-            const tileW = 46;
-            const tileH = 38;
-            const gapX = 14; // larghezza fascia d'erba tra le lastre
-            const gapY = 14;
-            const stepX = tileW + gapX;
-            const stepY = tileH + gapY;
+                ctx.save();
+                ctx.rotate((angle * Math.PI) / 180);
+                ctx.scale(sc, sc);
 
-            const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
-            let rowIdx = 0;
+                const span = (Math.hypot(hw, hd) / sc) + 80;
 
-            for (let y = -hd + gapY / 2; y < hd; y += stepY) {
-                const rowOffset = (rowIdx % 2 === 1) ? stepX * 0.48 : 0;
-                let colIdx = 0;
+                // 1. Stessa identica erba di outdoor_grass
+                if (window.app?.floorPatterns?.grass) {
+                    ctx.fillStyle = window.app.floorPatterns.grass;
+                    ctx.fillRect(-span, -span, span * 2, span * 2);
+                } else {
+                    ctx.fillStyle = '#18521b';
+                    ctx.fillRect(-span, -span, span * 2, span * 2);
+                }
 
-                for (let x = -hw - stepX + rowOffset + gapX / 2; x < hw; x += stepX) {
-                    const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
-                    const jitX = ((seed % 5) - 2) * 1.2;
-                    const jitY = (((seed * 3) % 5) - 2) * 1.0;
-                    const rw = tileW + ((seed % 7) - 3) * 1.5;
-                    const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
-                    const rx = x + jitX;
-                    const ry = y + jitY;
+                // 2. Piastrelle di porfido intervallate da erba
+                const tileW = 46;
+                const tileH = 38;
+                const gapX = 14; // larghezza fascia d'erba tra le lastre
+                const gapY = 14;
+                const stepX = tileW + gapX;
+                const stepY = tileH + gapY;
 
-                    if (rx + rw > -hw && rx < hw && ry + rh > -hd && ry < hd) {
+                const porphyryTones = ['#7c6f69', '#8c7d76', '#6e625d', '#94837a', '#756660', '#85736b'];
+                const startRow = Math.floor(-span / stepY) - 1;
+                const endRow = Math.ceil(span / stepY) + 1;
+                const startCol = Math.floor(-span / stepX) - 1;
+                const endCol = Math.ceil(span / stepX) + 1;
+
+                for (let rowIdx = startRow; rowIdx <= endRow; rowIdx++) {
+                    const y = rowIdx * stepY + gapY / 2;
+                    const rowOffset = (Math.abs(rowIdx) % 2 === 1) ? stepX * 0.48 : 0;
+
+                    for (let colIdx = startCol; colIdx <= endCol; colIdx++) {
+                        const x = colIdx * stepX + rowOffset + gapX / 2;
+                        const seed = Math.abs((rowIdx * 31 + colIdx * 17) % 100);
+                        const jitX = ((seed % 5) - 2) * 1.2;
+                        const jitY = (((seed * 3) % 5) - 2) * 1.0;
+                        const rw = tileW + ((seed % 7) - 3) * 1.5;
+                        const rh = tileH + (((seed * 2) % 7) - 3) * 1.2;
+                        const rx = x + jitX;
+                        const ry = y + jitY;
+
                         // Ombra incassata nell'erba
                         ctx.fillStyle = 'rgba(20, 35, 15, 0.35)';
                         ctx.beginPath();
@@ -3102,7 +3224,7 @@ case 'outdoor_grass': {
                         ctx.fill();
 
                         // Corpo lastra in porfido
-                        const col = porphyryTones[(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
+                        const col = porphyryTones[Math.abs(rowIdx * 5 + colIdx * 3) % porphyryTones.length];
                         ctx.fillStyle = col;
                         ctx.beginPath();
                         ctx.roundRect(rx, ry, rw, rh, 4);
@@ -3121,9 +3243,9 @@ case 'outdoor_grass': {
                         ctx.lineWidth = 1;
                         ctx.stroke();
                     }
-                    colIdx++;
                 }
-                rowIdx++;
+
+                ctx.restore();
             }
 
             ctx.restore();
@@ -5123,16 +5245,13 @@ loadFromLocalStorage() {
         setTimeout(() => this.resizeCanvas(), 210);
     }
 
-    setCategory(cat) {
-        this.activeCategory = cat;
-        document.querySelectorAll('.cat-pill').forEach(btn => {
-            const active = btn.dataset.cat === cat;
-            btn.className = active
-                ? 'cat-pill active px-2.5 py-1 rounded-md bg-blue-600 text-white shrink-0'
-                : 'cat-pill px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
-        });
-        this.renderCatalogGrid();
-    }
+setCategory(cat) {
+    this.activeCategory = cat;
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+    });
+    this.renderCatalogGrid();
+}
 
     filterCatalog(q) {
         this.searchQuery = q.toLowerCase().trim();
@@ -5186,7 +5305,7 @@ addFurnitureFromCatalog(item) {
         let x = Math.round((centerWorld.x + offset) / 5) * 5;
         let y = Math.round((centerWorld.y + offset) / 5) * 5;
 
-if ((item.id === 'outdoor_grass' || item.id === 'outdoor_tiles') && this.plan.walls.length > 0) {            let maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+if ((item.id === 'outdoor_grass' || item.id === 'outdoor_tiles' || item.id === 'porphyry_grass') && this.plan.walls.length > 0) {            let maxX = -Infinity, minY = Infinity, maxY = -Infinity;
             this.plan.walls.forEach(w => {
                 maxX = Math.max(maxX, w.x1 + w.thickness / 2, w.x2 + w.thickness / 2);
                 minY = Math.min(minY, w.y1 - w.thickness / 2, w.y2 - w.thickness / 2);
@@ -5225,12 +5344,18 @@ setTool(tool) {
     this.wallLengthInput = '';
     this.measureStart = null;
     this.trimExtendPreview = null;
-        document.querySelectorAll('.tool-btn').forEach(btn => {
-            const active = btn.dataset.tool === tool;
-            btn.className = active
-                ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition bg-white text-blue-600 shadow-xs'
-                : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900';
-        });
+ document.querySelectorAll('.tool-btn').forEach(btn => {
+    const active = btn.dataset.tool === tool;
+if (btn.dataset.tool === 'select') {
+    btn.className = active
+        ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#041f3d] text-white border border-sky-400 shadow-inner ring-2 ring-sky-400/70 ring-offset-1 scale-[0.97]'
+        : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-[#063666] hover:bg-[#052a50] text-white border border-[#042445] shadow-xs opacity-75 hover:opacity-100';
+} else {
+        btn.className = active
+            ? 'tool-btn active px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition bg-white text-blue-600 shadow-xs'
+            : 'tool-btn px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition text-slate-600 hover:text-slate-900';
+    }
+});
         document.getElementById('wallContextBar').classList.toggle('hidden', tool !== 'wall');
         this.canvas.style.cursor = tool === 'select' ? 'default' : 'crosshair';
         this.render();
@@ -5502,7 +5627,8 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propWidthRow').classList.remove('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {                document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {
+    document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
                 const picker = document.getElementById('propCustomColorPicker');
                 if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
                     picker.value = f.material;
@@ -5512,8 +5638,7 @@ if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_t
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
             document.getElementById('propZOrderActions')?.classList.remove('hidden');
-            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
-                document.getElementById('propRoomFloorGroup').classList.remove('hidden');
+if (['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) {                document.getElementById('propRoomFloorGroup').classList.remove('hidden');
                 document.getElementById('propFloorAngleRange').value = f.floorAngle || 0;
                 document.getElementById('propFloorAngle').value = f.floorAngle || 0;
                 document.getElementById('propFloorScaleRange').value = f.floorScale || 100;
@@ -5910,8 +6035,7 @@ rotateSelected(delta) {
             if (floorType !== 'custom') delete this.plan.roomStyles[id].customImg;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floor = floorType;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floor = floorType;
             if (floorType !== 'custom') delete f.customFloorImg;
         } else {
             return;
@@ -5930,8 +6054,7 @@ rotateSelected(delta) {
             this._key = 'floorAngle_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floorAngle = angle;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floorAngle = angle;
             this._key = 'floorAngle_' + f.id;
         } else {
             return;
@@ -5952,8 +6075,7 @@ rotateSelected(delta) {
             this._key = 'floorScale_' + id;
         } else if (this.selected.type === 'furniture') {
             const f = this.plan.furniture.find(x => x.id === this.selected.id);
-            if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-            f.floorScale = scale;
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;            f.floorScale = scale;
             this._key = 'floorScale_' + f.id;
         } else {
             return;
@@ -5985,8 +6107,7 @@ rotateSelected(delta) {
                     this.floorPatterns['custom_' + id] = this.ctx.createPattern(c, 'repeat');
                 } else if (this.selected.type === 'furniture') {
                     const f = this.plan.furniture.find(x => x.id === this.selected.id);
-                    if (!f || !['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) return;
-                    f.floor = 'custom';
+if (!f || !['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) return;                    f.floor = 'custom';
                     f.customFloorImg = dataUrl;
                     this.floorPatterns['custom_' + f.id] = this.ctx.createPattern(c, 'repeat');
                 }
@@ -7940,8 +8061,7 @@ const sortedFurniture = this.sortFurnitureForDraw(items);
             const matFill = this.getFurnitureMaterialFill(f);
 
 let balconyStyle = null;
-            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
-                let pat = null;
+if (['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) {                let pat = null;
                 if (f.floor && f.floor !== 'none') {
                     pat = f.floor === 'custom'
                         ? this.floorPatterns['custom_' + f.id]
@@ -7964,13 +8084,20 @@ let balconyStyle = null;
                     pat = this.floorPatterns.outdoor_stones;
                 }
 
-                if (pat) {
-                    balconyStyle = {
-                        pattern: pat,
-                        angle: f.floorAngle || 0,
-                        scale: f.floorScale || 100
-                    };
-                }
+// DOPO: passa angle e scale anche se pat è null, purché il tipo sia 'porphyry_grass'
+if (pat) {
+    balconyStyle = {
+        pattern: pat,
+        angle: f.floorAngle || 0,
+        scale: f.floorScale || 100
+    };
+} else if (f.type === 'porphyry_grass') {
+    balconyStyle = {
+        pattern: null,
+        angle: f.floorAngle || 0,
+        scale: f.floorScale || 100
+    };
+}
             }
 
             ctx.save();
@@ -7978,8 +8105,7 @@ let balconyStyle = null;
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
 ctx.save();
 ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
-const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
-drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
+const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type) ? balconyStyle : matFill;drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
 ctx.restore();
             if (isSelected) {
                 ctx.strokeStyle = '#2563eb';
