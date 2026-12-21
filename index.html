@@ -797,6 +797,7 @@ const FURNITURE_CATALOG = [
     // ESTERNI / TERRAZZO
     { id: 'outdoor_tiles', name: 'Piastrellato esterno', cat: 'outdoor', w: 200, d: 200 },
     { id: 'outdoor_grass', name: 'Prato / Erba', cat: 'outdoor', w: 200, d: 200 },
+    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
     { id: 'outdoor_tree', name: 'Albero', cat: 'outdoor', w: 130, d: 130 },
     { id: 'outdoor_shrub', name: 'Arbusto / Siepe', cat: 'outdoor', w: 80, d: 80 },
     { id: 'outdoor_lounger', name: 'Lettino prendisole', cat: 'outdoor', w: 75, d: 195 },
@@ -809,7 +810,6 @@ const FURNITURE_CATALOG = [
     { id: 'fence', name: 'Recinzione', cat: 'outdoor', w: 300, d: 12 },
     { id: 'hedge', name: 'Siepe', cat: 'outdoor', w: 300, d: 45 },
     { id: 'low_wall', name: 'Muretto Cemento', cat: 'outdoor', w: 300, d: 22 },
-    { id: 'porphyry_grass', name: 'Porfido', cat: 'outdoor', w: 300, d: 240 },
     { id: 'outdoor_shower', name: 'Doccia Esterna', cat: 'outdoor', w: 100, d: 100 },
     // ACCESSORI, LUCI & DECOR
     { id: 'floor_lamp', name: 'Lampada da Terra', cat: 'decor', w: 45, d: 45 },
@@ -8050,8 +8050,7 @@ const sortedFurniture = this.sortFurnitureForDraw(items);
             const matFill = this.getFurnitureMaterialFill(f);
 
 let balconyStyle = null;
-            if (['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type)) {
-                let pat = null;
+if (['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type)) {                let pat = null;
                 if (f.floor && f.floor !== 'none') {
                     pat = f.floor === 'custom'
                         ? this.floorPatterns['custom_' + f.id]
@@ -8088,8 +8087,7 @@ let balconyStyle = null;
             ctx.rotate(((f.rotation || 0) * Math.PI) / 180);
 ctx.save();
 ctx.scale(f.flipX ? -1 : 1, f.flipY ? -1 : 1);
-const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles'].includes(f.type) ? balconyStyle : matFill;
-drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
+const fillArg = ['balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass'].includes(f.type) ? balconyStyle : matFill;drawFurnitureSymbol(ctx, f.type, f.w, f.d, isSelected, fillArg);
 ctx.restore();
             if (isSelected) {
                 ctx.strokeStyle = '#2563eb';
