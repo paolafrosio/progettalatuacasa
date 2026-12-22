@@ -8549,21 +8549,34 @@ drawOpeningArcs(ctx) {
         ctx.translate(w.x1 + (w.x2 - w.x1) * op.t, w.y1 + (w.y2 - w.y1) * op.t);
         ctx.rotate(Math.atan2(w.y2 - w.y1, w.x2 - w.x1));
 
-        ctx.strokeStyle = sel ? '#2563eb' : 'rgba(100, 116, 139, 0.8)';
-        ctx.lineWidth = sel ? 1.5 : 1.2;
-        ctx.setLineDash([4, 3]);
-
         const leaves = op.double
             ? [[-hw, 1, hw], [hw, -1, hw]]
             : [[hg > 0 ? -hw : hw, hg, op.width]];
 
-        for (const [hx, dir, r] of leaves) {
+        // Helper per costruire il percorso di un singolo arco
+        const traceArc = (hx, dir, r) => {
             const hy = sw > 0 ? ht : -ht;
             ctx.beginPath();
             if (dir > 0 && sw > 0) ctx.arc(hx, hy, r, 0, Math.PI / 2);
             if (dir > 0 && sw < 0) ctx.arc(hx, hy, r, -Math.PI / 2, 0);
             if (dir < 0 && sw > 0) ctx.arc(hx, hy, r, Math.PI / 2, Math.PI);
             if (dir < 0 && sw < 0) ctx.arc(hx, hy, r, Math.PI, Math.PI * 1.5);
+        };
+
+        ctx.lineCap = 'round';
+        ctx.setLineDash([5, 4]);
+
+        for (const [hx, dir, r] of leaves) {
+            // 1. Alone chiaro di contrasto (visibile su pavimenti scuri)
+            traceArc(hx, dir, r);
+            ctx.strokeStyle = sel ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = sel ? 3.5 : 3.0;
+            ctx.stroke();
+
+            // 2. Tratteggio principale nitido (visibile su pavimenti chiari)
+            traceArc(hx, dir, r);
+            ctx.strokeStyle = sel ? '#2563eb' : '#334155';
+            ctx.lineWidth = sel ? 1.8 : 1.4;
             ctx.stroke();
         }
 
