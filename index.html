@@ -833,7 +833,8 @@ const FURNITURE_CATALOG = [
     { id: 'christmas_tree', name: 'Albero di Natale', cat: 'decor', w: 120, d: 120 },
 ];
 
-function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill = null, extra = null) {    ctx.save();
+function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill = null) {
+    ctx.save();
     const hw = w / 2;
     const hd = d / 2;
 
@@ -4666,52 +4667,41 @@ case 'christmas_tree': {
                 ctx.fill();
             });
 
-// 6. Lucine lampeggianti
-            const lightMode = (extra && extra.lightColor) || 'multicolor';
-            const palettes = {
-                multicolor: ['#fef08a', '#f87171', '#38bdf8', '#4ade80', '#f472b6'],
-                warm:       ['#fef08a', '#fde047', '#fed7aa', '#fbbf24'],
-                cool:       ['#e0f2fe', '#7dd3fc', '#38bdf8', '#f8fafc'],
-                red_gold:   ['#ef4444', '#f87171', '#fde047', '#fbbf24'],
-                off:        []
-            };
-            const lightColors = palettes[lightMode] || palettes.multicolor;
+            // 6. Lucine lampeggianti
+            const lightColors = ['#fef08a', '#f87171', '#38bdf8', '#4ade80', '#f472b6'];
             const lightCount = 18;
+            for (let i = 0; i < lightCount; i++) {
+                const t = (i + 1) / (lightCount + 1);
+                const ang = t * Math.PI * 5 + 0.35;
+                const dist = t * r * 0.84;
+                const lx = Math.cos(ang) * dist;
+                const ly = Math.sin(ang) * dist;
+                const col = lightColors[i % lightColors.length];
 
-            if (lightColors.length > 0) {
-                for (let i = 0; i < lightCount; i++) {
-                    const t = (i + 1) / (lightCount + 1);
-                    const ang = t * Math.PI * 5 + 0.35;
-                    const dist = t * r * 0.84;
-                    const lx = Math.cos(ang) * dist;
-                    const ly = Math.sin(ang) * dist;
-                    const col = lightColors[i % lightColors.length];
+                // Effetto lampeggio sfalsato per ogni lampadina
+                const pulse = 0.5 + 0.5 * Math.sin(now * 0.005 + i * 1.4);
+                const isOn = pulse > 0.38;
 
-                    // Effetto lampeggio sfalsato per ogni lampadina
-                    const pulse = 0.5 + 0.5 * Math.sin(now * 0.005 + i * 1.4);
-                    const isOn = pulse > 0.38;
-
-                    if (isOn) {
-                        const glowR = Math.max(5, r * 0.14) * (0.7 + pulse * 0.4);
-                        const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, glowR);
-                        g.addColorStop(0, col);
-                        g.addColorStop(1, 'rgba(255,255,255,0)');
-                        ctx.save();
-                        ctx.globalAlpha = 0.55 + pulse * 0.45;
-                        ctx.fillStyle = g;
-                        ctx.beginPath();
-                        ctx.arc(lx, ly, glowR, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-                    }
-
-                    ctx.fillStyle = isOn ? '#ffffff' : col;
-                    ctx.globalAlpha = isOn ? 1 : 0.45;
+                if (isOn) {
+                    const glowR = Math.max(5, r * 0.14) * (0.7 + pulse * 0.4);
+                    const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, glowR);
+                    g.addColorStop(0, col);
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.save();
+                    ctx.globalAlpha = 0.55 + pulse * 0.45;
+                    ctx.fillStyle = g;
                     ctx.beginPath();
-                    ctx.arc(lx, ly, Math.max(1.6, r * 0.032), 0, Math.PI * 2);
+                    ctx.arc(lx, ly, glowR, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.globalAlpha = 1;
+                    ctx.restore();
                 }
+
+                ctx.fillStyle = isOn ? '#ffffff' : col;
+                ctx.globalAlpha = isOn ? 1 : 0.45;
+                ctx.beginPath();
+                ctx.arc(lx, ly, Math.max(1.6, r * 0.032), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
             }
 
             // 7. Puntale a stella in cima
