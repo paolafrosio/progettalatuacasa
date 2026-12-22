@@ -763,6 +763,7 @@ const FURNITURE_CATALOG = [
     { id: 'pouf', name: 'Pouf Rotondo', cat: 'living', w: 55, d: 55 },
     { id: 'single_chair', name: 'Sedia Singola', cat: 'living', w: 46, d: 48 },
     { id: 'coffee_table', name: 'Tavolino Basso', cat: 'living', w: 110, d: 60 },
+    { id: 'glass_coffee_table', name: 'Tavolino Cristallo', cat: 'living', w: 50, d: 50 },
     { id: 'tv_stand', name: 'Mobile TV', cat: 'living', w: 180, d: 45 },
     { id: 'dining_table', name: 'Tavolo Pranzo 6p', cat: 'living', w: 180, d: 90 },
     { id: 'round_table', name: 'Tavolo Rotondo', cat: 'living', w: 120, d: 120 },
@@ -1211,6 +1212,82 @@ function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill =
             ctx.strokeStyle = 'rgba(180, 83, 9, 0.18)';
             ctx.beginPath();
             ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+            ctx.stroke();
+            break;
+        }
+            case 'glass_coffee_table': {
+            const r = Math.min(hw, hd);
+            const metalColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#334155';
+
+            // 1. Ombra morbida del piano in cristallo sul pavimento
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
+            ctx.beginPath();
+            ctx.arc(2, 3, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.shadowColor = 'transparent';
+
+            // 2. Base semplice in metallo (croce + anello centrale) visibile sotto il vetro
+            const baseR = r * 0.68;
+            ctx.strokeStyle = metalColor;
+            ctx.lineWidth = Math.max(2.2, r * 0.11);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-baseR, 0); ctx.lineTo(baseR, 0);
+            ctx.moveTo(0, -baseR); ctx.lineTo(0, baseR);
+            ctx.stroke();
+
+            // Nodo centrale della base
+            ctx.fillStyle = metalColor;
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.max(3, r * 0.14), 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3. Piano rotondo in cristallo trasparente
+            const glassGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
+            glassGrad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+            glassGrad.addColorStop(0.65, 'rgba(224, 242, 254, 0.28)');
+            glassGrad.addColorStop(1, 'rgba(186, 230, 253, 0.42)');
+
+            ctx.fillStyle = glassGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 4. Riflessi diagonali per rendere l'effetto vetro trasparente
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
+            ctx.clip();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+            ctx.lineWidth = Math.max(2, r * 0.16);
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.72, r * 0.35);
+            ctx.lineTo(r * 0.35, -r * 0.72);
+            ctx.stroke();
+
+            ctx.lineWidth = Math.max(1, r * 0.06);
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.45, r * 0.68);
+            ctx.lineTo(r * 0.68, -r * 0.45);
+            ctx.stroke();
+            ctx.restore();
+
+            // 5. Bordo smussato del cristallo
+            ctx.strokeStyle = isSelected ? '#2563eb' : 'rgba(100, 116, 139, 0.72)';
+            ctx.lineWidth = isSelected ? 2 : 1.4;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Sottile filo di luce interno sullo spessore del bordo
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.arc(0, 0, r - 1.5, 0, Math.PI * 2);
             ctx.stroke();
             break;
         }
