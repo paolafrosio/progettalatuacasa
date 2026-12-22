@@ -1391,8 +1391,6 @@ case 'kitchen_table_rect': {
             const topColor = materialFill || '#e2e8f0';
             const edgeColor = typeof materialFill === 'string' ? shadeColor(materialFill, -18) : '#cbd5e1';
             const r = Math.min(8, Math.min(w, d) * 0.08);
-            const legSize = Math.max(4, Math.min(w, d) * 0.07);
-            const legInset = legSize * 0.8;
 
             // 1. Ombra morbida sotto il tavolo
             ctx.shadowColor = isSelected ? 'rgba(37, 99, 235, 0.28)' : 'rgba(15, 23, 42, 0.16)';
@@ -1415,21 +1413,6 @@ case 'kitchen_table_rect': {
             ctx.beginPath();
             ctx.roundRect(-hw + 3, -hd + 3, w - 6, d - 6, Math.max(2, r - 2));
             ctx.stroke();
-
-            // 4. Accenno alle 4 gambe agli angoli (leggermente visibili come tratteggio tecnico)
-            ctx.strokeStyle = isSelected ? 'rgba(37, 99, 235, 0.45)' : 'rgba(15, 23, 42, 0.22)';
-            ctx.lineWidth = 1;
-            ctx.setLineDash([2, 2]);
-            const legs = [
-                [-hw + legInset, -hd + legInset],
-                [hw - legInset - legSize, -hd + legInset],
-                [-hw + legInset, hd - legInset - legSize],
-                [hw - legInset - legSize, hd - legInset - legSize]
-            ];
-            for (const [lx, ly] of legs) {
-                ctx.strokeRect(lx, ly, legSize, legSize);
-            }
-            ctx.setLineDash([]);
             break;
         }
 
