@@ -6782,7 +6782,8 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
 
-       //per nascondere la BARRA dei MATERIALI a destra     
+       //per nascondere la BARRA dei MATERIALI a destra  
+    const isPet = ['dog', 'cat'].includes(f.type);        
 if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv', 'christmas_tree', 'plant_ficus'].includes(f.type)) { document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
     document.getElementById('propMaterialTitle').textContent = isPet ? 'Colore Pelo' : 'Colore & Finitura Arredo';
     document.getElementById('propMaterialPresetsGrid').classList.toggle('hidden', isPet);
