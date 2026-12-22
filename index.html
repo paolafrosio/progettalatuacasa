@@ -775,6 +775,7 @@ const FURNITURE_CATALOG = [
     { id: 'double_bed', name: 'Letto matrimoniale', cat: 'bedroom', w: 170, d: 210 },
     { id: 'single_bed', name: 'Letto singolo', cat: 'bedroom', w: 100, d: 205 },
     { id: 'wardrobe', name: 'Armadio 4 Ante', cat: 'bedroom', w: 200, d: 60 },
+    { id: 'dresser', name: 'Cassettiera', cat: 'bedroom', w: 120, d: 50 },
     { id: 'nightstand', name: 'Comodino', cat: 'bedroom', w: 50, d: 42 },
     { id: 'desk', name: 'Scrivania', cat: 'bedroom', w: 140, d: 70 },
     // CUCINA
@@ -1720,6 +1721,84 @@ case 'single_bed': {
     ctx.strokeStyle = lineCol;
     break;
 }
+
+case 'dresser': {
+    const r = Math.min(3, w * 0.04, d * 0.06);
+
+    // 1. Corpo / Top principale della cassettiera
+    ctx.fillStyle = materialFill || '#f8fafc';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hd, w, d, r);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.shadowColor = 'transparent';
+
+    // 2. Leggero stacco perimetrale del top (effetto piano spessorato)
+    const pad = Math.min(4, w * 0.03, d * 0.06);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.roundRect(-hw + pad, -hd + pad, Math.max(1, w - pad * 2), Math.max(1, d - pad * 2), Math.max(1, r * 0.6));
+    ctx.stroke();
+
+    // 3. Leggera venatura/riflesso diagonale sottilissimo sul top
+    ctx.fillStyle = materialFill ? 'rgba(255, 255, 255, 0.12)' : 'rgba(226, 232, 240, 0.35)';
+    ctx.beginPath();
+    ctx.moveTo(-hw + pad, -hd + pad);
+    ctx.lineTo(hw - pad, -hd + pad);
+    ctx.lineTo(hw - pad, -hd + d * 0.45);
+    ctx.lineTo(-hw + pad, -hd + d * 0.65);
+    ctx.closePath();
+    ctx.fill();
+
+    // 4. Fascia frontale dei cassetti (lato inferiore, y = hd)
+    const frontH = Math.max(3, Math.min(6, d * 0.11));
+    const frontY = hd - frontH;
+    ctx.fillStyle = materialFill ? 'rgba(15, 23, 42, 0.08)' : '#e2e8f0';
+    ctx.fillRect(-hw + 1, frontY, Math.max(1, w - 2), frontH - 0.5);
+
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-hw + 1, frontY);
+    ctx.lineTo(hw - 1, frontY);
+    ctx.stroke();
+
+    // 5. Tre cassetti con maniglie slim satinate
+    const drawers = 3;
+    const dw = w / drawers;
+    for (let i = 0; i < drawers; i++) {
+        // Linee di separazione tra i cassetti
+        if (i > 0) {
+            const sepX = -hw + i * dw;
+            ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(sepX, frontY);
+            ctx.lineTo(sepX, hd - 0.5);
+            ctx.stroke();
+        }
+
+        // Maniglia slim centrata sul bordo frontale del cassetto
+        const cx = -hw + i * dw + dw / 2;
+        const handleW = Math.max(6, Math.min(20, dw * 0.42));
+        const handleH = Math.max(1.8, Math.min(2.8, d * 0.055));
+
+        ctx.fillStyle = '#475569';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.roundRect(cx - handleW / 2, hd - handleH * 0.35, handleW, handleH, 1);
+        ctx.fill();
+        ctx.stroke();
+    }
+
+    break;
+}
+            
         case 'wardrobe': {
             ctx.fillStyle = materialFill || '#f8fafc';
             ctx.fillRect(-hw, -hd, w, d);
