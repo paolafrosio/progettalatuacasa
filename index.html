@@ -2267,22 +2267,147 @@ case 'shower_corner': {
             ctx.stroke();
             break;
         }
-        case 'bath_sink': {
-            ctx.fillStyle = materialFill || '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 6);
-            ctx.fill(); ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.ellipse(0, 3, w * 0.36, d * 0.32, 0, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#475569';
-            ctx.beginPath();
-            ctx.arc(0, -hd + 8, 3, 0, Math.PI * 2);
-            ctx.fill();
-            break;
-        }
+ case 'bath_sink': {
+    // 1. Sagoma esterna in ceramica (retro dritto a muro, fronte arrotondato)
+    const rimGrad = ctx.createLinearGradient(0, -hd, 0, hd);
+    rimGrad.addColorStop(0, materialFill || '#ffffff');
+    rimGrad.addColorStop(1, materialFill ? 'rgba(255,255,255,0.85)' : '#f1f5f9');
+
+    ctx.fillStyle = rimGrad;
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-hw + 3, -hd);
+    ctx.lineTo(hw - 3, -hd);
+    ctx.quadraticCurveTo(hw, -hd, hw, -hd + 3);
+    // Fianco destro e curva frontale
+    ctx.lineTo(hw, -hd + d * 0.35);
+    ctx.bezierCurveTo(hw, hd * 1.05, hw * 0.65, hd, 0, hd);
+    ctx.bezierCurveTo(-hw * 0.65, hd, -hw, hd * 1.05, -hw, -hd + d * 0.35);
+    // Fianco sinistro
+    ctx.lineTo(-hw, -hd + 3);
+    ctx.quadraticCurveTo(-hw, -hd, -hw + 3, -hd);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.shadowColor = 'transparent';
+
+    // 2. Fascia posteriore leggermente rialzata (pianetto per il rubinetto)
+    const shelfY = -hd + d * 0.24;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-hw + 3, shelfY);
+    ctx.lineTo(hw - 3, shelfY);
+    ctx.stroke();
+
+    // 3. Vasca interna in ceramica (con ombra radiale di profondità)
+    const basinTop = shelfY + d * 0.04;
+    const basinBottom = hd - d * 0.1;
+    const basinCy = (basinTop + basinBottom) * 0.5;
+    const basinRx = hw * 0.78;
+    const basinRy = (basinBottom - basinTop) * 0.5;
+
+    const basinGrad = ctx.createRadialGradient(
+        0, basinCy + basinRy * 0.15, basinRx * 0.1,
+        0, basinCy, Math.max(basinRx, basinRy)
+    );
+    basinGrad.addColorStop(0, '#ffffff');
+    basinGrad.addColorStop(0.65, '#f8fafc');
+    basinGrad.addColorStop(1, '#cbd5e1');
+
+    ctx.fillStyle = basinGrad;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(-basinRx * 0.85, basinTop);
+    ctx.lineTo(basinRx * 0.85, basinTop);
+    ctx.bezierCurveTo(basinRx * 1.05, basinTop, basinRx * 1.05, basinBottom, 0, basinBottom);
+    ctx.bezierCurveTo(-basinRx * 1.05, basinBottom, -basinRx * 1.05, basinTop, -basinRx * 0.85, basinTop);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Scarico in acciaio centrale
+    const drainY = basinCy + basinRy * 0.12;
+    const drainR = Math.max(2.6, Math.min(w, d) * 0.052);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(0, drainY, drainR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.arc(0, drainY, drainR * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Foro troppopieno sotto il rubinetto
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.ellipse(0, basinTop + 3.5, Math.max(2, drainR * 0.6), 1.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5. Rubinetto miscelatore in acciaio spazzolato
+    const faucetY = -hd + d * 0.12;
+    const baseR = Math.max(3.4, Math.min(w, d) * 0.068);
+    const spoutLen = Math.min(d * 0.32, 16);
+    const spoutW = Math.max(3, baseR * 0.82);
+
+    // Ombra del rubinetto sulla ceramica
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+    ctx.beginPath();
+    ctx.roundRect(-spoutW / 2 + 1, faucetY + 1, spoutW, spoutLen + baseR * 0.4, 2);
+    ctx.fill();
+
+    // Base circolare acciaio
+    const steelBase = ctx.createRadialGradient(-1, faucetY - 1, baseR * 0.1, 0, faucetY, baseR);
+    steelBase.addColorStop(0, '#f8fafc');
+    steelBase.addColorStop(0.55, '#cbd5e1');
+    steelBase.addColorStop(1, '#475569');
+    ctx.fillStyle = steelBase;
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.arc(0, faucetY, baseR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bocca di erogazione in acciaio
+    const steelSpout = ctx.createLinearGradient(-spoutW / 2, 0, spoutW / 2, 0);
+    steelSpout.addColorStop(0, '#64748b');
+    steelSpout.addColorStop(0.45, '#f8fafc');
+    steelSpout.addColorStop(1, '#475569');
+    ctx.fillStyle = steelSpout;
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.roundRect(-spoutW / 2, faucetY, spoutW, spoutLen, spoutW * 0.4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Riflesso metallico sottile
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(-0.4, faucetY + 1.5);
+    ctx.lineTo(-0.4, faucetY + spoutLen - 2);
+    ctx.stroke();
+
+    // Leva superiore/laterale del miscelatore
+    ctx.fillStyle = '#e2e8f0';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.roundRect(-spoutW * 0.3, faucetY - baseR * 0.3, baseR * 1.55, Math.max(2.2, spoutW * 0.55), 1.1);
+    ctx.fill();
+    ctx.stroke();
+
+    break;
+}
 case 'washing_machine': {
     const r = Math.min(w, d) * 0.05; // raggio angoli moderni
     const panelH = d * 0.16;         // fascia frontale sottile e moderna
