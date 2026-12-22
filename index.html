@@ -3666,105 +3666,205 @@ case 'plant_ficus': {
     break;
 }
 
-  case 'dog': {
+case 'dog': {
             ctx.save();
-            // Scala il disegno da una griglia base (90 x 45) alle dimensioni reali w x d
+            // Griglia base 90 x 45 scalata alle dimensioni w x d
             ctx.scale(w / 90, d / 45);
+
             const furColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#c68b59';
-            const darkFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -28) : '#8c5832';
-            const lightFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, 20) : '#deb082';
-            const edge = isSelected ? '#2563eb' : '#4a2e19';
+            const darkFur  = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -28) : '#8c542e';
+            const midFur   = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -10) : '#b07543';
+            const lightFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, 24) : '#e6be94';
+            const edge     = isSelected ? '#2563eb' : '#3d2516';
 
-            ctx.strokeStyle = edge;
-            ctx.lineWidth = 1.5;
+            ctx.lineJoin = 'round';
+            ctx.lineCap  = 'round';
 
-            // Ombra a terra
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+            // 1. Ombra morbida a terra
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
             ctx.beginPath();
-            ctx.ellipse(-2, 4, 34, 15, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 3.5, 34, 15, 0, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
 
             ctx.shadowColor = 'transparent';
 
-            // Coda scodinzolante (a sinistra)
-            ctx.strokeStyle = darkFur;
-            ctx.lineWidth = 6;
-            ctx.lineCap = 'round';
+            // 2. Coda folta e leggermente curva (a sinistra)
             ctx.beginPath();
-            ctx.moveTo(-26, 0);
-            ctx.quadraticCurveTo(-38, -10, -42, -4);
+            ctx.moveTo(-25, -2);
+            ctx.bezierCurveTo(-34, -4, -39, -12, -37, -17);
+            ctx.bezierCurveTo(-34, -13, -32, -8, -28, -5);
+            ctx.bezierCurveTo(-31, -2, -28, 3, -24, 3);
+            ctx.closePath();
+            const tailGrad = ctx.createLinearGradient(-38, -16, -24, 2);
+            tailGrad.addColorStop(0, lightFur);
+            tailGrad.addColorStop(0.5, furColor);
+            tailGrad.addColorStop(1, darkFur);
+            ctx.fillStyle = tailGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.25;
             ctx.stroke();
 
-            // Zampe (sporgono leggermente ai lati)
-            ctx.fillStyle = lightFur;
-            ctx.strokeStyle = edge;
-            ctx.lineWidth = 1.2;
-            const paws = [
-                [-18, -12], [-18, 12], // posteriori
-                [12, -13],  [12, 13]   // anteriori
-            ];
-            for (const [px, py] of paws) {
+            // 3. Zampe posteriori e anteriori sagomate
+            const drawPaw = (pathFn) => {
                 ctx.beginPath();
-                ctx.ellipse(px, py, 7, 4.5, 0, 0, Math.PI * 2);
+                pathFn();
+                const g = ctx.createLinearGradient(-10, -14, 10, 14);
+                g.addColorStop(0, lightFur);
+                g.addColorStop(1, furColor);
+                ctx.fillStyle = g;
                 ctx.fill();
+                ctx.strokeStyle = edge;
+                ctx.lineWidth = 1.2;
                 ctx.stroke();
-            }
+            };
 
-            // Corpo
-            ctx.fillStyle = furColor;
-            ctx.lineWidth = 1.5;
+            // Posteriore sinistra (in alto)
+            drawPaw(() => {
+                ctx.moveTo(-16, -9);
+                ctx.bezierCurveTo(-20, -14, -16, -18, -9, -17);
+                ctx.bezierCurveTo(-5, -16, -5, -12, -10, -9);
+                ctx.closePath();
+            });
+            // Posteriore destra (in basso)
+            drawPaw(() => {
+                ctx.moveTo(-16, 9);
+                ctx.bezierCurveTo(-20, 14, -16, 18, -9, 17);
+                ctx.bezierCurveTo(-5, 16, -5, 12, -10, 9);
+                ctx.closePath();
+            });
+            // Anteriore sinistra (in alto)
+            drawPaw(() => {
+                ctx.moveTo(9, -9);
+                ctx.bezierCurveTo(10, -16, 17, -18, 22, -15);
+                ctx.bezierCurveTo(25, -13, 21, -8, 15, -8);
+                ctx.closePath();
+            });
+            // Anteriore destra (in basso)
+            drawPaw(() => {
+                ctx.moveTo(9, 9);
+                ctx.bezierCurveTo(10, 16, 17, 18, 22, 15);
+                ctx.bezierCurveTo(25, 13, 21, 8, 15, 8);
+                ctx.closePath();
+            });
+
+            // 4. Corpo organico (torace più ampio, fianchi più affusolati)
             ctx.beginPath();
-            ctx.ellipse(-4, 0, 26, 13.5, 0, 0, Math.PI * 2);
+            ctx.moveTo(-26, 0);
+            ctx.bezierCurveTo(-26, -10, -17, -13.5, -5, -12.5);
+            ctx.bezierCurveTo(4, -11.5, 11, -13, 18, -9.5);
+            ctx.bezierCurveTo(21, -6, 21, 6, 18, 9.5);
+            ctx.bezierCurveTo(11, 13, 4, 11.5, -5, 12.5);
+            ctx.bezierCurveTo(-17, 13.5, -26, 10, -26, 0);
+            ctx.closePath();
+
+            const bodyGrad = ctx.createRadialGradient(2, -3, 2, -2, 0, 28);
+            bodyGrad.addColorStop(0, lightFur);
+            bodyGrad.addColorStop(0.55, furColor);
+            bodyGrad.addColorStop(1, midFur);
+            ctx.fillStyle = bodyGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.35;
+            ctx.stroke();
+
+            // Ombreggiatura dorsale morbida per dare volume
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = darkFur;
+            ctx.globalAlpha = 0.16;
+            ctx.beginPath();
+            ctx.ellipse(-8, 10, 20, 6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.globalAlpha = 0.22;
+            ctx.beginPath();
+            ctx.ellipse(-2, -3, 14, 5.5, -0.05, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // 5. Collare rosso con medaglietta dorata
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(14.5, -10.5);
+            ctx.quadraticCurveTo(17.5, 0, 14.5, 10.5);
+            ctx.stroke();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            // Medaglietta
+            ctx.fillStyle = '#facc15';
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.arc(17.5, 8.5, 2.2, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            // Macchia chiara sul dorso (effetto pelo)
-            ctx.fillStyle = lightFur;
-            ctx.globalAlpha = 0.45;
+            // 6. Testa e muso sagomati
             ctx.beginPath();
-            ctx.ellipse(-2, 0, 14, 7, 0, 0, Math.PI * 2);
+            ctx.moveTo(17, -9.5);
+            ctx.bezierCurveTo(23, -11.5, 30, -8.5, 33, -4.5);
+            ctx.bezierCurveTo(37, -3.5, 40.5, -2.5, 40.5, 0);
+            ctx.bezierCurveTo(40.5, 2.5, 37, 3.5, 33, 4.5);
+            ctx.bezierCurveTo(30, 8.5, 23, 11.5, 17, 9.5);
+            ctx.bezierCurveTo(15, 4, 15, -4, 17, -9.5);
+            ctx.closePath();
+
+            const headGrad = ctx.createRadialGradient(27, -2, 1, 27, 0, 14);
+            headGrad.addColorStop(0, lightFur);
+            headGrad.addColorStop(0.6, furColor);
+            headGrad.addColorStop(1, midFur);
+            ctx.fillStyle = headGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+
+            // Macchia chiara sul muso
+            ctx.fillStyle = lightFur;
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.ellipse(34, 0, 5.5, 3.6, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.globalAlpha = 1;
 
-            // Testa (a destra)
-            ctx.fillStyle = furColor;
-            ctx.beginPath();
-            ctx.ellipse(24, 0, 12, 10.5, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Muso allungato
-            ctx.fillStyle = lightFur;
-            ctx.beginPath();
-            ctx.ellipse(34, 0, 7, 5.2, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Naso scuro
+            // Naso scuro con riflesso
             ctx.fillStyle = '#1e293b';
             ctx.beginPath();
-            ctx.ellipse(39, 0, 2.5, 3, 0, 0, Math.PI * 2);
+            ctx.ellipse(39, 0, 2.1, 2.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.beginPath();
+            ctx.arc(38.4, -0.9, 0.7, 0, Math.PI * 2);
             ctx.fill();
 
-            // Orecchie pendenti ai lati
-            ctx.fillStyle = darkFur;
+            // Occhietti dolci socchiusi (dall'alto)
+            ctx.fillStyle = '#1e293b';
             ctx.beginPath();
-            ctx.ellipse(20, -10, 6.5, 4, -0.4, 0, Math.PI * 2);
+            ctx.ellipse(29.5, -4.3, 1.3, 0.9, 0.3, 0, Math.PI * 2);
+            ctx.ellipse(29.5, 4.3, 1.3, 0.9, -0.3, 0, Math.PI * 2);
             ctx.fill();
-            ctx.stroke();
 
-            ctx.beginPath();
-            ctx.ellipse(20, 10, 6.5, 4, 0.4, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Collare rosso con medaglietta
-            ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(14, -9.5);
-            ctx.quadraticCurveTo(17, 0, 14, 9.5);
-            ctx.stroke();
+            // 7. Orecchie pendenti morbide ai lati
+            const drawEar = (sign) => {
+                ctx.beginPath();
+                ctx.moveTo(19, 7 * sign);
+                ctx.bezierCurveTo(17, 13.5 * sign, 23, 16 * sign, 26.5, 11 * sign);
+                ctx.bezierCurveTo(27.5, 8.5 * sign, 24, 6.5 * sign, 19, 7 * sign);
+                ctx.closePath();
+                ctx.fillStyle = darkFur;
+                ctx.fill();
+                ctx.strokeStyle = edge;
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+            };
+            drawEar(-1);
+            drawEar(1);
 
             ctx.restore();
             break;
@@ -3772,96 +3872,176 @@ case 'plant_ficus': {
 
         case 'cat': {
             ctx.save();
-            // Scala il disegno da una griglia base (50 x 28) alle dimensioni reali w x d
+            // Griglia base 50 x 28 scalata alle dimensioni w x d
             ctx.scale(w / 50, d / 28);
-            const furColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#94a3b8';
-            const darkFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -32) : '#475569';
-            const edge = isSelected ? '#2563eb' : '#1e293b';
 
-            // Ombra a terra
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+            const furColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#9aa7b8';
+            const darkFur  = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -36) : '#475569';
+            const lightFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, 20) : '#cbd5e1';
+            const edge     = isSelected ? '#2563eb' : '#1e293b';
+
+            ctx.lineJoin = 'round';
+            ctx.lineCap  = 'round';
+
+            // 1. Ombra morbida a terra
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
             ctx.beginPath();
-            ctx.ellipse(-1, 2.5, 19, 9.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 2.2, 18, 9.8, 0, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.shadowColor = 'transparent';
 
-            // Coda lunga e sinuosa (a sinistra)
-            ctx.strokeStyle = darkFur;
-            ctx.lineWidth = 3.5;
-            ctx.lineCap = 'round';
+            // 2. Coda sinuosa e spessa (disegnata con doppio tratto per avere il bordo scuro)
             ctx.beginPath();
-            ctx.moveTo(-14, 0);
-            ctx.bezierCurveTo(-22, -10, -24, 10, -18, 12);
-            ctx.stroke();
-
-            // Corpo affusolato
-            ctx.fillStyle = furColor;
+            ctx.moveTo(-12, 0);
+            ctx.bezierCurveTo(-22, -1, -23, 9.5, -17.5, 12.5);
             ctx.strokeStyle = edge;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.ellipse(-2, 0, 15, 8.2, 0, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.lineWidth = 5.4;
             ctx.stroke();
 
-            // Tigrature leggere sul dorso
+            ctx.strokeStyle = furColor;
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+
+            // Anellini scuri sulla coda
             ctx.strokeStyle = darkFur;
-            ctx.lineWidth = 1.4;
-            ctx.globalAlpha = 0.6;
-            [-9, -4, 1, 6].forEach(sx => {
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-18.5, 1.5); ctx.lineTo(-16.5, 3);
+            ctx.moveTo(-20.2, 6);   ctx.lineTo(-18.2, 6.2);
+            ctx.moveTo(-19.2, 10.2); ctx.lineTo(-17.4, 9.5);
+            ctx.stroke();
+
+            // 3. Corpo affusolato e acciambellato
+            ctx.beginPath();
+            ctx.moveTo(-15, -1);
+            ctx.bezierCurveTo(-15, -8.5, -6, -10.5, 4, -8.2);
+            ctx.bezierCurveTo(10, -7, 13, -3.5, 13, 0);
+            ctx.bezierCurveTo(13, 3.5, 10, 7, 4, 8.2);
+            ctx.bezierCurveTo(-6, 10.5, -15, 8.5, -15, -1);
+            ctx.closePath();
+
+            const bodyGrad = ctx.createRadialGradient(0, -2, 1, -2, 0, 17);
+            bodyGrad.addColorStop(0, lightFur);
+            bodyGrad.addColorStop(0.6, furColor);
+            bodyGrad.addColorStop(1, darkFur);
+            ctx.fillStyle = bodyGrad;
+            ctx.fill();
+
+            // Tigrature morbide ritagliate dentro il corpo
+            ctx.save();
+            ctx.clip();
+            ctx.strokeStyle = darkFur;
+            ctx.lineWidth = 1.6;
+            ctx.globalAlpha = 0.55;
+            [
+                [-10, -7, -11, 7],
+                [-6,  -8,  -7, 8],
+                [-2,  -8,  -3, 8],
+                [ 2,  -7,   1, 7],
+                [ 6,  -6,   5, 6]
+            ].forEach(([x1, y1, x2, y2]) => {
                 ctx.beginPath();
-                ctx.moveTo(sx, -5.5);
-                ctx.lineTo(sx - 1.5, 5.5);
+                ctx.moveTo(x1, y1);
+                ctx.quadraticCurveTo(x1 + 1.5, 0, x2, y2);
                 ctx.stroke();
             });
+            // Linea dorsale scura
+            ctx.lineWidth = 1.8;
+            ctx.globalAlpha = 0.4;
+            ctx.beginPath();
+            ctx.moveTo(-14, -0.5);
+            ctx.quadraticCurveTo(-2, -1.2, 10, 0);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+
+            // 4. Zampine anteriori raccolte
+            const drawCatPaw = (y) => {
+                ctx.beginPath();
+                ctx.ellipse(10.5, y, 4.2, 2.3, y < 0 ? 0.25 : -0.25, 0, Math.PI * 2);
+                ctx.fillStyle = lightFur;
+                ctx.fill();
+                ctx.strokeStyle = edge;
+                ctx.lineWidth = 1.05;
+                ctx.stroke();
+            };
+            drawCatPaw(-5.5);
+            drawCatPaw(5.5);
+
+            // 5. Testa tondeggiante con guance morbide
+            ctx.beginPath();
+            ctx.moveTo(9, -6.5);
+            ctx.bezierCurveTo(13, -8.5, 19.5, -7, 21.2, -2);
+            ctx.bezierCurveTo(22.2, 0, 22.2, 0, 21.2, 2);
+            ctx.bezierCurveTo(19.5, 7, 13, 8.5, 9, 6.5);
+            ctx.bezierCurveTo(7.5, 2.5, 7.5, -2.5, 9, -6.5);
+            ctx.closePath();
+
+            const headGrad = ctx.createRadialGradient(14, -2, 1, 14, 0, 9);
+            headGrad.addColorStop(0, lightFur);
+            headGrad.addColorStop(0.65, furColor);
+            headGrad.addColorStop(1, darkFur);
+            ctx.fillStyle = headGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // Segni da gatto tigrato sulla fronte (piccola "M")
+            ctx.strokeStyle = darkFur;
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.65;
+            ctx.beginPath();
+            ctx.moveTo(14.5, -2.5); ctx.lineTo(17.5, -1.8);
+            ctx.moveTo(14.2, 0);    ctx.lineTo(17.8, 0);
+            ctx.moveTo(14.5, 2.5);  ctx.lineTo(17.5, 1.8);
+            ctx.stroke();
             ctx.globalAlpha = 1;
 
-            // Zampine anteriori raccolte
-            ctx.fillStyle = furColor;
-            ctx.strokeStyle = edge;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.ellipse(10, -5.5, 4, 2.5, 0.2, 0, Math.PI * 2);
-            ctx.ellipse(10, 5.5, 4, 2.5, -0.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Testa rotonda (a destra)
-            ctx.fillStyle = furColor;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.arc(14, 0, 7.2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Orecchie a punta
-            ctx.fillStyle = darkFur;
-            // Sinistra (in alto)
-            ctx.beginPath();
-            ctx.moveTo(11, -5.5);
-            ctx.lineTo(15, -11.5);
-            ctx.lineTo(17.5, -5.2);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            // Destra (in basso)
-            ctx.beginPath();
-            ctx.moveTo(11, 5.5);
-            ctx.lineTo(15, 11.5);
-            ctx.lineTo(17.5, 5.2);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+            // 6. Orecchie triangolari arrotondate
+            const drawCatEar = (sign) => {
+                ctx.beginPath();
+                ctx.moveTo(11.5, 4.8 * sign);
+                ctx.quadraticCurveTo(14, 11.2 * sign, 17.5, 5.2 * sign);
+                ctx.closePath();
+                ctx.fillStyle = darkFur;
+                ctx.fill();
+                ctx.strokeStyle = edge;
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+            };
+            drawCatEar(-1);
+            drawCatEar(1);
 
             // Nasino rosa
             ctx.fillStyle = '#f472b6';
             ctx.beginPath();
-            ctx.arc(20.5, 0, 1.3, 0, Math.PI * 2);
+            ctx.ellipse(21.1, 0, 1.1, 1.4, 0, 0, Math.PI * 2);
             ctx.fill();
+
+            // Baffi sottili
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 0.6;
+            ctx.globalAlpha = 0.55;
+            [-1, 1].forEach(s => {
+                ctx.beginPath();
+                ctx.moveTo(20, 1.8 * s);
+                ctx.lineTo(24.5, 3.2 * s);
+                ctx.moveTo(19.8, 2.6 * s);
+                ctx.lineTo(23.8, 5.2 * s);
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
 
             ctx.restore();
             break;
-        }          
+        }
+
+            
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
