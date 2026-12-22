@@ -1908,8 +1908,8 @@ case 'shower_corner': {
             const ix = -hw + pad;
             const iy = -hd + pad;
             const grad = ctx.createLinearGradient(ix, iy, ix + innerW, iy + innerD);
-            grad.addColorStop(0, '#93d5eb'); // azzurro più chiaro
-            grad.addColorStop(1, '#67c2df'); // leggermente più intenso verso l'esterno
+            grad.addColorStop(0, '#93d5eb');
+            grad.addColorStop(1, '#67c2df');
 
             ctx.fillStyle = grad;
             ctx.beginPath();
@@ -1925,7 +1925,7 @@ case 'shower_corner': {
             ctx.lineWidth = Math.max(1.2, Math.min(w, d) * 0.018);
             ctx.lineCap = 'round';
 
-            const angles = [0.22, 0.78, 1.35]; // angoli verso destra, diagonale e basso
+            const angles = [0.22, 0.78, 1.35];
             const lineStart = drainR * 1.9;
             const lineLen = Math.min(innerW, innerD) * 0.56;
 
@@ -1941,6 +1941,85 @@ case 'shower_corner': {
             ctx.beginPath();
             ctx.arc(drainX, drainY, drainR, 0, Math.PI * 2);
             ctx.fill();
+
+            // 6. Box doccia in vetro trasparente (lati esposti: destro e inferiore + curva)
+            const glassThick = Math.max(3, Math.min(w, d) * 0.045);
+            const gInset = glassThick * 0.6;
+            const cx = hw - outerR;
+            const cy = hd - outerR;
+            const arcR = outerR - gInset;
+
+            // Fascia traslucida azzurro-vetro lungo il profilo
+            ctx.save();
+            ctx.strokeStyle = 'rgba(207, 239, 252, 0.65)';
+            ctx.lineWidth = glassThick;
+            ctx.lineCap = 'butt';
+            ctx.beginPath();
+            ctx.moveTo(hw - gInset, -hd + 4);
+            ctx.lineTo(hw - gInset, cy);
+            ctx.arc(cx, cy, arcR, 0, Math.PI / 2, false);
+            ctx.lineTo(-hw + 4, hd - gInset);
+            ctx.stroke();
+
+            // Profilo / bordo sottile del vetro
+            ctx.strokeStyle = isSelected ? '#2563eb' : 'rgba(51, 65, 85, 0.72)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(hw - gInset, -hd + 4);
+            ctx.lineTo(hw - gInset, cy);
+            ctx.arc(cx, cy, arcR, 0, Math.PI / 2, false);
+            ctx.lineTo(-hw + 4, hd - gInset);
+            ctx.stroke();
+
+            // 7. Montanti metallici dove iniziano le ante scorrevoli
+            const mountR = Math.max(2, glassThick * 0.52);
+            ctx.fillStyle = isSelected ? '#2563eb' : '#475569';
+            ctx.beginPath();
+            ctx.arc(hw - gInset, cy, mountR, 0, Math.PI * 2);
+            ctx.arc(cx, hd - gInset, mountR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 8. Linea di incontro centrale delle due ante + doppie frecce di apertura
+            const midAng = Math.PI / 4;
+            ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(midAng) * (arcR - glassThick * 0.9), cy + Math.sin(midAng) * (arcR - glassThick * 0.9));
+            ctx.lineTo(cx + Math.cos(midAng) * (arcR + glassThick * 0.9), cy + Math.sin(midAng) * (arcR + glassThick * 0.9));
+            ctx.stroke();
+
+            // Freccine curve verso i due lati per indicare lo scorrimento
+            const arrowR = arcR - Math.max(7, Math.min(w, d) * 0.08);
+            const arrowColor = 'rgba(15, 23, 42, 0.6)';
+            ctx.strokeStyle = arrowColor;
+            ctx.fillStyle = arrowColor;
+            ctx.lineWidth = 1.2;
+
+            // Arco guida tratteggiato
+            ctx.setLineDash([2.5, 2.5]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, arrowR, 0.16, Math.PI / 2 - 0.16);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Punta freccia superiore (verso destra/alto)
+            const drawArrowHead = (ang, dir) => {
+                const px = cx + Math.cos(ang) * arrowR;
+                const py = cy + Math.sin(ang) * arrowR;
+                const tang = ang + (dir * Math.PI) / 2;
+                const size = Math.max(4, Math.min(w, d) * 0.055);
+                ctx.beginPath();
+                ctx.moveTo(px, py);
+                ctx.lineTo(px - Math.cos(tang - 0.5) * size, py - Math.sin(tang - 0.5) * size);
+                ctx.lineTo(px - Math.cos(tang + 0.5) * size, py - Math.sin(tang + 0.5) * size);
+                ctx.closePath();
+                ctx.fill();
+            };
+
+            drawArrowHead(0.16, -1);
+            drawArrowHead(Math.PI / 2 - 0.16, 1);
+
+            ctx.restore();
             break;
         }
             
