@@ -1433,31 +1433,32 @@ case 'kitchen_table_rect': {
             break;
         }
 
-      case 'kitchen_stool': {
+     case 'kitchen_stool': {
             const r = Math.min(hw, hd);
-            const seatR = r * 0.82;
+            const seatR = r * 0.78;
+            const seatY = r * 0.1; // sposta leggermente la seduta in avanti per fare spazio allo schienale
             const seatCol = upSeat;
             const rimCol = typeof materialFill === 'string' ? shadeColor(materialFill, -22) : '#cbd5e1';
+            const backCol = typeof materialFill === 'string' ? shadeColor(materialFill, -28) : '#94a3b8';
 
-            // 1. Anello poggiapiedi / base metallica che sporge leggermente sotto la seduta
+            // 1. Anello poggiapiedi e 4 gambe metalliche
             ctx.shadowColor = 'transparent';
             ctx.strokeStyle = isSelected ? '#2563eb' : '#475569';
-            ctx.lineWidth = Math.max(2, r * 0.12);
+            ctx.lineWidth = Math.max(2, r * 0.11);
             ctx.beginPath();
-            ctx.arc(0, 0, r * 0.94, 0, Math.PI * 2);
+            ctx.arc(0, seatY, r * 0.88, 0, Math.PI * 2);
             ctx.stroke();
 
-            // 4 razze/gambe che escono dalla seduta verso la base
             ctx.lineWidth = Math.max(1.5, r * 0.08);
             for (let i = 0; i < 4; i++) {
                 const a = (Math.PI / 4) + (i * Math.PI) / 2;
                 ctx.beginPath();
-                ctx.moveTo(Math.cos(a) * (seatR * 0.5), Math.sin(a) * (seatR * 0.5));
-                ctx.lineTo(Math.cos(a) * (r * 0.94), Math.sin(a) * (r * 0.94));
+                ctx.moveTo(Math.cos(a) * (seatR * 0.45), seatY + Math.sin(a) * (seatR * 0.45));
+                ctx.lineTo(Math.cos(a) * (r * 0.88), seatY + Math.sin(a) * (r * 0.88));
                 ctx.stroke();
             }
 
-            // 2. Ombra morbida e seduta circolare imbottita
+            // 2. Ombra morbida e seduta circolare
             ctx.shadowColor = isSelected ? 'rgba(37, 99, 235, 0.28)' : 'rgba(15, 23, 42, 0.16)';
             ctx.shadowBlur = isSelected ? 10 : 5;
             ctx.shadowOffsetY = 2;
@@ -1466,7 +1467,7 @@ case 'kitchen_table_rect': {
             ctx.strokeStyle = strokeMain;
             ctx.lineWidth = isSelected ? 2 : 1.4;
             ctx.beginPath();
-            ctx.arc(0, 0, seatR, 0, Math.PI * 2);
+            ctx.arc(0, seatY, seatR, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
@@ -1475,16 +1476,35 @@ case 'kitchen_table_rect': {
             ctx.strokeStyle = rimCol;
             ctx.lineWidth = 1.1;
             ctx.beginPath();
-            ctx.arc(0, 0, seatR * 0.78, 0, Math.PI * 2);
+            ctx.arc(0, seatY, seatR * 0.76, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Leggero riflesso centrale per dare volume
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+            // Leggero riflesso per dare volume
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
             ctx.beginPath();
-            ctx.arc(-seatR * 0.22, -seatR * 0.22, seatR * 0.28, 0, Math.PI * 2);
+            ctx.arc(-seatR * 0.22, seatY - seatR * 0.18, seatR * 0.26, 0, Math.PI * 2);
             ctx.fill();
+
+            // 4. Schienale curvo sul lato posteriore (alto)
+            ctx.save();
+            ctx.lineCap = 'round';
+
+            // Bordo esterno scuro dello schienale
+            ctx.strokeStyle = strokeMain;
+            ctx.lineWidth = Math.max(7, r * 0.38);
+            ctx.beginPath();
+            ctx.arc(0, seatY, seatR + r * 0.08, Math.PI * 1.18, Math.PI * 1.82);
+            ctx.stroke();
+
+            // Riempimento interno dello schienale
+            ctx.strokeStyle = backCol;
+            ctx.lineWidth = Math.max(4.5, r * 0.26);
+            ctx.beginPath();
+            ctx.arc(0, seatY, seatR + r * 0.08, Math.PI * 1.18, Math.PI * 1.82);
+            ctx.stroke();
+            ctx.restore();
             break;
-        }      
+        }     
             
         case 'rug': {
             ctx.fillStyle = materialFill || 'rgba(226, 232, 240, 0.55)';
