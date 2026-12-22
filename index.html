@@ -783,7 +783,6 @@ const FURNITURE_CATALOG = [
     { id: 'kitchen_L', name: 'Cucina ad L', cat: 'kitchen', w: 240, d: 180 },
     { id: 'stove', name: 'Piano Cottura', cat: 'kitchen', w: 65, d: 60 },
     { id: 'kitchen_sink', name: 'Lavello cucina', cat: 'kitchen', w: 85, d: 60 },
-    { id: 'dishwasher', name: 'Lavastoviglie', cat: 'kitchen', w: 60, d: 60 },
     { id: 'fridge', name: 'Frigorifero', cat: 'kitchen', w: 70, d: 70 },
     { id: 'island', name: 'Isola cucina', cat: 'kitchen', w: 160, d: 80 },
     { id: 'kitchen_table_rect', name: 'Tavolo cucina', cat: 'kitchen', w: 140, d: 80 },
@@ -3256,23 +3255,7 @@ case 'kitchen_L': {
             break;
         }
 
-        case 'dishwasher': {
-            ctx.fillStyle = materialFill || '#e2e8f0';
-            ctx.fillRect(-hw, -hd, w, d);
-            ctx.strokeRect(-hw, -hd, w, d);
-            ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = strokeSoft;
-            ctx.strokeRect(-hw + 5, -hd + 5, w - 10, d - 10);
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath();
-            ctx.arc(0, 0, 5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#0284c7';
-            ctx.beginPath();
-            ctx.arc(0, 0, 12, 0.3, Math.PI * 1.4);
-            ctx.stroke();
-            break;
-        }
+
     case 'walkin_shower': {
             ctx.save();
             ctx.shadowColor = 'transparent';
@@ -10707,7 +10690,6 @@ loadDemoApartment(clearStorage = true) {
             { "id": "f13", "type": "kitchen_counter", "name": "Piano Cucina", "x": 665, "y": 47, "w": 445, "d": 65, "rotation": 0 },
             { "id": "f14", "type": "stove", "name": "Piano Cottura 4F", "x": 515, "y": 46, "w": 65, "d": 60, "rotation": 0 },
             { "id": "f15", "type": "kitchen_sink", "name": "Lavello Cucina", "x": 625, "y": 46, "w": 85, "d": 60, "rotation": 0 },
-            { "id": "f16", "type": "dishwasher", "name": "Lavastoviglie", "x": 710, "y": 45, "w": 60, "d": 60, "rotation": 0 },
             { "id": "f17", "type": "rug", "name": "Tappeto Rettang.", "x": 665, "y": 480, "w": 240, "d": 180, "rotation": 0 },
             { "id": "f18", "type": "sofa3", "name": "Divano 3 Posti", "x": 670, "y": 400, "w": 220, "d": 95, "rotation": 0, "material": "velvet_blue" },
             { "id": "f19", "type": "coffee_table", "name": "Tavolino Basso", "x": 670, "y": 495, "w": 110, "d": 60, "rotation": 0 },
