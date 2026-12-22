@@ -2068,18 +2068,17 @@ case 'shower_corner': {
             ctx.arc(drainX, drainY, drainR, 0, Math.PI * 2);
             ctx.fill();
 
-            // 6. Soffione angolare (in alto a sinistra, orientato verso il centro)
+            // 6. Soffione a parete (centrato sul lato sinistro)
             const shHeadR = Math.max(5.5, Math.min(w, d) * 0.09);
-            const shOffset = pad + shHeadR * 1.35;
-            const shX = -hw + shOffset;
-            const shY = -hd + shOffset;
+            const shX = -hw + pad + shHeadR * 1.25;
+            const shY = -hd + d * 0.45; // centrato sulla parte dritta della parete sinistra
 
-            // Braccio cromato che parte dall'angolo
+            // Braccio cromato che esce dalla parete sinistra
             ctx.strokeStyle = '#64748b';
             ctx.lineWidth = Math.max(3, shHeadR * 0.45);
             ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(-hw + 3, -hd + 3);
+            ctx.moveTo(-hw + 2, shY);
             ctx.lineTo(shX, shY);
             ctx.stroke();
 
@@ -2087,8 +2086,8 @@ case 'shower_corner': {
             ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = Math.max(1.2, shHeadR * 0.16);
             ctx.beginPath();
-            ctx.moveTo(-hw + 3, -hd + 3 - shHeadR * 0.08);
-            ctx.lineTo(shX, shY - shHeadR * 0.08);
+            ctx.moveTo(-hw + 2, shY - shHeadR * 0.1);
+            ctx.lineTo(shX, shY - shHeadR * 0.1);
             ctx.stroke();
 
             // Piatto del soffione
