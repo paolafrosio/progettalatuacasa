@@ -2283,17 +2283,120 @@ case 'shower_corner': {
             ctx.fill();
             break;
         }
-        case 'washing_machine': {
-            ctx.fillStyle = materialFill || '#f8fafc';
-            ctx.fillRect(-hw, -hd, w, d);
-            ctx.strokeRect(-hw, -hd, w, d);
-            ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = strokeSoft;
-            ctx.beginPath();
-            ctx.arc(0, 2, Math.min(w, d) * 0.3, 0, Math.PI * 2);
-            ctx.stroke();
-            break;
-        }
+ case 'washing_machine': {
+    // 1. Corpo principale della lavatrice
+    ctx.fillStyle = materialFill || '#f8fafc';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.rect(-hw, -hd, w, d);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.shadowColor = 'transparent';
+
+    // 2. Piano superiore incassato (effetto pannello)
+    const pad = Math.min(w, d) * 0.06;
+    const panelH = d * 0.22; // altezza della fascia comandi frontale (in basso)
+    ctx.strokeStyle = strokeSoft;
+    ctx.lineWidth = 0.9;
+    ctx.fillStyle = materialFill ? 'rgba(255,255,255,0.35)' : '#f1f5f9';
+    ctx.fillRect(-hw + pad, -hd + pad, w - pad * 2, d - panelH - pad * 1.4);
+    ctx.strokeRect(-hw + pad, -hd + pad, w - pad * 2, d - panelH - pad * 1.4);
+
+    // 3. Fascia comandi frontale (lato inferiore, y = hd)
+    const frontY = hd - panelH;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(-hw, frontY, w, panelH);
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-hw, frontY);
+    ctx.lineTo(hw, frontY);
+    ctx.stroke();
+
+    // Vaschetta detersivo (sinistra)
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(-hw + w * 0.06, frontY + panelH * 0.25, w * 0.24, panelH * 0.5);
+
+    // Manopola centrale
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#475569';
+    ctx.beginPath();
+    ctx.arc(0, frontY + panelH * 0.5, Math.min(w, panelH) * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Display e tastini (destra)
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(w * 0.16, frontY + panelH * 0.28, w * 0.26, panelH * 0.44);
+    ctx.strokeRect(w * 0.16, frontY + panelH * 0.28, w * 0.26, panelH * 0.44);
+
+    // 4. Guarnizione / Incavo del cestello sul bordo frontale
+    const doorW = w * 0.62;
+    const hingeX = -doorW / 2;
+    const hingeY = hd;
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(0, hd - 1, doorW * 0.42, panelH * 0.22, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 5. Arco tratteggiato di apertura dell'oblò
+    const openAngle = Math.PI * 0.28; // ~50° di apertura (più chiuso rispetto alla foto)
+    ctx.save();
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 0.9;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(hingeX, hingeY, doorW, 0, openAngle);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // 6. Oblò aperto con vetro azzurro
+    ctx.save();
+    ctx.translate(hingeX, hingeY);
+    ctx.rotate(openAngle);
+
+    // Cornice esterna dell'oblò
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(0, -3, doorW, 6, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cupola di vetro azzurrino verso l'interno
+    ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.ellipse(doorW * 0.5, -3, doorW * 0.36, 9, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Riflesso leggero sul vetro
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(doorW * 0.5, -4, doorW * 0.22, 5, 0, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+
+    // Cerniera
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    break;
+}
         case 'floor_lamp': {
             const r = Math.min(hw, hd);
             const grad = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.15);
