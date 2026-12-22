@@ -10529,77 +10529,88 @@ if (this.wallLengthInput.length > 0) {
 loadDemoApartment(clearStorage = true) {
     if (clearStorage) {
         try { localStorage.removeItem('homeplan_2d_autosave_v2'); } catch (e) {}
-    }        this.plan = {
-            walls: [
-                { id: 'w1', x1: 0, y1: 0, x2: 900, y2: 0, thickness: 30 },
-                { id: 'w2', x1: 900, y1: 0, x2: 900, y2: 650, thickness: 30 },
-                { id: 'w3', x1: 900, y1: 650, x2: 0, y2: 650, thickness: 30 },
-                { id: 'w4', x1: 0, y1: 650, x2: 0, y2: 0, thickness: 30 },
-                { id: 'w5', x1: 360, y1: 0, x2: 360, y2: 500, thickness: 15 },
-                { id: 'w6', x1: 0, y1: 380, x2: 240, y2: 380, thickness: 15 },
-                { id: 'w7', x1: 240, y1: 380, x2: 240, y2: 650, thickness: 15 },
-                { id: 'w8', x1: 240, y1: 380, x2: 360, y2: 380, thickness: 15 },
-                { id: 'w9', x1: 240, y1: 500, x2: 360, y2: 500, thickness: 15 }
-            ],
-            openings: [
-                { id: 'op1', wallId: 'w3', type: 'door', t: 0.52, width: 90, swing: 1, hinge: -1 },
-                { id: 'op7', wallId: 'w2', type: 'window', t: 0.2870150597360233, width: 160, swing: 1, hinge: 1 },
-                { id: 'op8', wallId: 'w4', type: 'window', t: 0.7472536424292942, width: 140, swing: 1, hinge: 1 },
-                { id: 'op_1797186148987', wallId: 'w8', type: 'sliding_door', t: 0.4526716313140819, width: 85, swing: 1, hinge: 1 },
-                { id: 'op_1797186172187', wallId: 'w7', type: 'sliding_door', t: 0.2122928793874335, width: 85, swing: -1, hinge: -1 },
-                { id: 'op_1797186192870', wallId: 'w4', type: 'window', t: 0.17410967211440267, width: 60, swing: 1, hinge: 1 },
-                { id: 'op_1797186539369', wallId: 'w9', type: 'door', t: 0.5253536005076787, width: 85, swing: -1, hinge: -1 },
-                { id: 'op_1797186258486', wallId: 'w2', type: 'french_window', t: 0.7615352636160785, width: 140, swing: 1, hinge: 1, double: true }
-            ],
-            furniture: [
-                { id: 'f1', type: 'double_bed', name: 'Letto Matrimoniale', x: 185, y: 120, w: 170, d: 210, rotation: 0, material: 'linen' },
-                { id: 'f2', type: 'nightstand', name: 'Comodino', x: 66, y: 36, w: 50, d: 42, rotation: 0 },
-                { id: 'f3', type: 'nightstand', name: 'Comodino', x: 302, y: 36, w: 50, d: 42, rotation: 0 },
-                { id: 'f4', type: 'table_lamp', name: 'Abat-jour / Luce', x: 66, y: 36, w: 28, d: 28, rotation: 0 },
-                { id: 'f5', type: 'table_lamp', name: 'Abat-jour / Luce', x: 302, y: 36, w: 28, d: 28, rotation: 0 },
-                { id: 'f6', type: 'wardrobe', name: 'Armadio 4 Ante', x: 118, y: 342, w: 200, d: 60, rotation: 180 },
-                { id: 'f7', type: 'shower', name: 'Box Doccia', x: 65, y: 428, w: 100, d: 80, rotation: 0 },
-                { id: 'f8', type: 'bath_sink', name: 'Lavabo Bagno', x: 207, y: 520, w: 80, d: 50, rotation: 270 },
-                { id: 'f9', type: 'washing_machine', name: 'Lavatrice', x: 202, y: 595, w: 60, d: 60, rotation: 270 },
-                { id: 'f10', type: 'toilet', name: 'WC / Sanitari', x: 48, y: 606, w: 40, d: 58, rotation: 180 },
-                { id: 'f11', type: 'bidet', name: 'Bidet', x: 102, y: 607, w: 38, d: 56, rotation: 180 },
-                { id: 'f12', type: 'fridge', name: 'Frigorifero', x: 403, y: 55, w: 70, d: 70, rotation: 0 },
-                { id: 'f13', type: 'kitchen_counter', name: 'Piano Cucina', x: 665, y: 48, w: 440.00000000000006, d: 65, rotation: 0 },
-                { id: 'f14', type: 'stove', name: 'Piano Cottura 4F', x: 515, y: 46, w: 65, d: 60, rotation: 0 },
-                { id: 'f15', type: 'kitchen_sink', name: 'Lavello Cucina', x: 625, y: 46, w: 85, d: 60, rotation: 0 },
-                { id: 'f16', type: 'dishwasher', name: 'Lavastoviglie', x: 710, y: 45, w: 60, d: 60, rotation: 0 },
-                { id: 'f17', type: 'rug', name: 'Tappeto Rettang.', x: 665, y: 480, w: 240, d: 180, rotation: 0 },
-                { id: 'f18', type: 'sofa3', name: 'Divano 3 Posti', x: 670, y: 400, w: 220, d: 95, rotation: 0, material: 'velvet_blue' },
-                { id: 'f19', type: 'coffee_table', name: 'Tavolino Basso', x: 670, y: 495, w: 110, d: 60, rotation: 0 },
-                { id: 'f20', type: 'tv_stand', name: 'Mobile TV', x: 660, y: 610, w: 180, d: 45, rotation: 0 },
-                { id: 'f21', type: 'floor_lamp', name: 'Lampada da Terra', x: 515, y: 610, w: 45, d: 45, rotation: 0 },
-                { id: 'f22', type: 'dining_table', name: 'Tavolo Pranzo 6p', x: 645, y: 225, w: 180, d: 90, rotation: 0, material: 'oak' },
-                { id: 'furn_1797186315269_eq8t', type: 'bookshelf', name: 'Libreria', x: 865, y: 350, w: 120, d: 35, rotation: 90 }
-            ],
-            labels: [
-                { id: 'l1', x: 184, y: 265, text: 'Camera Matrimoniale' },
-                { id: 'l2', x: 124, y: 525, text: 'Bagno' },
-                { id: 'l4', x: 485, y: 324, text: 'Soggiorno & Cucina' }
-            ],
-            roomStyles: {
-                room_18_19: { floor: 'decking', angle: 45, scale: 100 },
-                room_12_52: { floor: 'concrete', angle: 0, scale: 100 },
-                room_30_44: { floor: 'decking', angle: 45, scale: 100 },
-                room_62_33: { floor: 'parquet', angle: 0, scale: 100 },
-                room_61_34: { floor: 'decking', angle: 45, scale: 100 }
-            }
-        };
-        this.clearSelection();
-if (clearStorage) {
-            this.saveState();
-        } else {
-            this.detectRooms();
-            this.history = [JSON.stringify(this.plan)];
-            this.historyIndex = 0;
-            this.updateHistoryButtons();
-        }        this.fitToScreen();
-        this.showToast('Bilocale d\'esempio caricato');
     }
+    this.plan = {
+        "walls": [
+            { "id": "w1", "x1": -60, "y1": 0, "x2": 900, "y2": 0, "thickness": 30 },
+            { "id": "w2", "x1": 900, "y1": 0, "x2": 900, "y2": 650, "thickness": 30 },
+            { "id": "w3", "x1": 900, "y1": 650, "x2": -60, "y2": 650, "thickness": 30 },
+            { "id": "w4", "x1": -60, "y1": 650, "x2": -60, "y2": 0, "thickness": 30 },
+            { "id": "w5", "x1": 360, "y1": 0, "x2": 360, "y2": 650, "thickness": 15 },
+            { "id": "w6", "x1": -60, "y1": 360, "x2": 240, "y2": 360, "thickness": 15 },
+            { "id": "w7", "x1": 240, "y1": 360, "x2": 240, "y2": 650, "thickness": 15 },
+            { "id": "w8", "x1": 240, "y1": 360, "x2": 360, "y2": 360, "thickness": 15 }
+        ],
+        "openings": [
+            { "id": "op1", "wallId": "w3", "type": "door", "t": 0.49033014200757924, "width": 90, "swing": 1, "hinge": -1 },
+            { "id": "op7", "wallId": "w2", "type": "window", "t": 0.2870150597360233, "width": 160, "swing": 1, "hinge": 1 },
+            { "id": "op8", "wallId": "w4", "type": "window", "t": 0.7472536424292942, "width": 140, "swing": 1, "hinge": 1 },
+            { "id": "op_1797186172187", "wallId": "w7", "type": "sliding_door", "t": 0.4363753144851738, "width": 85, "swing": -1, "hinge": -1 },
+            { "id": "op_1797186192870", "wallId": "w4", "type": "window", "t": 0.17410967211440267, "width": 100, "swing": 1, "hinge": 1 },
+            { "id": "op_1797186258486", "wallId": "w2", "type": "french_window", "t": 0.7615352636160785, "width": 140, "swing": 1, "hinge": 1, "double": true },
+            { "id": "op_1797974066701", "wallId": "w5", "type": "sliding_door", "t": 0.7532883871633684, "width": 85, "swing": 1, "hinge": -1 },
+            { "id": "op_1797974967227", "wallId": "w8", "type": "door", "t": 0.4963452045181782, "width": 85, "swing": -1, "hinge": -1 }
+        ],
+        "furniture": [
+            { "id": "f1", "type": "double_bed", "name": "Letto Matrimoniale", "x": 125, "y": 120, "w": 170, "d": 210, "rotation": 0, "material": "velvet_green" },
+            { "id": "f2", "type": "nightstand", "name": "Comodino", "x": 5, "y": 35, "w": 50, "d": 42, "rotation": 0 },
+            { "id": "f3", "type": "nightstand", "name": "Comodino", "x": 250, "y": 35, "w": 50, "d": 42, "rotation": 0 },
+            { "id": "f6", "type": "wardrobe", "name": "Armadio 4 Ante", "x": 90, "y": 320, "w": 260, "d": 60, "rotation": 180, "material": "oak" },
+            { "id": "f9", "type": "washing_machine", "name": "Lavatrice", "x": 195, "y": 605, "w": 60, "d": 60, "rotation": 180, "flipY": false, "flipX": false },
+            { "id": "f10", "type": "toilet", "name": "WC / Sanitari", "x": 20, "y": 605, "w": 40, "d": 58, "rotation": 180 },
+            { "id": "f11", "type": "bidet", "name": "Bidet", "x": 95, "y": 605, "w": 38, "d": 56, "rotation": 180 },
+            { "id": "f12", "type": "fridge", "name": "Frigorifero", "x": 406, "y": 49, "w": 70, "d": 70, "rotation": 0 },
+            { "id": "f13", "type": "kitchen_counter", "name": "Piano Cucina", "x": 665, "y": 47, "w": 445, "d": 65, "rotation": 0 },
+            { "id": "f14", "type": "stove", "name": "Piano Cottura 4F", "x": 515, "y": 46, "w": 65, "d": 60, "rotation": 0 },
+            { "id": "f15", "type": "kitchen_sink", "name": "Lavello Cucina", "x": 625, "y": 46, "w": 85, "d": 60, "rotation": 0 },
+            { "id": "f16", "type": "dishwasher", "name": "Lavastoviglie", "x": 710, "y": 45, "w": 60, "d": 60, "rotation": 0 },
+            { "id": "f17", "type": "rug", "name": "Tappeto Rettang.", "x": 665, "y": 480, "w": 240, "d": 180, "rotation": 0 },
+            { "id": "f18", "type": "sofa3", "name": "Divano 3 Posti", "x": 670, "y": 400, "w": 220, "d": 95, "rotation": 0, "material": "velvet_blue" },
+            { "id": "f19", "type": "coffee_table", "name": "Tavolino Basso", "x": 670, "y": 495, "w": 110, "d": 60, "rotation": 0 },
+            { "id": "f20", "type": "tv_stand", "name": "Mobile TV", "x": 660, "y": 610, "w": 180, "d": 45, "rotation": 0 },
+            { "id": "f21", "type": "floor_lamp", "name": "Lampada da Terra", "x": 515, "y": 610, "w": 45, "d": 45, "rotation": 0 },
+            { "id": "f22", "type": "dining_table", "name": "Tavolo Pranzo 6p", "x": 645, "y": 225, "w": 180, "d": 90, "rotation": 0, "material": "oak" },
+            { "id": "furn_1797186315269_eq8t", "type": "bookshelf", "name": "Libreria", "x": 865, "y": 350, "w": 120, "d": 35, "rotation": 90 },
+            { "id": "furn_1797973782425_22lm", "type": "wall_mirror", "name": "Specchio a parete", "x": 153, "y": 370, "w": 155, "d": 5, "rotation": 0, "material": "#000000" },
+            { "id": "furn_1797973870106_g71l", "type": "cat", "name": "Gatto", "x": 665, "y": 415, "w": 50, "d": 28, "rotation": 0 },
+            { "id": "furn_1797973879990_93cm", "type": "plant", "name": "Pianta", "x": 840, "y": 600, "w": 55, "d": 55, "rotation": 0 },
+            { "id": "furn_1797973904205_bukf", "type": "balcony", "name": "Balcone / Terrazzo", "x": 975, "y": 465, "w": 320, "d": 120, "rotation": 270 },
+            { "id": "furn_1797974236003_tmrg", "type": "vessel_sink_vanity", "name": "Lavabo con appoggio", "x": 152.5, "y": 398.5, "w": 155, "d": 55, "rotation": 0 },
+            { "id": "furn_1797974807998_cka3", "type": "shower_corner", "name": "Doccia Angolare", "x": 0, "y": 415, "w": 90, "d": 90, "rotation": 0 },
+            { "id": "furn_1797974924361_hgp5", "type": "wardrobe", "name": "Armadio 4 Ante", "x": 300, "y": 600, "w": 100, "d": 60, "rotation": 180 },
+            { "id": "furn_1797975368097_8hbn", "type": "dresser", "name": "Cassettiera", "x": 325, "y": 155, "w": 120, "d": 50, "rotation": 90, "material": "oak" }
+        ],
+        "labels": [
+            { "id": "l1", "x": 184, "y": 265, "text": "Camera Matrimoniale" },
+            { "id": "l2", "x": 122, "y": 504, "text": "Bagno" },
+            { "id": "l4", "x": 485, "y": 324, "text": "Soggiorno & Cucina" }
+        ],
+        "roomStyles": {
+            "room_30_44": { "floor": "walnut", "angle": 0, "scale": 60 },
+            "room_62_33": { "floor": "parquet", "angle": 0, "scale": 100 },
+            "room_63_33": { "floor": "walnut", "angle": 0, "scale": 60 },
+            "room_15_53": { "floor": "walnut", "angle": 0, "scale": 60 },
+            "room_14_52": { "floor": "tile", "angle": 0, "scale": 100 },
+            "room_15_18": { "floor": "walnut", "angle": 0, "scale": 60 },
+            "room_30_51": { "floor": "walnut", "angle": 0, "scale": 60 },
+            "room_9_51": { "floor": "concrete", "angle": 0, "scale": 100 }
+        }
+    };
+    this.clearSelection();
+    if (clearStorage) {
+        this.saveState();
+    } else {
+        this.detectRooms();
+        this.history = [JSON.stringify(this.plan)];
+        this.historyIndex = 0;
+        this.updateHistoryButtons();
+    }
+    this.fitToScreen();
+    this.showToast('Bilocale d\'esempio caricato');
+}
+```[cite: 2]
+
+Salva il file e ricarica la pagina: quando carichi la demo, apparirà esattamente il tuo nuovo appartamento!
 
     exportJSON() {
         const blob = new Blob([JSON.stringify(this.plan, null, 2)], { type: 'application/json' });
