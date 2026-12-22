@@ -790,6 +790,7 @@ const FURNITURE_CATALOG = [
     { id: 'kitchen_stool', name: 'Sgabello Cucina', cat: 'kitchen', w: 40, d: 40 },
     // BAGNO
     { id: 'shower', name: 'Box Doccia', cat: 'bath', w: 100, d: 80 },
+    { id: 'shower_corner', name: 'Doccia Angolare', cat: 'bath', w: 90, d: 90 },
     { id: 'walkin_shower', name: 'Doccia Walk-In', cat: 'bath', w: 140, d: 90 },
     { id: 'bathtub', name: 'Vasca da Bagno', cat: 'bath', w: 170, d: 75 },
     { id: 'toilet', name: 'WC / Sanitari', cat: 'bath', w: 40, d: 58 },
@@ -1879,6 +1880,70 @@ case 'single_bed': {
             ctx.setLineDash([]);
             break;
         }
+
+case 'shower_corner': {
+            const outerR = Math.min(w, d) * 0.38; // angolo arrotondato esterno (in basso a destra)
+            const pad = Math.max(5, Math.min(w, d) * 0.08);
+            const innerW = w - pad * 2;
+            const innerD = d - pad * 2;
+            const innerRSmall = Math.min(innerW, innerD) * 0.16;
+            const innerRLarge = Math.min(innerW, innerD) * 0.36;
+
+            // 1. Ombra morbida sotto il piatto doccia
+            ctx.shadowColor = isSelected ? 'rgba(37, 99, 235, 0.28)' : 'rgba(15, 23, 42, 0.14)';
+            ctx.shadowBlur = isSelected ? 10 : 6;
+            ctx.shadowOffsetY = 2;
+
+            // 2. Piatto doccia esterno bianco con angolo arrotondato in basso a destra
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = strokeMain;
+            ctx.lineWidth = isSelected ? 2 : 1.4;
+            ctx.beginPath();
+            ctx.roundRect(-hw, -hd, w, d, [4, 4, outerR, 4]);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Vasca interna azzurro chiaro (con sfumatura leggera per dare profondità)
+            ctx.shadowColor = 'transparent';
+            const ix = -hw + pad;
+            const iy = -hd + pad;
+            const grad = ctx.createLinearGradient(ix, iy, ix + innerW, iy + innerD);
+            grad.addColorStop(0, '#93d5eb'); // azzurro più chiaro
+            grad.addColorStop(1, '#67c2df'); // leggermente più intenso verso l'esterno
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(ix, iy, innerW, innerD, [innerRSmall, innerRSmall, innerRLarge, innerRSmall]);
+            ctx.fill();
+
+            // 4. Righe di drenaggio / raggi che partono dallo scarico
+            const drainX = ix + innerW * 0.24;
+            const drainY = iy + innerD * 0.24;
+            const drainR = Math.max(4, Math.min(innerW, innerD) * 0.065);
+
+            ctx.strokeStyle = 'rgba(18, 92, 114, 0.45)';
+            ctx.lineWidth = Math.max(1.2, Math.min(w, d) * 0.018);
+            ctx.lineCap = 'round';
+
+            const angles = [0.22, 0.78, 1.35]; // angoli verso destra, diagonale e basso
+            const lineStart = drainR * 1.9;
+            const lineLen = Math.min(innerW, innerD) * 0.56;
+
+            for (const ang of angles) {
+                ctx.beginPath();
+                ctx.moveTo(drainX + Math.cos(ang) * lineStart, drainY + Math.sin(ang) * lineStart);
+                ctx.lineTo(drainX + Math.cos(ang) * (lineStart + lineLen), drainY + Math.sin(ang) * (lineStart + lineLen));
+                ctx.stroke();
+            }
+
+            // 5. Scarico circolare scuro
+            ctx.fillStyle = '#1b6d85';
+            ctx.beginPath();
+            ctx.arc(drainX, drainY, drainR, 0, Math.PI * 2);
+            ctx.fill();
+            break;
+        }
+            
         case 'bathtub': {
             ctx.fillStyle = materialFill || '#ffffff';
             ctx.beginPath();
@@ -1897,6 +1962,9 @@ case 'single_bed': {
             ctx.fill();
             break;
         }
+
+
+            
         case 'toilet': {
             ctx.fillStyle = materialFill || '#ffffff';
             ctx.beginPath();
