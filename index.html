@@ -1838,46 +1838,172 @@ case 'single_bed': {
             ctx.stroke();
             break;
         }
-        case 'shower': {
-            ctx.fillStyle = '#f8fafc';
+ case 'shower': {
+            const pad = Math.max(5, Math.min(w, d) * 0.08);
+            const innerW = w - pad * 2;
+            const innerD = d - pad * 2;
+            const outerR = Math.min(6, Math.min(w, d) * 0.08);
+            const innerR = Math.min(10, Math.min(innerW, innerD) * 0.14);
+
+            // 1. Ombra morbida sotto il piatto doccia
+            ctx.shadowColor = isSelected ? 'rgba(37, 99, 235, 0.28)' : 'rgba(15, 23, 42, 0.14)';
+            ctx.shadowBlur = isSelected ? 10 : 6;
+            ctx.shadowOffsetY = 2;
+
+            // 2. Piatto doccia esterno bianco
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = strokeMain;
+            ctx.lineWidth = isSelected ? 2 : 1.4;
             ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 4);
+            ctx.roundRect(-hw, -hd, w, d, outerR);
             ctx.fill();
             ctx.stroke();
+
+            // 3. Vasca interna azzurro chiaro (stessa sfumatura della doccia angolare)
             ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = '#cbd5e1';
+            const ix = -hw + pad;
+            const iy = -hd + pad;
+            const grad = ctx.createLinearGradient(ix, iy, ix + innerW, iy + innerD);
+            grad.addColorStop(0, '#93d5eb');
+            grad.addColorStop(1, '#67c2df');
+
+            ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.moveTo(-hw, -hd); ctx.lineTo(hw, hd);
-            ctx.moveTo(hw, -hd); ctx.lineTo(-hw, hd);
-            ctx.stroke();
-            ctx.fillStyle = '#94a3b8';
-            ctx.beginPath();
-            ctx.arc(0, 0, 4, 0, Math.PI * 2);
+            ctx.roundRect(ix, iy, innerW, innerD, innerR);
             ctx.fill();
 
-            ctx.strokeStyle = '#0284c7';
-            ctx.lineWidth = 2.4;
+            // 4. Righe di drenaggio / raggi che partono dallo scarico
+            const drainX = ix + innerW * 0.22;
+            const drainY = 0;
+            const drainR = Math.max(4, Math.min(innerW, innerD) * 0.065);
+
+            ctx.strokeStyle = 'rgba(18, 92, 114, 0.45)';
+            ctx.lineWidth = Math.max(1.2, Math.min(w, d) * 0.018);
+            ctx.lineCap = 'round';
+
+            const angles = [-0.42, 0, 0.42]; // ventaglio verso destra
+            const lineStart = drainR * 1.9;
+            const lineLen = Math.min(innerW * 0.62, innerD * 0.72);
+
+            for (const ang of angles) {
+                ctx.beginPath();
+                ctx.moveTo(drainX + Math.cos(ang) * lineStart, drainY + Math.sin(ang) * lineStart);
+                ctx.lineTo(drainX + Math.cos(ang) * (lineStart + lineLen), drainY + Math.sin(ang) * (lineStart + lineLen));
+                ctx.stroke();
+            }
+
+            // 5. Scarico circolare scuro
+            ctx.fillStyle = '#1b6d85';
             ctx.beginPath();
-            ctx.moveTo(-hw, hd);
-            ctx.lineTo(hw, hd);
-            ctx.lineTo(hw, hd - d * 0.42);
+            ctx.arc(drainX, drainY, drainR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 6. Soffione (sul lato sinistro, con braccio e testa cromata)
+            const shHeadR = Math.max(5.5, Math.min(w, d) * 0.09);
+            const shX = -hw + pad + shHeadR * 1.3;
+            const shY = 0;
+
+            // Braccio cromato a parete
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = Math.max(3, shHeadR * 0.45);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-hw + 2, shY);
+            ctx.lineTo(shX, shY);
             ctx.stroke();
 
+            // Riflesso metallico del braccio
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = Math.max(1.2, shHeadR * 0.16);
+            ctx.beginPath();
+            ctx.moveTo(-hw + 2, shY - shHeadR * 0.1);
+            ctx.lineTo(shX, shY - shHeadR * 0.1);
+            ctx.stroke();
+
+            // Piatto del soffione
+            ctx.fillStyle = '#e2e8f0';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(shX, shY, shHeadR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Ugelli centrali
+            ctx.fillStyle = '#475569';
+            const dotR = Math.max(0.8, shHeadR * 0.1);
+            ctx.beginPath();
+            ctx.arc(shX, shY, dotR, 0, Math.PI * 2);
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                ctx.moveTo(shX + Math.cos(a) * shHeadR * 0.52 + dotR, shY + Math.sin(a) * shHeadR * 0.52);
+                ctx.arc(shX + Math.cos(a) * shHeadR * 0.52, shY + Math.sin(a) * shHeadR * 0.52, dotR, 0, Math.PI * 2);
+            }
+            ctx.fill();
+
+            // 7. Box doccia in vetro trasparente (lato inferiore fisso + lato destro parzialmente fisso)
+            const glassThick = Math.max(3, Math.min(w, d) * 0.045);
+            const gInset = glassThick * 0.6;
             const doorH = d * 0.58;
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 2;
+            const hingeX = hw - gInset;
+            const hingeY = -hd + gInset;
+
+            ctx.save();
+            // Fascia traslucida azzurro-vetro sui lati fissi
+            ctx.strokeStyle = 'rgba(207, 239, 252, 0.7)';
+            ctx.lineWidth = glassThick;
+            ctx.lineCap = 'butt';
             ctx.beginPath();
-            ctx.moveTo(hw, -hd);
-            ctx.lineTo(hw + doorH * 0.72, -hd + doorH * 0.68);
+            ctx.moveTo(-hw + 2, hd - gInset);
+            ctx.lineTo(hw - gInset, hd - gInset);
+            ctx.lineTo(hw - gInset, hd - d * 0.42);
             ctx.stroke();
 
-            ctx.strokeStyle = '#7dd3fc';
-            ctx.lineWidth = 1;
+            // Profilo sottile dei vetri fissi
+            ctx.strokeStyle = isSelected ? '#2563eb' : 'rgba(51, 65, 85, 0.72)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(-hw + 2, hd - gInset);
+            ctx.lineTo(hw - gInset, hd - gInset);
+            ctx.lineTo(hw - gInset, hd - d * 0.42);
+            ctx.stroke();
+
+            // 8. Anta in vetro aperta verso l'esterno
+            const doorEndX = hingeX + doorH * 0.72;
+            const doorEndY = hingeY + doorH * 0.68;
+
+            ctx.strokeStyle = 'rgba(207, 239, 252, 0.75)';
+            ctx.lineWidth = glassThick;
+            ctx.beginPath();
+            ctx.moveTo(hingeX, hingeY);
+            ctx.lineTo(doorEndX, doorEndY);
+            ctx.stroke();
+
+            ctx.strokeStyle = isSelected ? '#2563eb' : 'rgba(51, 65, 85, 0.78)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(hingeX, hingeY);
+            ctx.lineTo(doorEndX, doorEndY);
+            ctx.stroke();
+
+            // Cerniera / montante di rotazione e terminale pannello fisso
+            const mountR = Math.max(2, glassThick * 0.52);
+            ctx.fillStyle = isSelected ? '#2563eb' : '#475569';
+            ctx.beginPath();
+            ctx.arc(hingeX, hingeY, mountR, 0, Math.PI * 2);
+            ctx.arc(hw - gInset, hd - d * 0.42, mountR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Arco tratteggiato che indica l'apertura della porta
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.52)';
+            ctx.lineWidth = 1.1;
             ctx.setLineDash([3, 3]);
             ctx.beginPath();
-            ctx.arc(hw, -hd, doorH, Math.PI * 0.24, Math.PI * 0.5);
+            ctx.arc(hingeX, hingeY, doorH, Math.PI * 0.24, Math.PI * 0.5);
             ctx.stroke();
             ctx.setLineDash([]);
+
+            ctx.restore();
             break;
         }
 
