@@ -6783,7 +6783,7 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
 
        //per nascondere la BARRA dei MATERIALI a destra     
-if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv', 'christmas_tree'].includes(f.type)) {    const isPet = f.type === 'dog' || f.type === 'cat';
+if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv', 'plant_ficus', 'christmas_tree'].includes(f.type)) {    const isPet = f.type === 'dog' || f.type === 'cat';
     document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
     document.getElementById('propMaterialTitle').textContent = isPet ? 'Colore Pelo' : 'Colore & Finitura Arredo';
     document.getElementById('propMaterialPresetsGrid').classList.toggle('hidden', isPet);
