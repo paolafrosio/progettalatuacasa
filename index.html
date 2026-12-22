@@ -2005,156 +2005,85 @@ case 'single_bed': {
         }
 case 'camino': {
             const baseCol = (typeof materialFill === 'string' && materialFill) ? materialFill : '#e2e8f0';
-            const trimCol = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -28) : '#94a3b8';
+            const trimCol = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -22) : '#cbd5e1';
             const edgeCol = isSelected ? '#2563eb' : '#334155';
 
-            // 1. Piastra / base salvapavimento frontale (in ardesia scura)
-            const hearthD = Math.min(20, d * 0.42);
-            ctx.fillStyle = '#334155';
+            // 1. Piastra / base salvapavimento a filo pavimento (sporge sul davanti)
+            const hearthD = Math.min(22, d * 0.45);
+            ctx.fillStyle = '#475569';
             ctx.strokeStyle = edgeCol;
-            ctx.lineWidth = 1.2;
+            ctx.lineWidth = 1.1;
             ctx.beginPath();
-            ctx.roundRect(-hw - 4, hd - hearthD * 0.35, w + 8, hearthD, [2, 2, 5, 5]);
+            ctx.roundRect(-hw - 5, hd - hearthD * 0.2, w + 10, hearthD, [2, 2, 4, 4]);
             ctx.fill();
             ctx.stroke();
 
-            // 2. Struttura esterna / mensola superiore del camino
+            // Sottile giunto/fuga delle lastre in pietra sulla piastra
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(-hw * 0.35, hd - hearthD * 0.2);
+            ctx.lineTo(-hw * 0.35, hd - hearthD * 0.2 + hearthD);
+            ctx.moveTo(hw * 0.35, hd - hearthD * 0.2);
+            ctx.lineTo(hw * 0.35, hd - hearthD * 0.2 + hearthD);
+            ctx.stroke();
+
+            // 2. Mensola / corpo superiore del camino (vista dall'alto)
             ctx.fillStyle = baseCol;
             ctx.strokeStyle = edgeCol;
             ctx.lineWidth = isSelected ? 2 : 1.4;
             ctx.beginPath();
-            ctx.roundRect(-hw, -hd, w, d, 4);
+            ctx.roundRect(-hw, -hd, w, d, 3);
             ctx.fill();
             ctx.stroke();
 
             ctx.shadowColor = 'transparent';
 
-            // Leggera smussatura interna della cornice in pietra/marmo
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.roundRect(-hw + 2.5, -hd + 2.5, w - 5, d - 5, 3);
-            ctx.stroke();
-
-            // 3. Camera di combustione incassata (focolare)
-            const padX = Math.max(12, w * 0.14);
-            const fx = -hw + padX;
-            const fy = -hd + Math.max(7, d * 0.18);
-            const fw = w - padX * 2;
-            const fd = d - (fy + hd) - 2;
-
-            ctx.fillStyle = '#0f172a';
+            // Smussatura/bordo perimetrale della mensola in pietra o marmo
             ctx.strokeStyle = trimCol;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.roundRect(fx, fy, fw, fd, [3, 3, 1, 1]);
-            ctx.fill();
-            ctx.stroke();
-
-            // Clipping interno per fuoco, brace e legna
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(fx, fy, fw, fd, [3, 3, 1, 1]);
-            ctx.clip();
-
-            const fcx = 0;
-            const fcy = fy + fd * 0.58;
-
-            // Parete interna refrattaria in mattoni scuri sul fondo
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(fx, fy, fw, fd * 0.34);
-            ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 1;
-            const brickW = Math.max(10, fw / 7);
-            for (let bx = fx; bx < fx + fw; bx += brickW) {
-                ctx.beginPath();
-                ctx.moveTo(bx, fy);
-                ctx.lineTo(bx, fy + fd * 0.34);
-                ctx.stroke();
-            }
-
-            // Letto di cenere e brace accesa
-            const emberGrad = ctx.createRadialGradient(fcx, fcy, 2, fcx, fcy, fw * 0.45);
-            emberGrad.addColorStop(0, 'rgba(251, 146, 60, 0.85)');
-            emberGrad.addColorStop(0.45, 'rgba(220, 38, 38, 0.55)');
-            emberGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
-            ctx.fillStyle = emberGrad;
-            ctx.fillRect(fx, fy, fw, fd);
-
-            // Griglia in ghisa (sottili barre orizzontali sotto la legna)
-            ctx.strokeStyle = '#334155';
-            ctx.lineWidth = 1.6;
-            const grateY = fcy + 2;
             ctx.beginPath();
-            ctx.moveTo(fcx - fw * 0.32, grateY - 4); ctx.lineTo(fcx + fw * 0.32, grateY - 4);
-            ctx.moveTo(fcx - fw * 0.32, grateY + 4); ctx.lineTo(fcx + fw * 0.32, grateY + 4);
+            ctx.roundRect(-hw + 3, -hd + 3, w - 6, d - 6, 2);
             ctx.stroke();
 
-            // Ceppi di legna incrociati con corteccia
-            const drawLog = (cx, cy, lw, lh, angle) => {
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.rotate(angle);
-                ctx.fillStyle = '#451a03';
-                ctx.strokeStyle = '#1c0a00';
-                ctx.lineWidth = 0.9;
-                ctx.beginPath();
-                ctx.roundRect(-lw / 2, -lh / 2, lw, lh, lh / 2);
-                ctx.fill();
-                ctx.stroke();
-                // Striatura calda della corteccia illuminata dal fuoco
-                ctx.strokeStyle = '#9a3412';
-                ctx.lineWidth = 0.8;
-                ctx.beginPath();
-                ctx.moveTo(-lw * 0.32, -lh * 0.15);
-                ctx.lineTo(lw * 0.32, -lh * 0.15);
-                ctx.stroke();
-                ctx.restore();
-            };
-
-            const logLen = Math.min(fw * 0.56, 52);
-            drawLog(fcx - 3, fcy + 2, logLen, 6.5, 0.18);
-            drawLog(fcx + 4, fcy + 1, logLen * 0.92, 6, -0.24);
-            drawLog(fcx, fcy - 2, logLen * 0.72, 5.5, 0.05);
-
-            // Fiamme stratificate (rosso/arancio esterno + cuore giallo brillante)
-            const fireOuter = ctx.createRadialGradient(fcx, fcy - 1, 1, fcx, fcy - 1, Math.min(fw * 0.32, fd * 0.65));
-            fireOuter.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-            fireOuter.addColorStop(0.45, 'rgba(249, 115, 22, 0.78)');
-            fireOuter.addColorStop(1, 'rgba(239, 68, 68, 0)');
-            ctx.fillStyle = fireOuter;
+            // 3. Cappa / condotto centrale (proiezione superiore più scura e stretta)
+            const flueW = Math.min(w * 0.42, 48);
+            const flueD = Math.min(d * 0.56, 28);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.strokeStyle = edgeCol;
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.ellipse(fcx, fcy - 1, fw * 0.28, fd * 0.42, 0, 0, Math.PI * 2);
+            ctx.rect(-flueW / 2, -hd + 4, flueW, flueD);
             ctx.fill();
-
-            // Lingue di fuoco più definite
-            ctx.fillStyle = 'rgba(254, 249, 195, 0.9)';
-            ctx.beginPath();
-            ctx.ellipse(fcx - 6, fcy - 2, 5, 3.5, -0.3, 0, Math.PI * 2);
-            ctx.ellipse(fcx + 5, fcy - 1, 4.5, 3, 0.25, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.restore(); // fine clipping interno
-
-            // 4. Riflesso di luce calda proiettato sul bordo frontale e sulla piastra
-            const glowGrad = ctx.createRadialGradient(0, hd, 2, 0, hd + 4, w * 0.38);
-            glowGrad.addColorStop(0, 'rgba(251, 146, 60, 0.32)');
-            glowGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
-            ctx.fillStyle = glowGrad;
-            ctx.beginPath();
-            ctx.ellipse(0, hd + 2, w * 0.38, hearthD * 0.9, 0, 0, Math.PI);
-            ctx.fill();
-
-            // 5. Sottile linea frontale vetro/parascintille
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(fx + 1, hd - 1.5);
-            ctx.lineTo(fx + fw - 1, hd - 1.5);
             ctx.stroke();
+
+            // 4. Simbolo architettonico della canna fumaria (X interna al condotto)
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(-flueW / 2, -hd + 4);
+            ctx.lineTo(flueW / 2, -hd + 4 + flueD);
+            ctx.moveTo(flueW / 2, -hd + 4);
+            ctx.lineTo(-flueW / 2, -hd + 4 + flueD);
+            ctx.stroke();
+
+            // 5. Proiezione tratteggiata della bocca del focolare (sotto la mensola)
+            const fireW = w * 0.58;
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(-fireW / 2, hd - 1);
+            ctx.lineTo(-fireW / 2, -hd + 10);
+            ctx.lineTo(fireW / 2, -hd + 10);
+            ctx.lineTo(fireW / 2, hd - 1);
+            ctx.stroke();
+            ctx.setLineDash([]);
 
             break;
         }
+
+            
         case 'termoarredo': {
             ctx.fillStyle = materialFill || '#f8fafc';
             ctx.beginPath();
@@ -2175,6 +2104,8 @@ case 'camino': {
             }
             break;
         }
+
+            
         case 'single_chair': {
             ctx.fillStyle = upSeat;
             ctx.beginPath();
