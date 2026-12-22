@@ -2214,59 +2214,218 @@ case 'shower_corner': {
 
 
             
-        case 'toilet': {
-            ctx.fillStyle = materialFill || '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(-hw + 2, -hd, w - 4, 15, 3);
-            ctx.fill(); ctx.stroke();
-            ctx.beginPath();
-            ctx.ellipse(0, 6, hw - 3, hd - 8, 0, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.beginPath();
-            ctx.ellipse(0, 7, hw - 8, hd - 14, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            break;
-        }
-        case 'bidet': {
-            ctx.fillStyle = materialFill || '#ffffff';
-            ctx.beginPath();
-            ctx.moveTo(-hw + 4, -hd);
-            ctx.lineTo(hw - 4, -hd);
-            ctx.quadraticCurveTo(hw, -hd, hw, -hd + 6);
-            ctx.lineTo(hw, 4);
-            ctx.bezierCurveTo(hw, hd, -hw, hd, -hw, 4);
-            ctx.lineTo(-hw, -hd + 6);
-            ctx.quadraticCurveTo(-hw, -hd, -hw + 4, -hd);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.shadowColor = 'transparent';
+ case 'toilet': {
+    // 1. Sagoma esterna WC sospeso / filo muro SENZA cassetta esterna
+    const bodyGrad = ctx.createLinearGradient(0, -hd, 0, hd);
+    bodyGrad.addColorStop(0, materialFill || '#ffffff');
+    bodyGrad.addColorStop(1, materialFill ? 'rgba(255,255,255,0.88)' : '#f1f5f9');
 
-            ctx.fillStyle = '#f1f5f9';
-            ctx.strokeStyle = '#94a3b8';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(-hw + 7, -hd + 13);
-            ctx.lineTo(hw - 7, -hd + 13);
-            ctx.lineTo(hw - 7, 3);
-            ctx.bezierCurveTo(hw - 7, hd - 7, -hw + 7, hd - 7, -hw + 7, 3);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-hw + Math.min(3, w * 0.08), -hd);
+    ctx.lineTo(hw - Math.min(3, w * 0.08), -hd);
+    ctx.quadraticCurveTo(hw, -hd, hw, -hd + Math.min(3, d * 0.06));
+    // Fianchi dritti a muro e curva frontale morbida
+    ctx.lineTo(hw, -hd + d * 0.42);
+    ctx.bezierCurveTo(hw, hd * 1.02, hw * 0.65, hd, 0, hd);
+    ctx.bezierCurveTo(-hw * 0.65, hd, -hw, hd * 1.02, -hw, -hd + d * 0.42);
+    ctx.lineTo(-hw, -hd + Math.min(3, d * 0.06));
+    ctx.quadraticCurveTo(-hw, -hd, -hw + Math.min(3, w * 0.08), -hd);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
 
-            ctx.fillStyle = '#475569';
-            ctx.beginPath();
-            ctx.arc(0, -hd + 6, 3, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillRect(-1.5, -hd + 6, 3, 8);
-            ctx.beginPath();
-            ctx.arc(0, 4, 2.5, 0, Math.PI * 2);
-            ctx.strokeStyle = '#64748b';
-            ctx.stroke();
-            break;
-        }
+    ctx.shadowColor = 'transparent';
+
+    // 2. Coprivaso / Tavoletta (leggera linea di stacco posteriore)
+    const seatTop = -hd + d * 0.16;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(-hw + w * 0.08, seatTop);
+    ctx.lineTo(hw - w * 0.08, seatTop);
+    ctx.stroke();
+
+    // Cerniere posteriori in acciaio
+    const hingeW = Math.max(2, w * 0.09);
+    const hingeH = Math.max(1.5, d * 0.045);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.roundRect(-hw * 0.48, seatTop - hingeH * 0.6, hingeW, hingeH, 1);
+    ctx.roundRect(hw * 0.48 - hingeW, seatTop - hingeH * 0.6, hingeW, hingeH, 1);
+    ctx.fill();
+    ctx.stroke();
+
+    // 3. Interno tazza (con gradiente di profondità)
+    const bowlTop = seatTop + d * 0.07;
+    const bowlBottom = hd - d * 0.12;
+    const bowlCy = (bowlTop + bowlBottom) * 0.5;
+    const bowlRx = Math.max(1, hw * 0.68);
+    const bowlRy = Math.max(1, (bowlBottom - bowlTop) * 0.5);
+
+    const bowlGrad = ctx.createRadialGradient(
+        0, bowlCy + bowlRy * 0.12, Math.max(0.5, bowlRx * 0.1),
+        0, bowlCy, Math.max(1, bowlRx, bowlRy)
+    );
+    bowlGrad.addColorStop(0, '#ffffff');
+    bowlGrad.addColorStop(0.65, '#f1f5f9');
+    bowlGrad.addColorStop(1, '#cbd5e1');
+
+    ctx.fillStyle = bowlGrad;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.ellipse(0, bowlCy, bowlRx, bowlRy, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Foro di scarico interno sul fondo
+    ctx.fillStyle = '#e2e8f0';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.ellipse(0, bowlCy + bowlRy * 0.18, Math.max(0.8, bowlRx * 0.42), Math.max(0.8, bowlRy * 0.34), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    break;
+}
+
+case 'bidet': {
+    // 1. Sagoma esterna in ceramica coordinata al WC (retro dritto a muro, fronte morbido)
+    const rimGrad = ctx.createLinearGradient(0, -hd, 0, hd);
+    rimGrad.addColorStop(0, materialFill || '#ffffff');
+    rimGrad.addColorStop(1, materialFill ? 'rgba(255,255,255,0.88)' : '#f1f5f9');
+
+    ctx.fillStyle = rimGrad;
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-hw + Math.min(3, w * 0.08), -hd);
+    ctx.lineTo(hw - Math.min(3, w * 0.08), -hd);
+    ctx.quadraticCurveTo(hw, -hd, hw, -hd + Math.min(3, d * 0.06));
+    ctx.lineTo(hw, -hd + d * 0.42);
+    ctx.bezierCurveTo(hw, hd * 1.02, hw * 0.65, hd, 0, hd);
+    ctx.bezierCurveTo(-hw * 0.65, hd, -hw, hd * 1.02, -hw, -hd + d * 0.42);
+    ctx.lineTo(-hw, -hd + Math.min(3, d * 0.06));
+    ctx.quadraticCurveTo(-hw, -hd, -hw + Math.min(3, w * 0.08), -hd);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.shadowColor = 'transparent';
+
+    // 2. Pianetto posteriore per il rubinetto
+    const shelfY = -hd + d * 0.24;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-hw + w * 0.08, shelfY);
+    ctx.lineTo(hw - w * 0.08, shelfY);
+    ctx.stroke();
+
+    // 3. Vasca interna con gradiente di profondità
+    const basinTop = shelfY + d * 0.05;
+    const basinBottom = hd - d * 0.12;
+    const basinCy = (basinTop + basinBottom) * 0.5;
+    const basinRx = Math.max(1, hw * 0.68);
+    const basinRy = Math.max(1, (basinBottom - basinTop) * 0.5);
+
+    const basinGrad = ctx.createRadialGradient(
+        0, basinCy + basinRy * 0.14, Math.max(0.5, basinRx * 0.1),
+        0, basinCy, Math.max(1, basinRx, basinRy)
+    );
+    basinGrad.addColorStop(0, '#ffffff');
+    basinGrad.addColorStop(0.65, '#f8fafc');
+    basinGrad.addColorStop(1, '#cbd5e1');
+
+    ctx.fillStyle = basinGrad;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.ellipse(0, basinCy, basinRx, basinRy, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Scarico centrale in acciaio
+    const drainY = basinCy + basinRy * 0.14;
+    const drainR = Math.max(1.5, Math.min(w, d) * 0.055);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(0, drainY, drainR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.arc(0, drainY, Math.max(0.6, drainR * 0.45), 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5. Rubinetto miscelatore in acciaio (stesso stile del lavabo)
+    const faucetY = -hd + d * 0.12;
+    const baseR = Math.max(2, Math.min(w, d) * 0.072);
+    const spoutLen = Math.min(d * 0.28, 15);
+    const spoutW = Math.max(2, baseR * 0.82);
+
+    // Ombra del rubinetto
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+    ctx.beginPath();
+    ctx.roundRect(-spoutW / 2 + 1, faucetY + 1, spoutW, spoutLen + baseR * 0.35, 2);
+    ctx.fill();
+
+    // Base circolare acciaio
+    const steelBase = ctx.createRadialGradient(-1, faucetY - 1, Math.max(0.4, baseR * 0.1), 0, faucetY, Math.max(1, baseR));
+    steelBase.addColorStop(0, '#f8fafc');
+    steelBase.addColorStop(0.55, '#cbd5e1');
+    steelBase.addColorStop(1, '#475569');
+    ctx.fillStyle = steelBase;
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.arc(0, faucetY, baseR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bocca di erogazione in acciaio
+    const steelSpout = ctx.createLinearGradient(-spoutW / 2, 0, spoutW / 2, 0);
+    steelSpout.addColorStop(0, '#64748b');
+    steelSpout.addColorStop(0.45, '#f8fafc');
+    steelSpout.addColorStop(1, '#475569');
+    ctx.fillStyle = steelSpout;
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.roundRect(-spoutW / 2, faucetY, spoutW, spoutLen, Math.max(0.5, spoutW * 0.4));
+    ctx.fill();
+    ctx.stroke();
+
+    // Riflesso metallico
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(-0.4, faucetY + 1.5);
+    ctx.lineTo(-0.4, faucetY + Math.max(1.5, spoutLen - 2));
+    ctx.stroke();
+
+    // Leva laterale miscelatore
+    ctx.fillStyle = '#e2e8f0';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.roundRect(-spoutW * 0.3, faucetY - baseR * 0.3, baseR * 1.5, Math.max(1.8, spoutW * 0.55), 1);
+    ctx.fill();
+    ctx.stroke();
+
+    break;
+}
+
+            
  case 'bath_sink': {
     // 1. Sagoma esterna in ceramica (retro dritto a muro, fronte arrotondato)
     const rimGrad = ctx.createLinearGradient(0, -hd, 0, hd);
