@@ -491,65 +491,65 @@ class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#063666] hover:bg-[#05
     </div>
 </div>
 
-                <!-- Sezione Rivestimento / Materiale Universale Arredi -->
-                <div id="propFurnitureMaterialGroup" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
-                    <div class="flex items-center justify-between">
-                        <label class="block font-semibold text-slate-600">Colore & Finitura Arredo</label>
-                        <label class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded-md transition" title="Scegli un colore personalizzato">
-                            <span>Libero</span>
-                            <input type="color" id="propCustomColorPicker" value="#3b82f6" oninput="app.updateSelectedFurnitureMaterial(this.value)" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
-                        </label>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button onclick="app.updateSelectedFurnitureMaterial('none')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-gradient-to-br from-white to-slate-200 border border-slate-300 shrink-0"></span>
-                            <span class="font-medium truncate">Originale</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('oak')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#d4b48c] border border-[#a68256] shrink-0"></span>
-                            <span class="font-medium truncate">Rovere</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('walnut_wood')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#6b4829] border border-[#4a3019] shrink-0"></span>
-                            <span class="font-medium truncate">Noce</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('lacquer_white')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#f8fafc] border border-slate-300 shrink-0"></span>
-                            <span class="font-medium truncate">Bianco</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('matte_black')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#1e293b] border border-slate-900 shrink-0"></span>
-                            <span class="font-medium truncate">Nero Opaco</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('linen')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#e7dfd3] border border-[#c5b9a5] shrink-0"></span>
-                            <span class="font-medium truncate">Lino Sabbia</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('velvet_blue')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#2c4c6e] border border-[#1d354f] shrink-0"></span>
-                            <span class="font-medium truncate">Velluto Blu</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('velvet_green')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#3b5e4c] border border-[#274033] shrink-0"></span>
-                            <span class="font-medium truncate">Salvia</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('leather_cognac')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#9a5534] border border-[#6e3a21] shrink-0"></span>
-                            <span class="font-medium truncate">Pelle Cuoio</span>
-                        </button>
-                        <button onclick="app.updateSelectedFurnitureMaterial('boucle_anthracite')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded bg-[#475569] border border-[#334155] shrink-0"></span>
-                            <span class="font-medium truncate">Antracite</span>
-                        </button>
-                    </div>
-                    <div class="pt-1">
-                        <button onclick="document.getElementById('customFurnitureInput').click()" class="w-full py-1.5 px-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg font-medium text-slate-700 flex items-center justify-center gap-1.5 transition">
-                            <span>🖼️ Carica Foto Tessuto / Materiale...</span>
-                        </button>
-                    </div>
-                </div>
+<!-- Sezione Rivestimento / Materiale Universale Arredi -->
+<div id="propFurnitureMaterialGroup" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
+    <div class="flex items-center justify-between">
+        <label id="propMaterialTitle" class="block font-semibold text-slate-600">Colore & Finitura Arredo</label>
+        <label class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded-md transition" title="Scegli un colore personalizzato">
+            <span>Libero</span>
+            <input type="color" id="propCustomColorPicker" value="#3b82f6" oninput="app.updateSelectedFurnitureMaterial(this.value)" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
+        </label>
+    </div>
+    <div id="propMaterialPresetsGrid" class="grid grid-cols-2 gap-1.5">
+        <button onclick="app.updateSelectedFurnitureMaterial('none')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-gradient-to-br from-white to-slate-200 border border-slate-300 shrink-0"></span>
+            <span class="font-medium truncate">Originale</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('oak')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#d4b48c] border border-[#a68256] shrink-0"></span>
+            <span class="font-medium truncate">Rovere</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('walnut_wood')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#6b4829] border border-[#4a3019] shrink-0"></span>
+            <span class="font-medium truncate">Noce</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('lacquer_white')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#f8fafc] border border-slate-300 shrink-0"></span>
+            <span class="font-medium truncate">Bianco</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('matte_black')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#1e293b] border border-slate-900 shrink-0"></span>
+            <span class="font-medium truncate">Nero Opaco</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('linen')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#e7dfd3] border border-[#c5b9a5] shrink-0"></span>
+            <span class="font-medium truncate">Lino Sabbia</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('velvet_blue')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#2c4c6e] border border-[#1d354f] shrink-0"></span>
+            <span class="font-medium truncate">Velluto Blu</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('velvet_green')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#3b5e4c] border border-[#274033] shrink-0"></span>
+            <span class="font-medium truncate">Salvia</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('leather_cognac')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#9a5534] border border-[#6e3a21] shrink-0"></span>
+            <span class="font-medium truncate">Pelle Cuoio</span>
+        </button>
+        <button onclick="app.updateSelectedFurnitureMaterial('boucle_anthracite')" class="p-2 rounded-lg border border-slate-200 hover:border-blue-500 text-left flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded bg-[#475569] border border-[#334155] shrink-0"></span>
+            <span class="font-medium truncate">Antracite</span>
+        </button>
+    </div>
+    <div id="propMaterialCustomUpload" class="pt-1">
+        <button onclick="document.getElementById('customFurnitureInput').click()" class="w-full py-1.5 px-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg font-medium text-slate-700 flex items-center justify-center gap-1.5 transition">
+            <span>🖼️ Carica Foto Tessuto / Materiale...</span>
+        </button>
+    </div>
+</div>
 
-     <div id="propAlignGroup" class="pt-2 border-t border-slate-100">
+<div id="propAlignGroup" class="pt-2 border-t border-slate-100">
     <button onclick="app.snapFurnitureToNearestWall()" class="w-full py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg font-medium transition">🧲 Accosta a Muro Vicino</button>
 </div>
 
@@ -6083,12 +6083,21 @@ document.getElementById('reopenInspectorBtn')?.classList.add('hidden');
             document.getElementById('propDepthRow').classList.remove('hidden');
             document.getElementById('propRotationGroup').classList.remove('hidden');
 if (!['pillar', 'round_pillar', 'stairs', 'balcony', 'balcony_front', 'outdoor_tiles', 'porphyry_grass', 'shower', 'walkin_shower', 'wall_tv'].includes(f.type)) {
+    const isPet = f.type === 'dog' || f.type === 'cat';
     document.getElementById('propFurnitureMaterialGroup').classList.remove('hidden');
-                const picker = document.getElementById('propCustomColorPicker');
-                if (picker && typeof f.material === 'string' && f.material.startsWith('#')) {
-                    picker.value = f.material;
-                }
-            }
+    document.getElementById('propMaterialTitle').textContent = isPet ? 'Colore Pelo' : 'Colore & Finitura Arredo';
+    document.getElementById('propMaterialPresetsGrid').classList.toggle('hidden', isPet);
+    document.getElementById('propMaterialCustomUpload').classList.toggle('hidden', isPet);
+
+    const picker = document.getElementById('propCustomColorPicker');
+    if (picker) {
+        if (typeof f.material === 'string' && f.material.startsWith('#')) {
+            picker.value = f.material;
+        } else if (isPet) {
+            picker.value = f.type === 'dog' ? '#c68b59' : '#9aa7b8';
+        }
+    }
+}
             document.getElementById('propAlignGroup').classList.remove('hidden');
             document.getElementById('propGroupActions')?.classList.remove('hidden');
 
