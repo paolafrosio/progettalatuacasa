@@ -830,6 +830,7 @@ const FURNITURE_CATALOG = [
     { id: 'palm_plant', name: 'Pianta palma', cat: 'decor', w: 65, d: 65 },
     { id: 'plant_monstera', name: 'Pianta monstera', cat: 'decor', w: 65, d: 65 },
     { id: 'plant_ficus', name: 'Pianta ficus', cat: 'decor', w: 60, d: 60 },
+    { id: 'christmas_tree', name: 'Albero di Natale', cat: 'decor', w: 120, d: 120 },
 ];
 
 function drawFurnitureSymbol(ctx, type, w, d, isSelected = false, materialFill = null) {
@@ -4570,7 +4571,176 @@ case 'dog': {
             break;
         }
 
-            
+case 'christmas_tree': {
+            const r = Math.min(hw, hd);
+            const now = Date.now();
+            ctx.save();
+
+            // 1. Ombra morbida a terra
+            ctx.shadowColor = 'transparent';
+            const sg = ctx.createRadialGradient(r * 0.1, r * 0.12, r * 0.3, r * 0.1, r * 0.12, r * 1.02);
+            sg.addColorStop(0, 'rgba(8, 22, 10, 0.38)');
+            sg.addColorStop(1, 'rgba(8, 22, 10, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.arc(r * 0.1, r * 0.12, r * 1.02, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2. Tappetino / base natalizia rossa sotto l'albero
+            ctx.fillStyle = '#991b1b';
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = Math.max(1.5, r * 0.035);
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Strati di rami di abete (vista dall'alto)
+            const tiers = [
+                { rad: r * 0.94, branches: 16, col: '#14532d', stroke: '#052e16', rot: 0 },
+                { rad: r * 0.72, branches: 14, col: '#166534', stroke: '#14532d', rot: 0.22 },
+                { rad: r * 0.48, branches: 12, col: '#15803d', stroke: '#14532d', rot: 0.45 },
+                { rad: r * 0.25, branches: 10, col: '#22c55e', stroke: '#15803d', rot: 0.15 }
+            ];
+
+            tiers.forEach(tier => {
+                ctx.save();
+                ctx.rotate(tier.rot);
+                ctx.fillStyle = tier.col;
+                ctx.strokeStyle = tier.stroke;
+                ctx.lineWidth = Math.max(0.8, r * 0.015);
+                ctx.beginPath();
+                const pts = tier.branches * 2;
+                for (let i = 0; i <= pts; i++) {
+                    const ang = (i / pts) * Math.PI * 2;
+                    const dist = i % 2 === 0 ? tier.rad : tier.rad * 0.68;
+                    const px = Math.cos(ang) * dist;
+                    const py = Math.sin(ang) * dist;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 4. Filo dorato a spirale (festoni)
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.78)';
+            ctx.lineWidth = Math.max(1.2, r * 0.028);
+            ctx.beginPath();
+            for (let t = 0; t <= 1; t += 0.02) {
+                const ang = t * Math.PI * 5;
+                const dist = t * r * 0.82;
+                const px = Math.cos(ang) * dist;
+                const py = Math.sin(ang) * dist;
+                if (t === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // 5. Palline di Natale
+            const baubles = [
+                { a: 0.3, d: 0.68, c: '#ef4444' },
+                { a: 1.4, d: 0.56, c: '#eab308' },
+                { a: 2.3, d: 0.72, c: '#3b82f6' },
+                { a: 3.2, d: 0.52, c: '#ef4444' },
+                { a: 4.1, d: 0.70, c: '#eab308' },
+                { a: 5.0, d: 0.58, c: '#f8fafc' },
+                { a: 5.8, d: 0.74, c: '#ef4444' },
+                { a: 0.9, d: 0.34, c: '#f8fafc' },
+                { a: 2.8, d: 0.32, c: '#eab308' },
+                { a: 4.6, d: 0.36, c: '#3b82f6' }
+            ];
+            baubles.forEach(b => {
+                const bx = Math.cos(b.a) * r * b.d;
+                const by = Math.sin(b.a) * r * b.d;
+                const br = Math.max(2.6, r * 0.068);
+                ctx.fillStyle = b.c;
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fill();
+                // Riflesso sulla pallina
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.beginPath();
+                ctx.arc(bx - br * 0.3, by - br * 0.3, br * 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 6. Lucine lampeggianti
+            const lightColors = ['#fef08a', '#f87171', '#38bdf8', '#4ade80', '#f472b6'];
+            const lightCount = 18;
+            for (let i = 0; i < lightCount; i++) {
+                const t = (i + 1) / (lightCount + 1);
+                const ang = t * Math.PI * 5 + 0.35;
+                const dist = t * r * 0.84;
+                const lx = Math.cos(ang) * dist;
+                const ly = Math.sin(ang) * dist;
+                const col = lightColors[i % lightColors.length];
+
+                // Effetto lampeggio sfalsato per ogni lampadina
+                const pulse = 0.5 + 0.5 * Math.sin(now * 0.005 + i * 1.4);
+                const isOn = pulse > 0.38;
+
+                if (isOn) {
+                    const glowR = Math.max(5, r * 0.14) * (0.7 + pulse * 0.4);
+                    const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, glowR);
+                    g.addColorStop(0, col);
+                    g.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.save();
+                    ctx.globalAlpha = 0.55 + pulse * 0.45;
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(lx, ly, glowR, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = isOn ? '#ffffff' : col;
+                ctx.globalAlpha = isOn ? 1 : 0.45;
+                ctx.beginPath();
+                ctx.arc(lx, ly, Math.max(1.6, r * 0.032), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            // 7. Puntale a stella in cima
+            const starOuter = Math.max(6, r * 0.16);
+            const starInner = starOuter * 0.45;
+            const starPulse = 0.85 + 0.15 * Math.sin(now * 0.004);
+            ctx.save();
+            ctx.scale(starPulse, starPulse);
+            ctx.fillStyle = '#fde047';
+            ctx.strokeStyle = '#ca8a04';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const ang = (i * Math.PI) / 5 - Math.PI / 2;
+                const sr = i % 2 === 0 ? starOuter : starInner;
+                const sx = Math.cos(ang) * sr;
+                const sy = Math.sin(ang) * sr;
+                if (i === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 8. Bordo tratteggiato quando selezionato
+            if (isSelected) {
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 1.6;
+                ctx.setLineDash([4, 3]);
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            ctx.restore();
+            break;
+        }            
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
