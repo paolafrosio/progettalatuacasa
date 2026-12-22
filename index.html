@@ -820,6 +820,8 @@ const FURNITURE_CATALOG = [
     { id: 'treadmill', name: 'Tapis Roulant', cat: 'decor', w: 85, d: 195 },
     { id: 'exercise_bike', name: 'Cyclette / Spin Bike', cat: 'decor', w: 55, d: 115 },
     { id: 'weight_bench', name: 'Panca + Bilanciere', cat: 'decor', w: 170, d: 145 },
+    { id: 'dog', name: 'Cane', cat: 'decor', w: 90, d: 45 },
+    { id: 'cat', name: 'Gatto', cat: 'decor', w: 50, d: 28 },
     { id: 'plant', name: 'Pianta', cat: 'decor', w: 55, d: 55 },
     { id: 'palm_plant', name: 'Pianta Palma', cat: 'decor', w: 65, d: 65 },
     { id: 'plant_monstera', name: 'Pianta Monstera', cat: 'decor', w: 65, d: 65 },
@@ -3663,7 +3665,203 @@ case 'plant_ficus': {
     }
     break;
 }
-            
+
+  case 'dog': {
+            ctx.save();
+            // Scala il disegno da una griglia base (90 x 45) alle dimensioni reali w x d
+            ctx.scale(w / 90, d / 45);
+            const furColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#c68b59';
+            const darkFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -28) : '#8c5832';
+            const lightFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, 20) : '#deb082';
+            const edge = isSelected ? '#2563eb' : '#4a2e19';
+
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.5;
+
+            // Ombra a terra
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+            ctx.beginPath();
+            ctx.ellipse(-2, 4, 34, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowColor = 'transparent';
+
+            // Coda scodinzolante (a sinistra)
+            ctx.strokeStyle = darkFur;
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-26, 0);
+            ctx.quadraticCurveTo(-38, -10, -42, -4);
+            ctx.stroke();
+
+            // Zampe (sporgono leggermente ai lati)
+            ctx.fillStyle = lightFur;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.2;
+            const paws = [
+                [-18, -12], [-18, 12], // posteriori
+                [12, -13],  [12, 13]   // anteriori
+            ];
+            for (const [px, py] of paws) {
+                ctx.beginPath();
+                ctx.ellipse(px, py, 7, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Corpo
+            ctx.fillStyle = furColor;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(-4, 0, 26, 13.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Macchia chiara sul dorso (effetto pelo)
+            ctx.fillStyle = lightFur;
+            ctx.globalAlpha = 0.45;
+            ctx.beginPath();
+            ctx.ellipse(-2, 0, 14, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // Testa (a destra)
+            ctx.fillStyle = furColor;
+            ctx.beginPath();
+            ctx.ellipse(24, 0, 12, 10.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Muso allungato
+            ctx.fillStyle = lightFur;
+            ctx.beginPath();
+            ctx.ellipse(34, 0, 7, 5.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Naso scuro
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.ellipse(39, 0, 2.5, 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Orecchie pendenti ai lati
+            ctx.fillStyle = darkFur;
+            ctx.beginPath();
+            ctx.ellipse(20, -10, 6.5, 4, -0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(20, 10, 6.5, 4, 0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Collare rosso con medaglietta
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(14, -9.5);
+            ctx.quadraticCurveTo(17, 0, 14, 9.5);
+            ctx.stroke();
+
+            ctx.restore();
+            break;
+        }
+
+        case 'cat': {
+            ctx.save();
+            // Scala il disegno da una griglia base (50 x 28) alle dimensioni reali w x d
+            ctx.scale(w / 50, d / 28);
+            const furColor = (typeof materialFill === 'string' && materialFill) ? materialFill : '#94a3b8';
+            const darkFur = (typeof materialFill === 'string' && materialFill) ? shadeColor(materialFill, -32) : '#475569';
+            const edge = isSelected ? '#2563eb' : '#1e293b';
+
+            // Ombra a terra
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+            ctx.beginPath();
+            ctx.ellipse(-1, 2.5, 19, 9.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowColor = 'transparent';
+
+            // Coda lunga e sinuosa (a sinistra)
+            ctx.strokeStyle = darkFur;
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-14, 0);
+            ctx.bezierCurveTo(-22, -10, -24, 10, -18, 12);
+            ctx.stroke();
+
+            // Corpo affusolato
+            ctx.fillStyle = furColor;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(-2, 0, 15, 8.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Tigrature leggere sul dorso
+            ctx.strokeStyle = darkFur;
+            ctx.lineWidth = 1.4;
+            ctx.globalAlpha = 0.6;
+            [-9, -4, 1, 6].forEach(sx => {
+                ctx.beginPath();
+                ctx.moveTo(sx, -5.5);
+                ctx.lineTo(sx - 1.5, 5.5);
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
+
+            // Zampine anteriori raccolte
+            ctx.fillStyle = furColor;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(10, -5.5, 4, 2.5, 0.2, 0, Math.PI * 2);
+            ctx.ellipse(10, 5.5, 4, 2.5, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Testa rotonda (a destra)
+            ctx.fillStyle = furColor;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(14, 0, 7.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Orecchie a punta
+            ctx.fillStyle = darkFur;
+            // Sinistra (in alto)
+            ctx.beginPath();
+            ctx.moveTo(11, -5.5);
+            ctx.lineTo(15, -11.5);
+            ctx.lineTo(17.5, -5.2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Destra (in basso)
+            ctx.beginPath();
+            ctx.moveTo(11, 5.5);
+            ctx.lineTo(15, 11.5);
+            ctx.lineTo(17.5, 5.2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Nasino rosa
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.arc(20.5, 0, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+            break;
+        }          
 case 'outdoor_tree':
 case 'tree': {
     const r = Math.min(hw, hd);
