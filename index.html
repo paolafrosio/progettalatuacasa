@@ -8534,7 +8534,56 @@ drawLeafOpening(ctx, op) {
 }
 
 drawOpeningArcs(ctx) {
-    
+    for (const op of this.plan.openings) {
+        if (op.type !== 'door' && op.type !== 'french_window') continue;
+        const w = this.plan.walls.find(x => x.id === op.wallId);
+        if (!w) continue;
+
+        const sel = this.selected?.type === 'opening' && this.selected.id === op.id;
+        const hw = op.width / 2;
+        const ht = w.thickness / 2;
+        const sw = op.swing || 1;
+        const hg = op.hinge || 1;
+
+        ctx.save();
+        ctx.translate(w.x1 + (w.x2 - w.x1) * op.t, w.y1 + (w.y2 - w.y1) * op.t);
+        ctx.rotate(Math.atan2(w.y2 - w.y1, w.x2 - w.x1));
+
+        const leaves = op.double
+            ? [[-hw, 1, hw], [hw, -1, hw]]
+            : [[hg > 0 ? -hw : hw, hg, op.width]];
+
+        const traceArc = (hx, dir, r) => {
+            const hy = sw > 0 ? ht : -ht;
+            ctx.beginPath();
+            if (dir > 0 && sw > 0) ctx.arc(hx, hy, r, 0, Math.PI / 2);
+            if (dir > 0 && sw < 0) ctx.arc(hx, hy, r, -Math.PI / 2, 0);
+            if (dir < 0 && sw > 0) ctx.arc(hx, hy, r, Math.PI / 2, Math.PI);
+            if (dir < 0 && sw < 0) ctx.arc(hx, hy, r, Math.PI, Math.PI * 1.5);
+        };
+
+        ctx.lineCap = 'butt';
+
+        for (const [hx, dir, r] of leaves) {
+            // 1. Riga continua bianca ultra-sottile e discreta (nessun effetto catena)
+            ctx.setLineDash([]);
+            traceArc(hx, dir, r);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.lineWidth = sel ? 2.5 : 2.0;
+            ctx.stroke();
+
+            // 2. Tratteggio CAD netto e sottile
+            ctx.setLineDash([6, 4]);
+            traceArc(hx, dir, r);
+            ctx.strokeStyle = sel ? '#2563eb' : 'rgba(51, 65, 85, 0.9)';
+            ctx.lineWidth = sel ? 1.5 : 1.1;
+            ctx.stroke();
+        }
+
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
+}    
 /* ---- Arredi ---- */
 drawFurniture(ctx, layerMode = 'normal') {
     const items = this.plan.furniture.filter(f => {
